@@ -227,16 +227,18 @@ void main() {
         find.byKey(const ValueKey('new-member-name')),
         'Camila Nueva',
       );
-      await press(tester, tr('Añadir datos opcionales'));
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('new-member-email')),
+      );
       await tester.enterText(
         find.byKey(const ValueKey('new-member-email')),
         'correo inválido',
       );
+      await tester.ensureVisible(find.byKey(const ValueKey('new-member-age')));
       await tester.enterText(
         find.byKey(const ValueKey('new-member-age')),
         '121',
       );
-      await press(tester, tr('Añadir datos opcionales'));
       await press(tester, 'Guardar integrante');
       expect(
         find.text('Introduce un correo válido o deja el campo vacío.'),
@@ -247,10 +249,14 @@ void main() {
         findsOneWidget,
       );
       expect(repository.memberCreates, 0);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('new-member-email')),
+      );
       await tester.enterText(
         find.byKey(const ValueKey('new-member-email')),
         '',
       );
+      await tester.ensureVisible(find.byKey(const ValueKey('new-member-age')));
       await tester.enterText(
         find.byKey(const ValueKey('new-member-age')),
         '21',
@@ -418,7 +424,9 @@ void main() {
           pixelRatio: 1,
         );
         expect(tester.takeException(), isNull);
-        await press(tester, tr('Añadir datos opcionales'));
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('new-member-age')),
+        );
         await tester.enterText(
           find.byKey(const ValueKey('new-member-age')),
           '28',

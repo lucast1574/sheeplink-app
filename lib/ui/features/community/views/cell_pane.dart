@@ -74,6 +74,7 @@ class CellPane extends StatelessWidget {
       }
       Widget scroll = ListView(
         key: PageStorageKey('$storageKey/${model?.cell?.id}/${model?.day}'),
+        primary: false,
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
         physics: const AlwaysScrollableScrollPhysics(),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,

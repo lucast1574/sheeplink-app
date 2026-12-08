@@ -3,21 +3,14 @@ import 'cell_meeting_selector.dart';
 import 'cell_pane.dart';
 import 'attendance_person_card.dart';
 import 'package:flutter/material.dart';
-import 'cell_disclosure.dart';
 import 'meeting_topic.dart';
 import 'weekly_photo.dart';
 import '../view_models/community_view_model.dart';
 import '../../../core/widgets/feedback_panel.dart';
 
 class AttendanceView extends StatelessWidget {
-  const AttendanceView({
-    super.key,
-    required this.model,
-    this.showSelector = true,
-    this.onPrepare,
-  });
+  const AttendanceView({super.key, required this.model, this.onPrepare});
   final CommunityViewModel model;
-  final bool showSelector;
   final VoidCallback? onPrepare;
   @override
   Widget build(BuildContext context) => CellPane(
@@ -76,33 +69,25 @@ class AttendanceView extends StatelessWidget {
                   ? (present) => model.mark(member.id, present)
                   : null,
             ),
-          if (model.canWrite)
-            CellDisclosure(
-              tilePadding: EdgeInsets.zero,
-              title: Text(tr('Opciones de asistencia')),
-              children: [
-                TextButton(
-                  onPressed: model.busy ? null : model.markRemainingAbsent,
-                  child: Text(tr('Marcar pendientes como ausentes')),
-                ),
-              ],
-            ),
-          const SizedBox(height: 24),
-          CellDisclosure(
-            title: Text(tr('Tema del encuentro')),
-            tilePadding: EdgeInsets.zero,
-            maintainState: true,
-            onExpansionChanged: (_) =>
-                FocusManager.instance.primaryFocus?.unfocus(),
-            children: [
-              MeetingTopic(
-                model: model,
-                showHeading: false,
-                key: ValueKey(
-                  'topic-${model.cell?.id}/${model.week}/${model.meetingRevision}',
-                ),
+          if (model.canWrite) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(
+                onPressed:
+                    model.busy || model.markedCount == model.members.length
+                    ? null
+                    : model.markRemainingAbsent,
+                child: Text(tr('Marcar pendientes como ausentes')),
               ),
-            ],
+            ),
+          ],
+          const SizedBox(height: 24),
+          MeetingTopic(
+            model: model,
+            key: ValueKey(
+              'topic-${model.cell?.id}/${model.week}/${model.meetingRevision}',
+            ),
           ),
           const SizedBox(height: 24),
           WeeklyPhoto(

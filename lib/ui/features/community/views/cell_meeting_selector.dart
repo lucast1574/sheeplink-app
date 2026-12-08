@@ -165,10 +165,7 @@ class CellMeetingSelector extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            const RotatedBox(
-              quarterTurns: 1,
-              child: AppIcon(Symbol.arrow, size: 18),
-            ),
+            const AppIcon(Symbol.arrow, size: 18),
           ],
         ),
       ),

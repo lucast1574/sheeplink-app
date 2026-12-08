@@ -81,7 +81,7 @@ class PersonPicker extends StatelessWidget {
         ),
       ),
     );
-    if (selected != null) onChanged?.call(selected);
+    if (context.mounted && selected != null) onChanged?.call(selected);
   }
 
   @override
@@ -105,10 +105,8 @@ class PersonPicker extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ),
-              RotatedBox(
-                quarterTurns: 1,
-                child: AppIcon(Symbol.arrow, size: 18, color: AppTheme.muted),
-              ),
+              if (onChanged != null)
+                const AppIcon(Symbol.arrow, size: 18, color: AppTheme.muted),
             ],
           ),
         ),

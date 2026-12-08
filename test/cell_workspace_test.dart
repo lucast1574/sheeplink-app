@@ -112,11 +112,11 @@ void main() {
       model.mark('sofia', true);
       await tester.pumpAndSettle();
       await capture(tester, key, 'cell-ux-01-attendance', pixelRatio: 1);
-      await tapText(tester, 'Tema del encuentro');
       final topic = find.descendant(
         of: find.byType(MeetingTopic),
         matching: find.byType(TextField),
       );
+      await tester.ensureVisible(topic);
       await tester.enterText(topic, 'Un tema por guardar');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
@@ -125,23 +125,31 @@ void main() {
       final title = find.byKey(const ValueKey('meeting-title'));
       await tester.enterText(title, 'Una fe que se comparte');
       await tester.testTextInput.receiveAction(TextInputAction.done);
-      await tapText(tester, 'Bienvenida');
-      await tester.ensureVisible(find.byType(PersonPicker).first);
-      await tester.tap(find.byType(PersonPicker).first);
+      final welcomeAssignee = find.byType(PersonPicker).first;
+      await Scrollable.ensureVisible(
+        tester.element(welcomeAssignee),
+        alignment: .25,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(welcomeAssignee);
       await tester.pumpAndSettle();
       await tapText(tester, 'Ana de la Cruz');
       expect(
         tester.widget<PersonPicker>(find.byType(PersonPicker).first).value,
         'ana',
       );
-      await tester.tap(find.byType(PersonPicker).first);
+      await Scrollable.ensureVisible(
+        tester.element(welcomeAssignee),
+        alignment: .25,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(welcomeAssignee);
       await tester.pumpAndSettle();
       await tapText(tester, 'Sin asignar');
       expect(
         tester.widget<PersonPicker>(find.byType(PersonPicker).first).value,
         '',
       );
-      await tapText(tester, 'Bienvenida');
       await tester.ensureVisible(
         find.byKey(const ValueKey('meeting-date-selector')),
       );

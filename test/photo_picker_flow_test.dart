@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'package:sheeplink/l10n/locale.dart';
 import 'package:sheeplink/data/services/photo_service.dart';
-import 'package:sheeplink/ui/features/community/views/cell_disclosure.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -215,13 +214,7 @@ void main() {
           expect(model.pickingPhoto, false);
           expect(find.byType(ErrorWidget), findsNothing);
           expect(find.byType(WeeklyPhoto), findsOneWidget);
-          expect(
-            find.ancestor(
-              of: find.byType(WeeklyPhoto),
-              matching: find.byType(CellDisclosure),
-            ),
-            findsNothing,
-          );
+          expect(find.byType(ExpansionTile), findsNothing);
           expect(
             tester.getCenter(find.text('Elegir de galería')).dx,
             greaterThan(tester.getCenter(find.text('Tomar foto')).dx),

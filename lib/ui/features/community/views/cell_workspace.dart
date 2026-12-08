@@ -29,11 +29,7 @@ class _CellWorkspaceState extends State<CellWorkspace> {
     builder: (context, constraints) {
       final model = widget.model;
       final panes = [
-        AttendanceView(
-          model: model,
-          showSelector: false,
-          onPrepare: openPlanner,
-        ),
+        AttendanceView(model: model, onPrepare: openPlanner),
         if (plannerOpened)
           CellPlanner(
             key: ValueKey(

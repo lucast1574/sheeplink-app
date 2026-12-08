@@ -8,7 +8,6 @@ import 'planner_activity_picker.dart';
 import 'planner_activity_order.dart';
 import '../../../core/widgets/person_picker.dart';
 import 'package:flutter/material.dart';
-import 'cell_disclosure.dart';
 import '../../../../data/repositories/community_repository.dart';
 import '../../../../data/services/api_client.dart';
 import '../view_models/community_view_model.dart';
@@ -24,7 +23,7 @@ class CellPlanner extends StatefulWidget {
 class _CellPlannerState extends State<CellPlanner> {
   final title = TextEditingController();
   List<Map<String, dynamic>> items = [];
-  List<dynamic> participants = [];
+  Map<String, String> participants = {};
   Map<String, dynamic>? plan;
   Map<String, dynamic> settings = {};
   String savedDraft = '';
@@ -120,10 +119,10 @@ class _CellPlannerState extends State<CellPlanner> {
       )).data!;
       plan = data['plan'];
       settings = Map<String, dynamic>.from(data['plannerSettings'] ?? {});
-      participants = [...?data['members'], ...?data['plannerMembers']];
       participants = {
-        for (final member in participants) member['_id']: member,
-      }.values.toList();
+        for (final member in [...?data['members'], ...?data['plannerMembers']])
+          member['_id'] as String: member['name'] as String,
+      };
       items = [
         for (final i in plan?['items'] ?? settings['activities'] ?? [])
           Map<String, dynamic>.from(i),
@@ -182,6 +181,10 @@ class _CellPlannerState extends State<CellPlanner> {
         ],
       );
     }
+    final people = {
+      ...participants,
+      for (final member in widget.model.members) member.id: member.name,
+    };
     return CellPane(
       storageKey: 'planner',
       model: widget.model,
@@ -241,7 +244,6 @@ class _CellPlannerState extends State<CellPlanner> {
           tr("Plan de {{p0}}", {'p0': widget.model.cell!.name}),
           style: Theme.of(context).textTheme.titleLarge,
         ),
-        const SizedBox(height: 6),
         const SizedBox(height: 24),
         if (!editable) ...[
           Text(
@@ -267,7 +269,29 @@ class _CellPlannerState extends State<CellPlanner> {
             counterText: '',
           ),
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 24),
+        Text(
+          tr('Actividades de esta reunión'),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
+        if (editable) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              TextButton(
+                onPressed: busy ? null : () => chooseActivities(false),
+                child: Text(tr('Elegir actividades de esta reunión')),
+              ),
+              TextButton(
+                onPressed: busy ? null : () => chooseActivities(true),
+                child: Text(tr('Configurar actividades habituales')),
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 16),
         if (!items.any((i) => i['enabled'] != false))
           Padding(
             padding: EdgeInsets.symmetric(vertical: 16),
@@ -279,24 +303,13 @@ class _CellPlannerState extends State<CellPlanner> {
           PlannerActivityTile(
             key: ValueKey('activity-${item['key']}'),
             title: item['title'],
-            responsible:
-                {
-                  for (final p in participants) p['_id']: p['name'],
-                  for (final m in widget.model.members) m.id: m.name,
-                }[item['memberId']] ??
-                tr('Sin asignar'),
             children: [
               Text(tr("Responsable")),
               const SizedBox(height: 8),
               PersonPicker(
                 label: item['title'],
                 value: item['memberId'],
-                options: {
-                  for (final member in participants)
-                    member['_id'] as String: member['name'] as String,
-                  for (final member in widget.model.members)
-                    member.id: member.name,
-                },
+                options: people,
                 onChanged: editable && !busy
                     ? (value) {
                         setState(() => item['memberId'] = value);
@@ -334,25 +347,6 @@ class _CellPlannerState extends State<CellPlanner> {
             ],
           ),
         if (error != null) ...[Text(error!), const SizedBox(height: 16)],
-        const SizedBox(height: 12),
-        const SizedBox(height: 24),
-        if (editable)
-          CellDisclosure(
-            title: Text(tr('Gestionar actividades')),
-            tilePadding: EdgeInsets.zero,
-            childrenPadding: const EdgeInsets.only(bottom: 16),
-            children: [
-              TextButton(
-                onPressed: busy ? null : () => chooseActivities(false),
-                child: Text(tr("Elegir actividades de esta reunión")),
-              ),
-              TextButton(
-                onPressed: busy ? null : () => chooseActivities(true),
-                child: Text(tr("Configurar actividades habituales")),
-              ),
-              const SizedBox(height: 20),
-            ],
-          ),
       ],
     );
   }
