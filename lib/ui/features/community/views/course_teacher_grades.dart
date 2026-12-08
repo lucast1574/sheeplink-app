@@ -87,7 +87,11 @@ class _CourseTeacherGradesState extends State<CourseTeacherGrades> {
         ),
       ),
     );
-    if (mounted) setState(() => request = load());
+    if (mounted) {
+      setState(() {
+        request = load();
+      });
+    }
   }
 
   @override
@@ -101,7 +105,9 @@ class _CourseTeacherGradesState extends State<CourseTeacherGrades> {
             friendlyError(snapshot.error!),
             error: true,
             action: TextButton(
-              onPressed: () => setState(() => request = load()),
+              onPressed: () => setState(() {
+                request = load();
+              }),
               child: Text(tr('Reintentar')),
             ),
           ),

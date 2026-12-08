@@ -240,6 +240,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       Map<String, dynamic>? saved;
+      Map<String, dynamic>? gradesSaved;
       final client = ApiClient();
       client.dio.interceptors.clear();
       client.dio.interceptors.add(
@@ -262,6 +263,16 @@ void main() {
               data = [
                 {'memberId': 'ana', 'memberName': 'Ana'},
               ];
+            }
+            if (request.path.endsWith('/evaluations')) {
+              data = [
+                {'_id': 'exam', 'name': 'Evaluación demo', 'maxScore': 20},
+              ];
+            }
+            if (request.path.endsWith('/grades')) {
+              data = <dynamic>[];
+              if (request.method == 'POST')
+                gradesSaved = Map<String, dynamic>.from(request.data);
             }
             if (request.path.endsWith('/attendance')) {
               data = <dynamic>[];
@@ -328,6 +339,28 @@ void main() {
       expect(find.byType(CourseCover), findsNWidgets(2));
       await capture(tester, courseCapture, 'qa-course-tiles', pixelRatio: 1);
       await tester.tap(find.text('Fundamentos'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Notas del curso'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Evaluación demo'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.widgetWithText(TextFormField, 'Nota'), '18');
+      await tester.enterText(
+        find.widgetWithText(TextFormField, 'Comentario opcional'),
+        'Buen trabajo',
+      );
+      await tester.ensureVisible(find.text('Guardar notas'));
+      await tester.tap(find.text('Guardar notas'));
+      await tester.pumpAndSettle();
+      expect(gradesSaved?['records'], [
+        {
+          'evaluationId': 'exam',
+          'memberId': 'ana',
+          'score': 18,
+          'comment': 'Buen trabajo',
+        },
+      ]);
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       await tester.tap(find.text('Registrar asistencia'));
       await tester.pumpAndSettle();

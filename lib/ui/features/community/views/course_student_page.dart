@@ -29,7 +29,7 @@ class CourseStudentPage extends StatelessWidget {
   String attendanceLabel(String status) => switch (status) {
     'PRESENT' => tr('Presente'),
     'ABSENT' => tr('Ausente'),
-    'JUSTIFIED' => tr('Justificada'),
+    'EXCUSED' => tr('Justificada'),
     'LATE' => tr('Tardanza'),
     _ => status,
   };

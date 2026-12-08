@@ -166,7 +166,9 @@ class _CoursesViewState extends State<CoursesView> {
                   snapshot.error.toString(),
                   error: true,
                   action: TextButton(
-                    onPressed: () => setState(() => teaching = loadTeaching()),
+                    onPressed: () => setState(() {
+                      teaching = loadTeaching();
+                    }),
                     child: Text(tr('Reintentar')),
                   ),
                 )
