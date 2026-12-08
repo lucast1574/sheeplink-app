@@ -5771,6 +5771,180 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'La foto tardó demasiado en prepararse. Intenta con otra imagen.'**
   String get photoPickerFix2;
+
+  /// Cursos
+  ///
+  /// In es, this message translates to:
+  /// **'Cursos'**
+  String get m8d7151eb87df;
+
+  /// Cursos que enseño
+  ///
+  /// In es, this message translates to:
+  /// **'Cursos que enseño'**
+  String get m340d4aff3867;
+
+  /// Cursos que estudio
+  ///
+  /// In es, this message translates to:
+  /// **'Cursos que estudio'**
+  String get m8e0da30f297f;
+
+  /// Profesor
+  ///
+  /// In es, this message translates to:
+  /// **'Profesor'**
+  String get m9d83c027a012;
+
+  /// Próxima clase
+  ///
+  /// In es, this message translates to:
+  /// **'Próxima clase'**
+  String get m580ba14382dd;
+
+  /// Sin próxima clase programada
+  ///
+  /// In es, this message translates to:
+  /// **'Sin próxima clase programada'**
+  String get m3e71d7c26ad0;
+
+  /// Registrar asistencia
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar asistencia'**
+  String get meadfc1f1e351;
+
+  /// Notas del curso
+  ///
+  /// In es, this message translates to:
+  /// **'Notas del curso'**
+  String get mc5b0164cc88e;
+
+  /// Consulta y registra calificaciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta y registra calificaciones.'**
+  String get m327c0480cb74;
+
+  /// Aún no tienes cursos inscritos.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes cursos inscritos.'**
+  String get me32312058b70;
+
+  /// Resumen
+  ///
+  /// In es, this message translates to:
+  /// **'Resumen'**
+  String get m35414e5322be;
+
+  /// Notas
+  ///
+  /// In es, this message translates to:
+  /// **'Notas'**
+  String get m73035e47f793;
+
+  /// Promedio actual
+  ///
+  /// In es, this message translates to:
+  /// **'Promedio actual'**
+  String get mab2444e0e1b0;
+
+  /// Pendiente de calificar
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente de calificar'**
+  String get m387f27ac4856;
+
+  /// Aún no hay evaluaciones.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay evaluaciones.'**
+  String get mc2420e85c007;
+
+  /// Faltas injustificadas: {{p0}}
+  ///
+  /// In es, this message translates to:
+  /// **'Faltas injustificadas: {p0}'**
+  String m019db6f1978c(String p0);
+
+  /// Consulta con tu profesor sobre el acceso al curso.
+  ///
+  /// In es, this message translates to:
+  /// **'Consulta con tu profesor sobre el acceso al curso.'**
+  String get m9a26653b4867;
+
+  /// Aún no hay registros de asistencia.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay registros de asistencia.'**
+  String get m56b49c25cfac;
+
+  /// Justificada
+  ///
+  /// In es, this message translates to:
+  /// **'Justificada'**
+  String get m0b66004ab090;
+
+  /// Tardanza
+  ///
+  /// In es, this message translates to:
+  /// **'Tardanza'**
+  String get mae52950cc3a8;
+
+  /// Evaluaciones
+  ///
+  /// In es, this message translates to:
+  /// **'Evaluaciones'**
+  String get m8c161b8cc294;
+
+  /// Escribe una nota para guardar el comentario.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe una nota para guardar el comentario.'**
+  String get me4831970aeb2;
+
+  /// Revisa el rango de la nota.
+  ///
+  /// In es, this message translates to:
+  /// **'Revisa el rango de la nota.'**
+  String get mec838f846876;
+
+  /// Se perderán los cambios de las notas.
+  ///
+  /// In es, this message translates to:
+  /// **'Se perderán los cambios de las notas.'**
+  String get mb859a06d6ca6;
+
+  /// Nota máxima: {{p0}}
+  ///
+  /// In es, this message translates to:
+  /// **'Nota máxima: {p0}'**
+  String mf8341237eb3b(String p0);
+
+  /// Aún no hay alumnos inscritos.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no hay alumnos inscritos.'**
+  String get mf4789a72f0f7;
+
+  /// Nota
+  ///
+  /// In es, this message translates to:
+  /// **'Nota'**
+  String get m1a6b7be7e5a3;
+
+  /// Comentario opcional
+  ///
+  /// In es, this message translates to:
+  /// **'Comentario opcional'**
+  String get m5f57548ad139;
+
+  /// Guardar notas
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar notas'**
+  String get m9efafd2c5ee1;
 }
 
 class _AppLocalizationsDelegate

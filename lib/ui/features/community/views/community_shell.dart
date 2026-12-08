@@ -1,5 +1,5 @@
 import '../../../../l10n/locale.dart';
-import 'course_attendance.dart';
+import 'courses_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -137,6 +137,16 @@ class _CommunityShellState extends State<CommunityShell>
   @override
   Widget build(BuildContext context) {
     final model = widget.model;
+    final permissions = model.session!.permissions;
+    final teaches =
+        permissions.contains('academy.teach') ||
+        permissions.contains('academy.manage');
+    final showCourses =
+        teaches ||
+        permissions.contains('courses.study') ||
+        model.personal.courses.isNotEmpty;
+    // Normalise when a refresh changes the set of visible destinations.
+    final selectedTab = !showCourses && tab >= 2 ? 2 : tab;
     return PopScope(
       canPop: !model.dirty && !model.plannerBusy,
       onPopInvokedWithResult: (didPop, result) async {
@@ -209,30 +219,7 @@ class _CommunityShellState extends State<CommunityShell>
                     physics: const AlwaysScrollableScrollPhysics(),
                     keyboardDismissBehavior:
                         ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: EdgeInsets.fromLTRB(
-                      (tab == 1 ||
-                              (tab == 2 &&
-                                  (model.session!.permissions.contains(
-                                        'academy.teach',
-                                      ) ||
-                                      model.session!.permissions.contains(
-                                        'academy.manage',
-                                      ))))
-                          ? 12
-                          : 24,
-                      16,
-                      (tab == 1 ||
-                              (tab == 2 &&
-                                  (model.session!.permissions.contains(
-                                        'academy.teach',
-                                      ) ||
-                                      model.session!.permissions.contains(
-                                        'academy.manage',
-                                      ))))
-                          ? 12
-                          : 24,
-                      32,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
                     children: [
                       Center(
                         child: ConstrainedBox(
@@ -264,15 +251,10 @@ class _CommunityShellState extends State<CommunityShell>
                                   model: model,
                                   onAttendance: () => select(1),
                                 ),
-
-                                2
-                                    when model.session!.permissions.contains(
-                                          'academy.teach',
-                                        ) ||
-                                        model.session!.permissions.contains(
-                                          'academy.manage',
-                                        ) =>
-                                  CourseAttendance(model: model),
+                                2 when showCourses => CoursesView(
+                                  model: model,
+                                  teaches: teaches,
+                                ),
                                 _ => ProfileView(
                                   model: model,
                                   notifications: widget.notifications,
@@ -289,19 +271,19 @@ class _CommunityShellState extends State<CommunityShell>
           ),
         ),
         bottomNavigationBar: NavigationBar(
-          selectedIndex: tab,
-          onDestinationSelected: select,
+          selectedIndex: selectedTab,
+          onDestinationSelected: (index) =>
+              select(!showCourses && index == 2 ? 3 : index),
           destinations: [
             NavigationDestination(icon: AppIcon(Symbol.home), label: tr("Hoy")),
             NavigationDestination(
               icon: AppIcon(Symbol.people),
               label: tr("Mi célula"),
             ),
-            if (model.session!.permissions.contains('academy.teach') ||
-                model.session!.permissions.contains('academy.manage'))
+            if (showCourses)
               NavigationDestination(
-                icon: AppIcon(Symbol.calendar),
-                label: tr("Asistencia"),
+                icon: AppIcon(Symbol.book),
+                label: tr('Cursos'),
               ),
             NavigationDestination(
               icon: AppIcon(Symbol.user),

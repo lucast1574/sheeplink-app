@@ -4905,5 +4905,158 @@
   "@photoPickerFix2": {
     "description": "La foto tardó demasiado en prepararse. Intenta con otra imagen.",
     "placeholders": {}
+  },
+  "m8d7151eb87df": "Cursos",
+  "@m8d7151eb87df": {
+    "description": "Cursos",
+    "placeholders": {}
+  },
+  "m340d4aff3867": "Cursos que enseño",
+  "@m340d4aff3867": {
+    "description": "Cursos que enseño",
+    "placeholders": {}
+  },
+  "m8e0da30f297f": "Cursos que estudio",
+  "@m8e0da30f297f": {
+    "description": "Cursos que estudio",
+    "placeholders": {}
+  },
+  "m9d83c027a012": "Profesor",
+  "@m9d83c027a012": {
+    "description": "Profesor",
+    "placeholders": {}
+  },
+  "m580ba14382dd": "Próxima clase",
+  "@m580ba14382dd": {
+    "description": "Próxima clase",
+    "placeholders": {}
+  },
+  "m3e71d7c26ad0": "Sin próxima clase programada",
+  "@m3e71d7c26ad0": {
+    "description": "Sin próxima clase programada",
+    "placeholders": {}
+  },
+  "meadfc1f1e351": "Registrar asistencia",
+  "@meadfc1f1e351": {
+    "description": "Registrar asistencia",
+    "placeholders": {}
+  },
+  "mc5b0164cc88e": "Notas del curso",
+  "@mc5b0164cc88e": {
+    "description": "Notas del curso",
+    "placeholders": {}
+  },
+  "m327c0480cb74": "Consulta y registra calificaciones.",
+  "@m327c0480cb74": {
+    "description": "Consulta y registra calificaciones.",
+    "placeholders": {}
+  },
+  "me32312058b70": "Aún no tienes cursos inscritos.",
+  "@me32312058b70": {
+    "description": "Aún no tienes cursos inscritos.",
+    "placeholders": {}
+  },
+  "m35414e5322be": "Resumen",
+  "@m35414e5322be": {
+    "description": "Resumen",
+    "placeholders": {}
+  },
+  "m73035e47f793": "Notas",
+  "@m73035e47f793": {
+    "description": "Notas",
+    "placeholders": {}
+  },
+  "mab2444e0e1b0": "Promedio actual",
+  "@mab2444e0e1b0": {
+    "description": "Promedio actual",
+    "placeholders": {}
+  },
+  "m387f27ac4856": "Pendiente de calificar",
+  "@m387f27ac4856": {
+    "description": "Pendiente de calificar",
+    "placeholders": {}
+  },
+  "mc2420e85c007": "Aún no hay evaluaciones.",
+  "@mc2420e85c007": {
+    "description": "Aún no hay evaluaciones.",
+    "placeholders": {}
+  },
+  "m019db6f1978c": "Faltas injustificadas: {p0}",
+  "@m019db6f1978c": {
+    "description": "Faltas injustificadas: {{p0}}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m9a26653b4867": "Consulta con tu profesor sobre el acceso al curso.",
+  "@m9a26653b4867": {
+    "description": "Consulta con tu profesor sobre el acceso al curso.",
+    "placeholders": {}
+  },
+  "m56b49c25cfac": "Aún no hay registros de asistencia.",
+  "@m56b49c25cfac": {
+    "description": "Aún no hay registros de asistencia.",
+    "placeholders": {}
+  },
+  "m0b66004ab090": "Justificada",
+  "@m0b66004ab090": {
+    "description": "Justificada",
+    "placeholders": {}
+  },
+  "mae52950cc3a8": "Tardanza",
+  "@mae52950cc3a8": {
+    "description": "Tardanza",
+    "placeholders": {}
+  },
+  "m8c161b8cc294": "Evaluaciones",
+  "@m8c161b8cc294": {
+    "description": "Evaluaciones",
+    "placeholders": {}
+  },
+  "me4831970aeb2": "Escribe una nota para guardar el comentario.",
+  "@me4831970aeb2": {
+    "description": "Escribe una nota para guardar el comentario.",
+    "placeholders": {}
+  },
+  "mec838f846876": "Revisa el rango de la nota.",
+  "@mec838f846876": {
+    "description": "Revisa el rango de la nota.",
+    "placeholders": {}
+  },
+  "mb859a06d6ca6": "Se perderán los cambios de las notas.",
+  "@mb859a06d6ca6": {
+    "description": "Se perderán los cambios de las notas.",
+    "placeholders": {}
+  },
+  "mf8341237eb3b": "Nota máxima: {p0}",
+  "@mf8341237eb3b": {
+    "description": "Nota máxima: {{p0}}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "mf4789a72f0f7": "Aún no hay alumnos inscritos.",
+  "@mf4789a72f0f7": {
+    "description": "Aún no hay alumnos inscritos.",
+    "placeholders": {}
+  },
+  "m1a6b7be7e5a3": "Nota",
+  "@m1a6b7be7e5a3": {
+    "description": "Nota",
+    "placeholders": {}
+  },
+  "m5f57548ad139": "Comentario opcional",
+  "@m5f57548ad139": {
+    "description": "Comentario opcional",
+    "placeholders": {}
+  },
+  "m9efafd2c5ee1": "Guardar notas",
+  "@m9efafd2c5ee1": {
+    "description": "Guardar notas",
+    "placeholders": {}
   }
 }

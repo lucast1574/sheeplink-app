@@ -1,3 +1,4 @@
+import 'package:sheeplink/domain/models/personal_profile.dart';
 import 'package:sheeplink/ui/core/widgets/person_picker.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -275,6 +276,28 @@ void main() {
       final repo = ApiCommunityRepository(client);
       final model = CommunityViewModel(repo)
         ..restoring = false
+        ..personal = PersonalProfile.fromJson({
+          'courses': [
+            {
+              '_id': 'studied',
+              'name': 'Liderazgo y servicio',
+              'leaderId': {'name': 'Ana'},
+              'evaluations': [
+                {'_id': 'assignment', 'name': 'Reflexión', 'maxScore': 20},
+              ],
+              'grades': [
+                {
+                  'evaluationId': 'assignment',
+                  'score': 17,
+                  'comment': 'Buena reflexión',
+                },
+              ],
+              'attendanceHistory': [
+                {'date': '2026-11-11', 'status': 'PRESENT'},
+              ],
+            },
+          ],
+        })
         ..session = const Session(
           id: 'teacher',
           name: 'Maestro',
@@ -300,11 +323,13 @@ void main() {
             .last,
         'Perfil',
       );
-      await tester.tap(find.text('Asistencia'));
+      await tester.tap(find.text('Cursos'));
       await tester.pumpAndSettle();
       expect(find.byType(CourseCover), findsNWidgets(2));
       await capture(tester, courseCapture, 'qa-course-tiles', pixelRatio: 1);
       await tester.tap(find.text('Fundamentos'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Registrar asistencia'));
       await tester.pumpAndSettle();
       expect(find.byType(AttendancePersonCard), findsOneWidget);
       await tester.tap(find.text('Presente'));
@@ -320,7 +345,18 @@ void main() {
       );
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
       expect(find.byType(CourseCover), findsNWidgets(2));
+      await tester.ensureVisible(find.text('Liderazgo y servicio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Liderazgo y servicio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Notas'));
+      await tester.pumpAndSettle();
+      expect(find.text('17 / 20'), findsOneWidget);
+      expect(find.text('Buena reflexión'), findsOneWidget);
+      expect(find.text('Registrar asistencia'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       notices.dispose();

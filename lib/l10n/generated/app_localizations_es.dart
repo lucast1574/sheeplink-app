@@ -3212,4 +3212,96 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get photoPickerFix2 =>
       'La foto tardó demasiado en prepararse. Intenta con otra imagen.';
+
+  @override
+  String get m8d7151eb87df => 'Cursos';
+
+  @override
+  String get m340d4aff3867 => 'Cursos que enseño';
+
+  @override
+  String get m8e0da30f297f => 'Cursos que estudio';
+
+  @override
+  String get m9d83c027a012 => 'Profesor';
+
+  @override
+  String get m580ba14382dd => 'Próxima clase';
+
+  @override
+  String get m3e71d7c26ad0 => 'Sin próxima clase programada';
+
+  @override
+  String get meadfc1f1e351 => 'Registrar asistencia';
+
+  @override
+  String get mc5b0164cc88e => 'Notas del curso';
+
+  @override
+  String get m327c0480cb74 => 'Consulta y registra calificaciones.';
+
+  @override
+  String get me32312058b70 => 'Aún no tienes cursos inscritos.';
+
+  @override
+  String get m35414e5322be => 'Resumen';
+
+  @override
+  String get m73035e47f793 => 'Notas';
+
+  @override
+  String get mab2444e0e1b0 => 'Promedio actual';
+
+  @override
+  String get m387f27ac4856 => 'Pendiente de calificar';
+
+  @override
+  String get mc2420e85c007 => 'Aún no hay evaluaciones.';
+
+  @override
+  String m019db6f1978c(String p0) {
+    return 'Faltas injustificadas: $p0';
+  }
+
+  @override
+  String get m9a26653b4867 =>
+      'Consulta con tu profesor sobre el acceso al curso.';
+
+  @override
+  String get m56b49c25cfac => 'Aún no hay registros de asistencia.';
+
+  @override
+  String get m0b66004ab090 => 'Justificada';
+
+  @override
+  String get mae52950cc3a8 => 'Tardanza';
+
+  @override
+  String get m8c161b8cc294 => 'Evaluaciones';
+
+  @override
+  String get me4831970aeb2 => 'Escribe una nota para guardar el comentario.';
+
+  @override
+  String get mec838f846876 => 'Revisa el rango de la nota.';
+
+  @override
+  String get mb859a06d6ca6 => 'Se perderán los cambios de las notas.';
+
+  @override
+  String mf8341237eb3b(String p0) {
+    return 'Nota máxima: $p0';
+  }
+
+  @override
+  String get mf4789a72f0f7 => 'Aún no hay alumnos inscritos.';
+
+  @override
+  String get m1a6b7be7e5a3 => 'Nota';
+
+  @override
+  String get m5f57548ad139 => 'Comentario opcional';
+
+  @override
+  String get m9efafd2c5ee1 => 'Guardar notas';
 }

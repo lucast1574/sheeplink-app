@@ -1,6 +1,7 @@
 import '../../l10n/locale.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'community.dart';
+import 'course_progress.dart';
 
 class ServiceAssignment {
   const ServiceAssignment({
@@ -130,6 +131,8 @@ class PersonalProfile {
     this.ministries = const [],
     this.responsibilities = const [],
     this.assignments = const [],
+    this.courses = const [],
+    this.courseSchedule = const {},
     this.cell,
   });
   final String phone;
@@ -137,6 +140,12 @@ class PersonalProfile {
   final List<String> roles, ministries, responsibilities;
   final List<ServiceAssignment> assignments;
   final Cell? cell;
+  final List<CourseProgress> courses;
+  final Map<String, List<String>> courseSchedule;
+
+  Iterable<String> classesFor(String courseId) =>
+      courseSchedule[courseId] ?? const [];
+
   factory PersonalProfile.fromJson(Map<String, dynamic> data) =>
       PersonalProfile(
         phone: data['phone'] as String? ?? '',
@@ -168,8 +177,27 @@ class PersonalProfile {
                 (e) => ServiceAssignment.fromJson(e as Map<String, dynamic>),
               ),
         ),
+        courses: [
+          for (final row in courseRows(data['courses']))
+            CourseProgress.fromJson(row),
+        ],
+        courseSchedule: _courseSchedule(data['calendar']),
         cell: data['cell'] is Map<String, dynamic>
             ? Cell.fromJson(data['cell'] as Map<String, dynamic>)
             : null,
       );
+}
+
+Map<String, List<String>> _courseSchedule(Object? raw) {
+  final result = <String, List<String>>{};
+  for (final row in courseRows(raw)) {
+    if (row['kind'] != 'COURSE') continue;
+    if (row['courseId'] case final String id) {
+      final date = row['date'];
+      if (date is String && DateTime.tryParse(date) != null) {
+        result.putIfAbsent(id, () => []).add(date);
+      }
+    }
+  }
+  return result;
 }

@@ -11,6 +11,7 @@ enum Symbol {
   bell,
   gift,
   calendar,
+  book,
   camera,
   edit,
   logout,
@@ -39,6 +40,8 @@ class AppIcon extends StatelessWidget {
         '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',
     Symbol.gift:
         '<path d="M3 10h18v4H3zM5 14v7h14v-7M12 10v11"/><path d="M12 10C3 10 5 1 9 4c2 1 3 6 3 6Zm0 0c9 0 7-9 3-6-2 1-3 6-3 6Z"/>',
+    Symbol.book:
+        '<path d="M12 7v14m0-14c-3-3-6-3-9-3v15c3 0 6 0 9 2 3-2 6-2 9-2V4c-3 0-6 0-9 3Z"/>',
     Symbol.calendar:
         '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/>',
   };

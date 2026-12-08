@@ -3188,4 +3188,95 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get photoPickerFix2 =>
       'The photo took too long to prepare. Try another image.';
+
+  @override
+  String get m8d7151eb87df => 'Courses';
+
+  @override
+  String get m340d4aff3867 => 'Courses I teach';
+
+  @override
+  String get m8e0da30f297f => 'Courses I study';
+
+  @override
+  String get m9d83c027a012 => 'Teacher';
+
+  @override
+  String get m580ba14382dd => 'Next class';
+
+  @override
+  String get m3e71d7c26ad0 => 'No upcoming class scheduled';
+
+  @override
+  String get meadfc1f1e351 => 'Take attendance';
+
+  @override
+  String get mc5b0164cc88e => 'Course grades';
+
+  @override
+  String get m327c0480cb74 => 'Review and record grades.';
+
+  @override
+  String get me32312058b70 => 'You are not enrolled in any courses yet.';
+
+  @override
+  String get m35414e5322be => 'Overview';
+
+  @override
+  String get m73035e47f793 => 'Grades';
+
+  @override
+  String get mab2444e0e1b0 => 'Current average';
+
+  @override
+  String get m387f27ac4856 => 'Not graded yet';
+
+  @override
+  String get mc2420e85c007 => 'There are no assessments yet.';
+
+  @override
+  String m019db6f1978c(String p0) {
+    return 'Unexcused absences: $p0';
+  }
+
+  @override
+  String get m9a26653b4867 => 'Ask your teacher about access to this course.';
+
+  @override
+  String get m56b49c25cfac => 'There are no attendance records yet.';
+
+  @override
+  String get m0b66004ab090 => 'Excused';
+
+  @override
+  String get mae52950cc3a8 => 'Late';
+
+  @override
+  String get m8c161b8cc294 => 'Assessments';
+
+  @override
+  String get me4831970aeb2 => 'Enter a grade to save the comment.';
+
+  @override
+  String get mec838f846876 => 'Check the valid grade range.';
+
+  @override
+  String get mb859a06d6ca6 => 'Your unsaved grade changes will be lost.';
+
+  @override
+  String mf8341237eb3b(String p0) {
+    return 'Maximum grade: $p0';
+  }
+
+  @override
+  String get mf4789a72f0f7 => 'There are no enrolled students yet.';
+
+  @override
+  String get m1a6b7be7e5a3 => 'Grade';
+
+  @override
+  String get m5f57548ad139 => 'Optional comment';
+
+  @override
+  String get m9efafd2c5ee1 => 'Save grades';
 }

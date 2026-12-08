@@ -3212,4 +3212,95 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get photoPickerFix2 =>
       'A foto demorou demais para ser preparada. Tente outra imagem.';
+
+  @override
+  String get m8d7151eb87df => 'Cursos';
+
+  @override
+  String get m340d4aff3867 => 'Cursos que ensino';
+
+  @override
+  String get m8e0da30f297f => 'Cursos que estudo';
+
+  @override
+  String get m9d83c027a012 => 'Professor';
+
+  @override
+  String get m580ba14382dd => 'Próxima aula';
+
+  @override
+  String get m3e71d7c26ad0 => 'Nenhuma aula agendada';
+
+  @override
+  String get meadfc1f1e351 => 'Registrar presença';
+
+  @override
+  String get mc5b0164cc88e => 'Notas do curso';
+
+  @override
+  String get m327c0480cb74 => 'Consulte e registre notas.';
+
+  @override
+  String get me32312058b70 => 'Você ainda não está inscrito em cursos.';
+
+  @override
+  String get m35414e5322be => 'Resumo';
+
+  @override
+  String get m73035e47f793 => 'Notas';
+
+  @override
+  String get mab2444e0e1b0 => 'Média atual';
+
+  @override
+  String get m387f27ac4856 => 'Aguardando nota';
+
+  @override
+  String get mc2420e85c007 => 'Ainda não há avaliações.';
+
+  @override
+  String m019db6f1978c(String p0) {
+    return 'Faltas não justificadas: $p0';
+  }
+
+  @override
+  String get m9a26653b4867 => 'Consulte seu professor sobre o acesso ao curso.';
+
+  @override
+  String get m56b49c25cfac => 'Ainda não há registros de presença.';
+
+  @override
+  String get m0b66004ab090 => 'Justificada';
+
+  @override
+  String get mae52950cc3a8 => 'Atraso';
+
+  @override
+  String get m8c161b8cc294 => 'Avaliações';
+
+  @override
+  String get me4831970aeb2 => 'Insira uma nota para salvar o comentário.';
+
+  @override
+  String get mec838f846876 => 'Confira o intervalo permitido para a nota.';
+
+  @override
+  String get mb859a06d6ca6 => 'As alterações nas notas serão perdidas.';
+
+  @override
+  String mf8341237eb3b(String p0) {
+    return 'Nota máxima: $p0';
+  }
+
+  @override
+  String get mf4789a72f0f7 => 'Ainda não há alunos inscritos.';
+
+  @override
+  String get m1a6b7be7e5a3 => 'Nota';
+
+  @override
+  String get m5f57548ad139 => 'Comentário opcional';
+
+  @override
+  String get m9efafd2c5ee1 => 'Salvar notas';
 }
