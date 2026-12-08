@@ -271,8 +271,9 @@ void main() {
             }
             if (request.path.endsWith('/grades')) {
               data = <dynamic>[];
-              if (request.method == 'POST')
+              if (request.method == 'POST') {
                 gradesSaved = Map<String, dynamic>.from(request.data);
+              }
             }
             if (request.path.endsWith('/attendance')) {
               data = <dynamic>[];
