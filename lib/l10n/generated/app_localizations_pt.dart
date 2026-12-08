@@ -3303,4 +3303,49 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get m9efafd2c5ee1 => 'Salvar notas';
+
+  @override
+  String get m573fb641b1e9 => 'A fazer';
+
+  @override
+  String get m266a88fe18ef => 'Sala de aula';
+
+  @override
+  String get mb355d7489101 => 'Materiais e tarefas';
+
+  @override
+  String get m4d92311a4319 => 'Guias, leituras e entregas';
+
+  @override
+  String get mbcd4f27a22b7 => 'Alunos';
+
+  @override
+  String get meaa427f601d8 => '1 aluno inscrito';
+
+  @override
+  String m2cfc8638f92a(Object p0) {
+    return '$p0 alunos inscritos';
+  }
+
+  @override
+  String get mdc11f2796321 => 'Revisar 1 entrega';
+
+  @override
+  String m5391ab2218c9(Object p0) {
+    return 'Revisar $p0 entregas';
+  }
+
+  @override
+  String get m79d6d599f749 => 'Completar 1 nota';
+
+  @override
+  String mb85657d141ff(Object p0) {
+    return 'Completar $p0 notas';
+  }
+
+  @override
+  String get m22b049272363 => 'Tudo em dia.';
+
+  @override
+  String get mfb752e908962 => 'Não foi possível abrir o curso na web.';
 }

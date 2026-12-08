@@ -3279,4 +3279,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m9efafd2c5ee1 => 'Save grades';
+
+  @override
+  String get m573fb641b1e9 => 'To do';
+
+  @override
+  String get m266a88fe18ef => 'Classroom';
+
+  @override
+  String get mb355d7489101 => 'Materials and assignments';
+
+  @override
+  String get m4d92311a4319 => 'Guides, readings and submissions';
+
+  @override
+  String get mbcd4f27a22b7 => 'Students';
+
+  @override
+  String get meaa427f601d8 => '1 enrolled student';
+
+  @override
+  String m2cfc8638f92a(Object p0) {
+    return '$p0 enrolled students';
+  }
+
+  @override
+  String get mdc11f2796321 => 'Review 1 submission';
+
+  @override
+  String m5391ab2218c9(Object p0) {
+    return 'Review $p0 submissions';
+  }
+
+  @override
+  String get m79d6d599f749 => 'Complete 1 grade';
+
+  @override
+  String mb85657d141ff(Object p0) {
+    return 'Complete $p0 grades';
+  }
+
+  @override
+  String get m22b049272363 => 'All caught up.';
+
+  @override
+  String get mfb752e908962 => 'We couldn’t open the course on the web.';
 }

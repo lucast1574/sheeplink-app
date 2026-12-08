@@ -8,16 +8,21 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/feedback_panel.dart';
 import '../view_models/community_view_model.dart';
-import 'course_attendance.dart';
 import 'course_cover.dart';
 import 'course_page.dart';
 import 'course_student_page.dart';
-import 'course_teacher_grades.dart';
+import 'course_teacher_page.dart';
 
 class CoursesView extends StatefulWidget {
-  const CoursesView({super.key, required this.model, required this.teaches});
+  const CoursesView({
+    super.key,
+    required this.model,
+    required this.teaches,
+    required this.navigation,
+  });
   final CommunityViewModel model;
   final bool teaches;
+  final Widget Function(BuildContext) navigation;
 
   @override
   State<CoursesView> createState() => _CoursesViewState();
@@ -63,79 +68,17 @@ class _CoursesViewState extends State<CoursesView> {
   }
 
   void openTeacher(Map<String, dynamic> course, Iterable<String> classes) {
-    final name = course['name'] as String;
-    openCoursePage(
-      context,
-      tr('Cursos'),
-      ListView(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-        children: [
-          Text(name, style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(
-            [
-              tr('Profesor'),
-              if (course['groupName'] case final String group) group,
-            ].join(' · '),
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => CoursePage(
+          title: tr('Cursos'),
+          bottomNavigationBar: widget.navigation(context),
+          body: CourseTeacherPage(
+            model: widget.model,
+            course: course,
+            classes: classes,
           ),
-          const SizedBox(height: 24),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              color: AppTheme.leaf,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    tr('Próxima clase'),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(nextCourseClass(classes)),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    icon: const AppIcon(
-                      Symbol.calendar,
-                      color: Colors.white,
-                      size: 20,
-                    ),
-                    label: Text(tr('Registrar asistencia')),
-                    onPressed: () => openCoursePage(
-                      context,
-                      tr('Asistencia'),
-                      ListView(
-                        padding: const EdgeInsets.all(20),
-                        keyboardDismissBehavior:
-                            ScrollViewKeyboardDismissBehavior.onDrag,
-                        children: [
-                          CourseRoster(model: widget.model, course: course),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
-          _CourseEntry(
-            title: tr('Notas del curso'),
-            description: tr('Consulta y registra calificaciones.'),
-            icon: Symbol.edit,
-            onTap: () => openCoursePage(
-              context,
-              tr('Notas del curso'),
-              CourseTeacherGrades(
-                model: widget.model,
-                courseId: course['_id'] as String,
-                courseName: name,
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

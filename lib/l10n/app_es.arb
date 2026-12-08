@@ -5058,5 +5058,82 @@
   "@m9efafd2c5ee1": {
     "description": "Guardar notas",
     "placeholders": {}
+  },
+  "m573fb641b1e9": "Por hacer",
+  "@m573fb641b1e9": {
+    "description": "Por hacer",
+    "placeholders": {}
+  },
+  "m266a88fe18ef": "Aula",
+  "@m266a88fe18ef": {
+    "description": "Aula",
+    "placeholders": {}
+  },
+  "mb355d7489101": "Materiales y tareas",
+  "@mb355d7489101": {
+    "description": "Materiales y tareas",
+    "placeholders": {}
+  },
+  "m4d92311a4319": "Guías, lecturas y entregas",
+  "@m4d92311a4319": {
+    "description": "Guías, lecturas y entregas",
+    "placeholders": {}
+  },
+  "mbcd4f27a22b7": "Alumnos",
+  "@mbcd4f27a22b7": {
+    "description": "Alumnos",
+    "placeholders": {}
+  },
+  "meaa427f601d8": "1 inscrito",
+  "@meaa427f601d8": {
+    "description": "1 inscrito",
+    "placeholders": {}
+  },
+  "m2cfc8638f92a": "{p0} inscritos",
+  "@m2cfc8638f92a": {
+    "description": "{{p0}} inscritos",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "mdc11f2796321": "Revisar 1 entrega",
+  "@mdc11f2796321": {
+    "description": "Revisar 1 entrega",
+    "placeholders": {}
+  },
+  "m5391ab2218c9": "Revisar {p0} entregas",
+  "@m5391ab2218c9": {
+    "description": "Revisar {{p0}} entregas",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m79d6d599f749": "Completar 1 nota",
+  "@m79d6d599f749": {
+    "description": "Completar 1 nota",
+    "placeholders": {}
+  },
+  "mb85657d141ff": "Completar {p0} notas",
+  "@mb85657d141ff": {
+    "description": "Completar {{p0}} notas",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m22b049272363": "Todo al día.",
+  "@m22b049272363": {
+    "description": "Todo al día.",
+    "placeholders": {}
+  },
+  "mfb752e908962": "No pudimos abrir el curso en la web.",
+  "@mfb752e908962": {
+    "description": "No pudimos abrir el curso en la web.",
+    "placeholders": {}
   }
 }

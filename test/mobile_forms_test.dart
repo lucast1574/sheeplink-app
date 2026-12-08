@@ -264,6 +264,36 @@ void main() {
                 {'memberId': 'ana', 'memberName': 'Ana'},
               ];
             }
+            if (request.path.endsWith('/weekly')) {
+              data = {
+                'canReview': true,
+                'items': [
+                  {
+                    'id': 'reflection',
+                    'kind': 'activity',
+                    'title': 'Reflexión semanal',
+                  },
+                ],
+              };
+            }
+            if (request.path.endsWith('/submissions')) {
+              data = [
+                {
+                  'gradable': true,
+                  'attempts': [
+                    {'id': 'pending'},
+                  ],
+                },
+                {
+                  'gradable': true,
+                  'score': 17,
+                  'attempts': [
+                    {'id': 'reviewed'},
+                  ],
+                },
+                {'gradable': true, 'attempts': []},
+              ];
+            }
             if (request.path.endsWith('/evaluations')) {
               data = [
                 {'_id': 'exam', 'name': 'Evaluación demo', 'maxScore': 20},
@@ -341,7 +371,12 @@ void main() {
       await capture(tester, courseCapture, 'qa-course-tiles', pixelRatio: 1);
       await tester.tap(find.text('Fundamentos'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Notas del curso'));
+      expect(find.text('Resumen'), findsOneWidget);
+      expect(find.text('Por hacer'), findsOneWidget);
+      expect(find.text('Materiales y tareas'), findsOneWidget);
+      expect(find.text('Revisar 1 entrega'), findsOneWidget);
+      expect(find.text('Completar 1 nota'), findsOneWidget);
+      await tester.tap(find.text('Notas').hitTestable());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Evaluación demo'));
       await tester.pumpAndSettle();
@@ -361,7 +396,7 @@ void main() {
           'comment': 'Buen trabajo',
         },
       ]);
-      await tester.binding.handlePopRoute();
+      await tester.tap(find.text('Resumen'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Registrar asistencia'));
       await tester.pumpAndSettle();
@@ -377,8 +412,6 @@ void main() {
         'qa-course-attendance',
         pixelRatio: 1,
       );
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(CourseCover), findsNWidgets(2));

@@ -5,9 +5,15 @@ import '../../../core/widgets/app_icon.dart';
 
 /// Secondary course screens share the same back action and reading width.
 class CoursePage extends StatelessWidget {
-  const CoursePage({super.key, required this.title, required this.body});
+  const CoursePage({
+    super.key,
+    required this.title,
+    required this.body,
+    this.bottomNavigationBar,
+  });
   final String title;
   final Widget body;
+  final Widget? bottomNavigationBar;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -19,6 +25,7 @@ class CoursePage extends StatelessWidget {
         icon: const RotatedBox(quarterTurns: 2, child: AppIcon(Symbol.arrow)),
       ),
     ),
+    bottomNavigationBar: bottomNavigationBar,
     body: SafeArea(
       child: Align(
         alignment: Alignment.topCenter,

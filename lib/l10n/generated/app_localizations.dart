@@ -5945,6 +5945,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Guardar notas'**
   String get m9efafd2c5ee1;
+
+  /// Por hacer
+  ///
+  /// In es, this message translates to:
+  /// **'Por hacer'**
+  String get m573fb641b1e9;
+
+  /// Aula
+  ///
+  /// In es, this message translates to:
+  /// **'Aula'**
+  String get m266a88fe18ef;
+
+  /// Materiales y tareas
+  ///
+  /// In es, this message translates to:
+  /// **'Materiales y tareas'**
+  String get mb355d7489101;
+
+  /// Guías, lecturas y entregas
+  ///
+  /// In es, this message translates to:
+  /// **'Guías, lecturas y entregas'**
+  String get m4d92311a4319;
+
+  /// Alumnos
+  ///
+  /// In es, this message translates to:
+  /// **'Alumnos'**
+  String get mbcd4f27a22b7;
+
+  /// 1 inscrito
+  ///
+  /// In es, this message translates to:
+  /// **'1 inscrito'**
+  String get meaa427f601d8;
+
+  /// {{p0}} inscritos
+  ///
+  /// In es, this message translates to:
+  /// **'{p0} inscritos'**
+  String m2cfc8638f92a(Object p0);
+
+  /// Revisar 1 entrega
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar 1 entrega'**
+  String get mdc11f2796321;
+
+  /// Revisar {{p0}} entregas
+  ///
+  /// In es, this message translates to:
+  /// **'Revisar {p0} entregas'**
+  String m5391ab2218c9(Object p0);
+
+  /// Completar 1 nota
+  ///
+  /// In es, this message translates to:
+  /// **'Completar 1 nota'**
+  String get m79d6d599f749;
+
+  /// Completar {{p0}} notas
+  ///
+  /// In es, this message translates to:
+  /// **'Completar {p0} notas'**
+  String mb85657d141ff(Object p0);
+
+  /// Todo al día.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo al día.'**
+  String get m22b049272363;
+
+  /// No pudimos abrir el curso en la web.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos abrir el curso en la web.'**
+  String get mfb752e908962;
 }
 
 class _AppLocalizationsDelegate

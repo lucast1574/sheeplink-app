@@ -56,10 +56,6 @@ class _CourseRosterState extends State<CourseRoster> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(
-        widget.course['name'],
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      Text(
         tr("Asistencia · {{p0}}", {
           'p0': DateFormat.MMMMEEEEd(appLocale).format(DateTime.now()),
         }),

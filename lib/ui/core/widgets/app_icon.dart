@@ -14,6 +14,7 @@ enum Symbol {
   book,
   camera,
   edit,
+  document,
   logout,
 }
 
@@ -23,6 +24,7 @@ class AppIcon extends StatelessWidget {
   final Color? color;
   final double size;
   static const paths = {
+    Symbol.document: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',
     Symbol.edit: '<path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/>',
     Symbol.logout: '<path d="M9 4H4v16h5m6-12 4 4-4 4m-6-4h10"/>',
     Symbol.camera:

@@ -134,6 +134,25 @@ class _CommunityShellState extends State<CommunityShell>
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
+  Widget navigationBar(
+    int selected,
+    bool showCourses,
+    ValueChanged<int> onSelect,
+  ) => NavigationBar(
+    selectedIndex: selected,
+    onDestinationSelected: onSelect,
+    destinations: [
+      NavigationDestination(icon: AppIcon(Symbol.home), label: tr('Hoy')),
+      NavigationDestination(
+        icon: AppIcon(Symbol.people),
+        label: tr('Mi célula'),
+      ),
+      if (showCourses)
+        NavigationDestination(icon: AppIcon(Symbol.book), label: tr('Cursos')),
+      NavigationDestination(icon: AppIcon(Symbol.user), label: tr('Perfil')),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final model = widget.model;
@@ -254,6 +273,11 @@ class _CommunityShellState extends State<CommunityShell>
                                 2 when showCourses => CoursesView(
                                   model: model,
                                   teaches: teaches,
+                                  navigation: (routeContext) =>
+                                      navigationBar(2, true, (index) {
+                                        Navigator.of(routeContext).pop();
+                                        select(index);
+                                      }),
                                 ),
                                 _ => ProfileView(
                                   model: model,
@@ -270,26 +294,10 @@ class _CommunityShellState extends State<CommunityShell>
             ],
           ),
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: selectedTab,
-          onDestinationSelected: (index) =>
-              select(!showCourses && index == 2 ? 3 : index),
-          destinations: [
-            NavigationDestination(icon: AppIcon(Symbol.home), label: tr("Hoy")),
-            NavigationDestination(
-              icon: AppIcon(Symbol.people),
-              label: tr("Mi célula"),
-            ),
-            if (showCourses)
-              NavigationDestination(
-                icon: AppIcon(Symbol.book),
-                label: tr('Cursos'),
-              ),
-            NavigationDestination(
-              icon: AppIcon(Symbol.user),
-              label: tr("Perfil"),
-            ),
-          ],
+        bottomNavigationBar: navigationBar(
+          selectedTab,
+          showCourses,
+          (index) => select(!showCourses && index == 2 ? 3 : index),
         ),
       ),
     );

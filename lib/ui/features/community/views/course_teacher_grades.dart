@@ -7,48 +7,36 @@ import '../../../../domain/models/course_progress.dart';
 import '../../../../l10n/locale.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/feedback_panel.dart';
-import '../view_models/community_view_model.dart';
 import 'course_page.dart';
 
 typedef RosterStudent = ({String id, String name});
-typedef EvaluationData = ({
-  List<CourseEvaluation> evaluations,
-  List<RosterStudent> students,
-  Map<(String, String), CourseGrade> grades,
-});
 
-class CourseTeacherGrades extends StatefulWidget {
-  const CourseTeacherGrades({
-    super.key,
-    required this.model,
-    required this.courseId,
-    required this.courseName,
-  });
+class CourseGradebook {
+  const CourseGradebook(this.evaluations, this.students, this.grades);
+  final List<CourseEvaluation> evaluations;
+  final List<RosterStudent> students;
+  final Map<(String, String), CourseGrade> grades;
 
-  final CommunityViewModel model;
-  final String courseId, courseName;
+  int missingFor(CourseEvaluation evaluation) => students
+      .where((student) => !grades.containsKey((evaluation.id, student.id)))
+      .length;
 
-  @override
-  State<CourseTeacherGrades> createState() => _CourseTeacherGradesState();
-}
-
-class _CourseTeacherGradesState extends State<CourseTeacherGrades> {
-  late Future<EvaluationData> request = load();
-  String get root => '/academy/courses/${widget.courseId}';
-  ApiCommunityRepository get repository =>
-      widget.model.repository as ApiCommunityRepository;
-
-  Future<EvaluationData> load() async {
+  static Future<CourseGradebook> load(
+    ApiCommunityRepository repository,
+    String courseId,
+  ) async {
     final response = await Future.wait([
       for (final resource in ['evaluations', 'students', 'grades'])
-        repository.client.dio.get<List<dynamic>>('$root/$resource'),
+        repository.client.dio.get<List<dynamic>>(
+          '/academy/courses/$courseId/$resource',
+        ),
     ]);
-    return (
-      evaluations: [
+    return CourseGradebook(
+      [
         for (final row in courseRows(response[0].data))
           CourseEvaluation.fromJson(row),
       ],
-      students: [
+      [
         for (final row in courseRows(response[1].data))
           if (row['result'] != 'REMOVED' && row['memberId'] is String)
             (
@@ -56,7 +44,7 @@ class _CourseTeacherGradesState extends State<CourseTeacherGrades> {
               name: row['memberName'] as String? ?? tr('Alumno'),
             ),
       ],
-      grades: {
+      {
         for (final row in courseRows(response[2].data))
           (row['evaluationId'] as String, row['memberId'] as String):
               CourseGrade.fromJson(row),
@@ -65,82 +53,55 @@ class _CourseTeacherGradesState extends State<CourseTeacherGrades> {
   }
 
   Future<void> openEvaluation(
+    BuildContext context,
+    ApiCommunityRepository repository,
+    String courseId,
     CourseEvaluation evaluation,
-    EvaluationData data,
-  ) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => CoursePage(
-          title: tr('Notas del curso'),
-          body: _EvaluationForm(
-            evaluation: evaluation,
-            students: data.students,
-            grades: {
-              for (final student in data.students)
-                student.id: data.grades[(evaluation.id, student.id)],
-            },
-            save: (records) => repository.client.dio.post<void>(
-              '$root/grades',
-              data: {'records': records},
-            ),
+  ) => Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => CoursePage(
+        title: tr('Notas del curso'),
+        body: _EvaluationForm(
+          evaluation: evaluation,
+          students: students,
+          grades: {
+            for (final student in students)
+              student.id: grades[(evaluation.id, student.id)],
+          },
+          save: (records) => repository.client.dio.post<void>(
+            '/academy/courses/$courseId/grades',
+            data: {'records': records},
           ),
         ),
       ),
-    );
-    if (mounted) {
-      setState(() {
-        request = load();
-      });
-    }
-  }
+    ),
+  );
+}
+
+class CourseTeacherGrades extends StatelessWidget {
+  const CourseTeacherGrades({
+    super.key,
+    required this.gradebook,
+    required this.onOpen,
+  });
+  final CourseGradebook gradebook;
+  final ValueChanged<CourseEvaluation> onOpen;
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<EvaluationData>(
-    future: request,
-    builder: (context, snapshot) {
-      if (snapshot.hasError) {
-        return Padding(
-          padding: const EdgeInsets.all(24),
-          child: FeedbackPanel(
-            friendlyError(snapshot.error!),
-            error: true,
-            action: TextButton(
-              onPressed: () => setState(() {
-                request = load();
-              }),
-              child: Text(tr('Reintentar')),
-            ),
-          ),
-        );
-      }
-      if (!snapshot.hasData) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      final data = snapshot.data!;
-      return ListView(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-        children: [
-          Text(
-            widget.courseName,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 24),
-          Text(
-            tr('Evaluaciones'),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          if (data.evaluations.isEmpty) Text(tr('Aún no hay evaluaciones.')),
-          for (final evaluation in data.evaluations)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(evaluation.name),
-              trailing: const AppIcon(Symbol.arrow, size: 18),
-              onTap: () => openEvaluation(evaluation, data),
-            ),
-        ],
-      );
-    },
+  Widget build(BuildContext context) => ListView(
+    padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+    children: [
+      Text(tr('Evaluaciones'), style: Theme.of(context).textTheme.titleLarge),
+      const SizedBox(height: 8),
+      if (gradebook.evaluations.isEmpty) Text(tr('Aún no hay evaluaciones.')),
+      for (final evaluation in gradebook.evaluations)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(evaluation.name),
+          trailing: const AppIcon(Symbol.arrow, size: 18),
+          onTap: () => onOpen(evaluation),
+        ),
+    ],
   );
 }
 
