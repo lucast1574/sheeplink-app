@@ -5011,5 +5011,187 @@
   "@mfb752e908962": {
     "description": "No pudimos abrir el curso en la web.",
     "placeholders": {}
+  },
+  "me2f325c3704b": "New activity",
+  "@me2f325c3704b": {
+    "description": "Nueva actividad",
+    "placeholders": {}
+  },
+  "m81541f4da932": "Add activity",
+  "@m81541f4da932": {
+    "description": "Añadir actividad",
+    "placeholders": {}
+  },
+  "mc4fd07cc237b": "Edit activity",
+  "@mc4fd07cc237b": {
+    "description": "Editar actividad",
+    "placeholders": {}
+  },
+  "m6b2ce8ae784d": "Activity details",
+  "@m6b2ce8ae784d": {
+    "description": "Detalle de actividad",
+    "placeholders": {}
+  },
+  "mfac98b8ee113": "Activity details",
+  "@mfac98b8ee113": {
+    "description": "Datos de la actividad",
+    "placeholders": {}
+  },
+  "m8aceb37abcb2": "This will be added to the plan for {p0}.",
+  "@m8aceb37abcb2": {
+    "description": "Se añadirá al plan del {{p0}}.",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m536d80f980c5": "Activity name",
+  "@m536d80f980c5": {
+    "description": "Nombre de la actividad",
+    "placeholders": {}
+  },
+  "mc8772b3b70af": "Enter a name for the activity.",
+  "@mc8772b3b70af": {
+    "description": "Escribe un título para la actividad.",
+    "placeholders": {}
+  },
+  "md5a804455b33": "Duration",
+  "@md5a804455b33": {
+    "description": "Duración",
+    "placeholders": {}
+  },
+  "mc738b4795896": "Duration must be between 1 and 480 minutes.",
+  "@mc738b4795896": {
+    "description": "La duración debe estar entre 1 y 480 minutos.",
+    "placeholders": {}
+  },
+  "m1f6fa6f69d18": "min",
+  "@m1f6fa6f69d18": {
+    "description": "min",
+    "placeholders": {}
+  },
+  "m767236e0a699": "Assigned person (optional)",
+  "@m767236e0a699": {
+    "description": "Responsable (opcional)",
+    "placeholders": {}
+  },
+  "m614048f2768f": "Instructions (optional)",
+  "@m614048f2768f": {
+    "description": "Indicaciones (opcional)",
+    "placeholders": {}
+  },
+  "m900a0f561aaf": "Instructions for the assigned person",
+  "@m900a0f561aaf": {
+    "description": "Indicaciones para el responsable",
+    "placeholders": {}
+  },
+  "m4bf2229a9c9e": "Where should this activity be used?",
+  "@m4bf2229a9c9e": {
+    "description": "¿Dónde usarla?",
+    "placeholders": {}
+  },
+  "m21032e8e0880": "This meeting only",
+  "@m21032e8e0880": {
+    "description": "Solo en este encuentro",
+    "placeholders": {}
+  },
+  "m8b6fa10f790c": "Also use in recurring meetings",
+  "@m8b6fa10f790c": {
+    "description": "También en actividades habituales",
+    "placeholders": {}
+  },
+  "me6a33391dd86": "Add to plan",
+  "@me6a33391dd86": {
+    "description": "Añadir al plan",
+    "placeholders": {}
+  },
+  "m587356d9890e": "Save activity",
+  "@m587356d9890e": {
+    "description": "Guardar actividad",
+    "placeholders": {}
+  },
+  "md5e9eac00ad8": "Share",
+  "@md5e9eac00ad8": {
+    "description": "Compartir",
+    "placeholders": {}
+  },
+  "mce9c619f5da7": "Share plan",
+  "@mce9c619f5da7": {
+    "description": "Compartir plan",
+    "placeholders": {}
+  },
+  "md6abe0d9832a": "Message preview",
+  "@md6abe0d9832a": {
+    "description": "Vista previa del mensaje",
+    "placeholders": {}
+  },
+  "mb2f66a1e2b37": "Share the meeting agenda on WhatsApp or in another app.",
+  "@mb2f66a1e2b37": {
+    "description": "Comparte el itinerario del encuentro en WhatsApp o en otra aplicación.",
+    "placeholders": {}
+  },
+  "m06808aabded6": "{p0} min",
+  "@m06808aabded6": {
+    "description": "{{p0}} min",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "me4fa6511a683": "{p0} min total",
+  "@me4fa6511a683": {
+    "description": "{{p0}} min en total",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m00535e9a47dc": "Include names of assigned people",
+  "@m00535e9a47dc": {
+    "description": "Incluir nombres de responsables",
+    "placeholders": {}
+  },
+  "m7ce7a941728f": "Private instructions are excluded from the message.",
+  "@m7ce7a941728f": {
+    "description": "Las indicaciones internas quedan fuera del mensaje.",
+    "placeholders": {}
+  },
+  "m6d6a028fb5c0": "Share via…",
+  "@m6d6a028fb5c0": {
+    "description": "Compartir por…",
+    "placeholders": {}
+  },
+  "mec0e7784c93f": "Copy text",
+  "@mec0e7784c93f": {
+    "description": "Copiar texto",
+    "placeholders": {}
+  },
+  "m947401426836": "Text copied.",
+  "@m947401426836": {
+    "description": "Texto copiado.",
+    "placeholders": {}
+  },
+  "m8204c125bfdc": "You can copy the text to share it.",
+  "@m8204c125bfdc": {
+    "description": "Puedes copiar el texto para compartirlo.",
+    "placeholders": {}
+  },
+  "m9f405008aee0": "Custom activity",
+  "@m9f405008aee0": {
+    "description": "Actividad personalizada",
+    "placeholders": {}
+  },
+  "m6c6e96cb9817": "Choose recurring activities",
+  "@m6c6e96cb9817": {
+    "description": "Elegir actividades habituales",
+    "placeholders": {}
+  },
+  "m956eaf4f5793": "The plan was saved. Save again to retry saving the recurring activities.",
+  "@m956eaf4f5793": {
+    "description": "El plan se guardó. Vuelve a guardar para reintentar las actividades habituales.",
+    "placeholders": {}
   }
 }

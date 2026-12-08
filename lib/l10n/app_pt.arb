@@ -5011,5 +5011,187 @@
   "@mfb752e908962": {
     "description": "No pudimos abrir el curso en la web.",
     "placeholders": {}
+  },
+  "me2f325c3704b": "Nova atividade",
+  "@me2f325c3704b": {
+    "description": "Nueva actividad",
+    "placeholders": {}
+  },
+  "m81541f4da932": "Adicionar atividade",
+  "@m81541f4da932": {
+    "description": "Añadir actividad",
+    "placeholders": {}
+  },
+  "mc4fd07cc237b": "Editar atividade",
+  "@mc4fd07cc237b": {
+    "description": "Editar actividad",
+    "placeholders": {}
+  },
+  "m6b2ce8ae784d": "Detalhes da atividade",
+  "@m6b2ce8ae784d": {
+    "description": "Detalle de actividad",
+    "placeholders": {}
+  },
+  "mfac98b8ee113": "Dados da atividade",
+  "@mfac98b8ee113": {
+    "description": "Datos de la actividad",
+    "placeholders": {}
+  },
+  "m8aceb37abcb2": "Será adicionada ao plano de {p0}.",
+  "@m8aceb37abcb2": {
+    "description": "Se añadirá al plan del {{p0}}.",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m536d80f980c5": "Nome da atividade",
+  "@m536d80f980c5": {
+    "description": "Nombre de la actividad",
+    "placeholders": {}
+  },
+  "mc8772b3b70af": "Digite um nome para a atividade.",
+  "@mc8772b3b70af": {
+    "description": "Escribe un título para la actividad.",
+    "placeholders": {}
+  },
+  "md5a804455b33": "Duração",
+  "@md5a804455b33": {
+    "description": "Duración",
+    "placeholders": {}
+  },
+  "mc738b4795896": "A duração deve ser entre 1 e 480 minutos.",
+  "@mc738b4795896": {
+    "description": "La duración debe estar entre 1 y 480 minutos.",
+    "placeholders": {}
+  },
+  "m1f6fa6f69d18": "min",
+  "@m1f6fa6f69d18": {
+    "description": "min",
+    "placeholders": {}
+  },
+  "m767236e0a699": "Responsável (opcional)",
+  "@m767236e0a699": {
+    "description": "Responsable (opcional)",
+    "placeholders": {}
+  },
+  "m614048f2768f": "Orientações (opcional)",
+  "@m614048f2768f": {
+    "description": "Indicaciones (opcional)",
+    "placeholders": {}
+  },
+  "m900a0f561aaf": "Orientações para o responsável",
+  "@m900a0f561aaf": {
+    "description": "Indicaciones para el responsable",
+    "placeholders": {}
+  },
+  "m4bf2229a9c9e": "Onde usar esta atividade?",
+  "@m4bf2229a9c9e": {
+    "description": "¿Dónde usarla?",
+    "placeholders": {}
+  },
+  "m21032e8e0880": "Apenas neste encontro",
+  "@m21032e8e0880": {
+    "description": "Solo en este encuentro",
+    "placeholders": {}
+  },
+  "m8b6fa10f790c": "Também nas atividades habituais",
+  "@m8b6fa10f790c": {
+    "description": "También en actividades habituales",
+    "placeholders": {}
+  },
+  "me6a33391dd86": "Adicionar ao plano",
+  "@me6a33391dd86": {
+    "description": "Añadir al plan",
+    "placeholders": {}
+  },
+  "m587356d9890e": "Salvar atividade",
+  "@m587356d9890e": {
+    "description": "Guardar actividad",
+    "placeholders": {}
+  },
+  "md5e9eac00ad8": "Compartilhar",
+  "@md5e9eac00ad8": {
+    "description": "Compartir",
+    "placeholders": {}
+  },
+  "mce9c619f5da7": "Compartilhar plano",
+  "@mce9c619f5da7": {
+    "description": "Compartir plan",
+    "placeholders": {}
+  },
+  "md6abe0d9832a": "Prévia da mensagem",
+  "@md6abe0d9832a": {
+    "description": "Vista previa del mensaje",
+    "placeholders": {}
+  },
+  "mb2f66a1e2b37": "Compartilhe o roteiro do encontro no WhatsApp ou em outro aplicativo.",
+  "@mb2f66a1e2b37": {
+    "description": "Comparte el itinerario del encuentro en WhatsApp o en otra aplicación.",
+    "placeholders": {}
+  },
+  "m06808aabded6": "{p0} min",
+  "@m06808aabded6": {
+    "description": "{{p0}} min",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "me4fa6511a683": "{p0} min no total",
+  "@me4fa6511a683": {
+    "description": "{{p0}} min en total",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "m00535e9a47dc": "Incluir nomes dos responsáveis",
+  "@m00535e9a47dc": {
+    "description": "Incluir nombres de responsables",
+    "placeholders": {}
+  },
+  "m7ce7a941728f": "As orientações internas ficam fora da mensagem.",
+  "@m7ce7a941728f": {
+    "description": "Las indicaciones internas quedan fuera del mensaje.",
+    "placeholders": {}
+  },
+  "m6d6a028fb5c0": "Compartilhar por…",
+  "@m6d6a028fb5c0": {
+    "description": "Compartir por…",
+    "placeholders": {}
+  },
+  "mec0e7784c93f": "Copiar texto",
+  "@mec0e7784c93f": {
+    "description": "Copiar texto",
+    "placeholders": {}
+  },
+  "m947401426836": "Texto copiado.",
+  "@m947401426836": {
+    "description": "Texto copiado.",
+    "placeholders": {}
+  },
+  "m8204c125bfdc": "Você pode copiar o texto para compartilhá-lo.",
+  "@m8204c125bfdc": {
+    "description": "Puedes copiar el texto para compartirlo.",
+    "placeholders": {}
+  },
+  "m9f405008aee0": "Atividade personalizada",
+  "@m9f405008aee0": {
+    "description": "Actividad personalizada",
+    "placeholders": {}
+  },
+  "m6c6e96cb9817": "Escolher atividades habituais",
+  "@m6c6e96cb9817": {
+    "description": "Elegir actividades habituales",
+    "placeholders": {}
+  },
+  "m956eaf4f5793": "O plano foi salvo. Salve novamente para tentar salvar as atividades habituais.",
+  "@m956eaf4f5793": {
+    "description": "El plan se guardó. Vuelve a guardar para reintentar las actividades habituales.",
+    "placeholders": {}
   }
 }

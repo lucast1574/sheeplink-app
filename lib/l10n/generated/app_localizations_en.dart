@@ -3324,4 +3324,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mfb752e908962 => 'We couldn’t open the course on the web.';
+
+  @override
+  String get me2f325c3704b => 'New activity';
+
+  @override
+  String get m81541f4da932 => 'Add activity';
+
+  @override
+  String get mc4fd07cc237b => 'Edit activity';
+
+  @override
+  String get m6b2ce8ae784d => 'Activity details';
+
+  @override
+  String get mfac98b8ee113 => 'Activity details';
+
+  @override
+  String m8aceb37abcb2(Object p0) {
+    return 'This will be added to the plan for $p0.';
+  }
+
+  @override
+  String get m536d80f980c5 => 'Activity name';
+
+  @override
+  String get mc8772b3b70af => 'Enter a name for the activity.';
+
+  @override
+  String get md5a804455b33 => 'Duration';
+
+  @override
+  String get mc738b4795896 => 'Duration must be between 1 and 480 minutes.';
+
+  @override
+  String get m1f6fa6f69d18 => 'min';
+
+  @override
+  String get m767236e0a699 => 'Assigned person (optional)';
+
+  @override
+  String get m614048f2768f => 'Instructions (optional)';
+
+  @override
+  String get m900a0f561aaf => 'Instructions for the assigned person';
+
+  @override
+  String get m4bf2229a9c9e => 'Where should this activity be used?';
+
+  @override
+  String get m21032e8e0880 => 'This meeting only';
+
+  @override
+  String get m8b6fa10f790c => 'Also use in recurring meetings';
+
+  @override
+  String get me6a33391dd86 => 'Add to plan';
+
+  @override
+  String get m587356d9890e => 'Save activity';
+
+  @override
+  String get md5e9eac00ad8 => 'Share';
+
+  @override
+  String get mce9c619f5da7 => 'Share plan';
+
+  @override
+  String get md6abe0d9832a => 'Message preview';
+
+  @override
+  String get mb2f66a1e2b37 =>
+      'Share the meeting agenda on WhatsApp or in another app.';
+
+  @override
+  String m06808aabded6(Object p0) {
+    return '$p0 min';
+  }
+
+  @override
+  String me4fa6511a683(Object p0) {
+    return '$p0 min total';
+  }
+
+  @override
+  String get m00535e9a47dc => 'Include names of assigned people';
+
+  @override
+  String get m7ce7a941728f =>
+      'Private instructions are excluded from the message.';
+
+  @override
+  String get m6d6a028fb5c0 => 'Share via…';
+
+  @override
+  String get mec0e7784c93f => 'Copy text';
+
+  @override
+  String get m947401426836 => 'Text copied.';
+
+  @override
+  String get m8204c125bfdc => 'You can copy the text to share it.';
+
+  @override
+  String get m9f405008aee0 => 'Custom activity';
+
+  @override
+  String get m6c6e96cb9817 => 'Choose recurring activities';
+
+  @override
+  String get m956eaf4f5793 =>
+      'The plan was saved. Save again to retry saving the recurring activities.';
 }

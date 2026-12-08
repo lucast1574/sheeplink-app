@@ -12,6 +12,7 @@ import 'package:sheeplink/domain/models/community.dart';
 import 'package:sheeplink/ui/core/theme/app_theme.dart';
 import 'package:sheeplink/ui/features/community/view_models/community_view_model.dart';
 import 'package:sheeplink/ui/features/community/views/cell_planner.dart';
+import 'package:sheeplink/ui/features/community/views/planner_activity_tile.dart';
 import 'package:sheeplink/ui/features/community/views/daily_journal.dart';
 import 'package:sheeplink/app/sheeplink_app.dart';
 import 'package:sheeplink/ui/features/community/views/course_cover.dart';
@@ -34,13 +35,40 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       Map<String, dynamic>? saved;
+      Map<String, dynamic>? habitual;
+      String? copied;
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
       final client = ApiClient();
       client.dio.interceptors.clear();
       client.dio.interceptors.add(
         InterceptorsWrapper(
           onRequest: (request, handler) {
             if (request.method == 'PUT') {
-              saved = Map<String, dynamic>.from(request.data);
+              final body = Map<String, dynamic>.from(request.data);
+              if (request.path.endsWith('/planner-settings')) {
+                habitual = body;
+                handler.resolve(
+                  Response(
+                    requestOptions: request,
+                    data: {
+                      'activities': body['activities'],
+                      'version': (body['version'] as int) + 1,
+                    },
+                  ),
+                );
+                return;
+              }
+              saved = body;
             }
             handler.resolve(
               Response(
@@ -77,15 +105,17 @@ void main() {
                   'plan': {
                     'title': saved?['title'] ?? 'Un encuentro para compartir',
                     'version': 2,
-                    'items': [
-                      for (final name in [
-                        'Bienvenida',
-                        'Alabanza',
-                        'Palabra',
-                        'Oración',
-                      ])
-                        {'key': name, 'title': name, 'minutes': 10},
-                    ],
+                    'items':
+                        saved?['items'] ??
+                        [
+                          for (final name in [
+                            'Bienvenida',
+                            'Alabanza',
+                            'Palabra',
+                            'Oración',
+                          ])
+                            {'key': name, 'title': name, 'minutes': 10},
+                        ],
                   },
                 },
               ),
@@ -126,7 +156,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final input = find.byKey(const ValueKey('meeting-title'));
-      final assignments = find.byType(PersonPicker);
+      final assignments = find.byType(PlannerActivityTile);
       expect(
         tester.getTopLeft(find.text('Guardar plan')).dy -
             tester.getBottomLeft(assignments.last).dy,
@@ -139,10 +169,8 @@ void main() {
       );
       await tester.enterText(input, 'La esperanza de esta semana');
       await tester.testTextInput.receiveAction(TextInputAction.done);
-      await tester.ensureVisible(
-        find.text('Elegir actividades de esta reunión'),
-      );
-      await tester.tap(find.text('Elegir actividades de esta reunión'));
+      await tester.ensureVisible(find.text('Elegir actividades habituales'));
+      await tester.tap(find.text('Elegir actividades habituales'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(CheckboxListTile, 'Alabanza'));
       await tester.tap(find.widgetWithText(CheckboxListTile, 'Rompehielo'));
@@ -152,16 +180,24 @@ void main() {
       await tester.tap(find.widgetWithText(CheckboxListTile, 'Despedida'));
       await tester.tap(find.text('Aplicar selección'));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(assignments.first);
-      await tester.tap(assignments.first);
+      Future<void> press(String text) async {
+        final target = find.text(text).hitTestable();
+        if (target.evaluate().isEmpty) {
+          await tester.ensureVisible(find.text(text).first);
+        }
+        await tester.pumpAndSettle();
+        await tester.tap(target.first);
+        await tester.pumpAndSettle();
+      }
+
+      await press('Bienvenida');
+      await tester.tap(find.byType(PersonPicker));
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsOneWidget);
       await tester.tap(find.text('Ana · Prueba'));
       await tester.pumpAndSettle();
       expect(find.byType(BottomSheet), findsNothing);
-      final description = find.byKey(
-        const ValueKey('activity-description-Bienvenida-2'),
-      );
+      final description = find.byKey(const ValueKey('planner-activity-notes'));
       await tester.ensureVisible(description);
       await tester.enterText(
         description,
@@ -172,30 +208,78 @@ void main() {
       expect(tester.testTextInput.isVisible, isFalse);
       await tester.showKeyboard(description);
       await tester.pumpAndSettle();
-      await tester.tapAt(const Offset(4, 12));
+      await tester.tap(find.text('Duración'));
       await tester.pumpAndSettle();
       expect(tester.testTextInput.isVisible, isFalse);
       await tester.showKeyboard(description);
       await tester.pumpAndSettle();
-      await tester.drag(
-        find.byType(SingleChildScrollView).first,
-        const Offset(0, -80),
-      );
+      await tester.drag(find.byType(ListView).first, const Offset(0, -110));
       await tester.pumpAndSettle();
       expect(tester.testTextInput.isVisible, isFalse);
-      final dynamicsDescription = find.byKey(
-        const ValueKey('activity-description-Rompehielo-2'),
-      );
-      await tester.ensureVisible(dynamicsDescription);
+      await press('Guardar actividad');
+
+      await press('Rompehielo');
       await tester.enterText(
-        dynamicsDescription,
+        description,
         'Una pregunta para conocernos mejor.',
       );
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('Guardar plan'));
-      await tester.tap(find.text('Guardar plan'));
+      await press('Guardar actividad');
+
+      Future<void> addActivity(String name, {bool recurrent = false}) async {
+        await press('Añadir actividad');
+        await tester.enterText(
+          find.byKey(const ValueKey('planner-activity-name')),
+          name,
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('planner-activity-minutes')),
+          '0',
+        );
+        await press('Añadir al plan');
+        expect(
+          find.text('La duración debe estar entre 1 y 480 minutos.'),
+          findsOneWidget,
+        );
+        await tester.enterText(
+          find.byKey(const ValueKey('planner-activity-minutes')),
+          '15',
+        );
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await tester.pumpAndSettle();
+        if (recurrent) await press('También en actividades habituales');
+        await press('Añadir al plan');
+      }
+
+      await addActivity('Oración en parejas', recurrent: true);
+      await addActivity('Lectura en equipo');
+      expect(habitual, isNull);
+      await press('Compartir');
+      expect(find.text('Vista previa del mensaje'), findsOneWidget);
+      expect(find.text('Ana · Prueba'), findsNothing);
+      await press('Copiar texto');
+      expect(copied, contains('Oración en parejas · 15 min'));
+      expect(copied, isNot(contains('Ana · Prueba')));
+      await press('Incluir nombres de responsables');
+      await press('Copiar texto');
+      expect(copied, contains('Ana · Prueba'));
+      expect(copied, isNot(contains('Dar la bienvenida')));
+      expect(copied, isNot(contains('Alabanza')));
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
+      await press('Guardar plan');
+      final recurring = habitual?['activities'] as List?;
+      expect(
+        recurring
+            ?.where((item) => item['title'] == 'Oración en parejas')
+            .single['minutes'],
+        15,
+      );
+      expect(
+        recurring?.any((item) => item['title'] == 'Lectura en equipo'),
+        isFalse,
+      );
       expect(saved?['title'], 'La esperanza de esta semana');
       expect(saved?['version'], 2);
       expect((saved?['items'] as List).first['memberId'], 'member');
@@ -203,7 +287,15 @@ void main() {
         (saved?['items'] as List)
             .where((item) => item['enabled'] != false)
             .map((item) => item['title']),
-        ['Bienvenida', 'Rompehielo', 'Palabra', 'Oración', 'Despedida'],
+        [
+          'Bienvenida',
+          'Rompehielo',
+          'Palabra',
+          'Oración',
+          'Oración en parejas',
+          'Lectura en equipo',
+          'Despedida',
+        ],
       );
       expect(
         (saved?['items'] as List).first['notes'],

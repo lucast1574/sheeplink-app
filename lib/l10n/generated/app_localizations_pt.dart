@@ -3348,4 +3348,114 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mfb752e908962 => 'Não foi possível abrir o curso na web.';
+
+  @override
+  String get me2f325c3704b => 'Nova atividade';
+
+  @override
+  String get m81541f4da932 => 'Adicionar atividade';
+
+  @override
+  String get mc4fd07cc237b => 'Editar atividade';
+
+  @override
+  String get m6b2ce8ae784d => 'Detalhes da atividade';
+
+  @override
+  String get mfac98b8ee113 => 'Dados da atividade';
+
+  @override
+  String m8aceb37abcb2(Object p0) {
+    return 'Será adicionada ao plano de $p0.';
+  }
+
+  @override
+  String get m536d80f980c5 => 'Nome da atividade';
+
+  @override
+  String get mc8772b3b70af => 'Digite um nome para a atividade.';
+
+  @override
+  String get md5a804455b33 => 'Duração';
+
+  @override
+  String get mc738b4795896 => 'A duração deve ser entre 1 e 480 minutos.';
+
+  @override
+  String get m1f6fa6f69d18 => 'min';
+
+  @override
+  String get m767236e0a699 => 'Responsável (opcional)';
+
+  @override
+  String get m614048f2768f => 'Orientações (opcional)';
+
+  @override
+  String get m900a0f561aaf => 'Orientações para o responsável';
+
+  @override
+  String get m4bf2229a9c9e => 'Onde usar esta atividade?';
+
+  @override
+  String get m21032e8e0880 => 'Apenas neste encontro';
+
+  @override
+  String get m8b6fa10f790c => 'Também nas atividades habituais';
+
+  @override
+  String get me6a33391dd86 => 'Adicionar ao plano';
+
+  @override
+  String get m587356d9890e => 'Salvar atividade';
+
+  @override
+  String get md5e9eac00ad8 => 'Compartilhar';
+
+  @override
+  String get mce9c619f5da7 => 'Compartilhar plano';
+
+  @override
+  String get md6abe0d9832a => 'Prévia da mensagem';
+
+  @override
+  String get mb2f66a1e2b37 =>
+      'Compartilhe o roteiro do encontro no WhatsApp ou em outro aplicativo.';
+
+  @override
+  String m06808aabded6(Object p0) {
+    return '$p0 min';
+  }
+
+  @override
+  String me4fa6511a683(Object p0) {
+    return '$p0 min no total';
+  }
+
+  @override
+  String get m00535e9a47dc => 'Incluir nomes dos responsáveis';
+
+  @override
+  String get m7ce7a941728f => 'As orientações internas ficam fora da mensagem.';
+
+  @override
+  String get m6d6a028fb5c0 => 'Compartilhar por…';
+
+  @override
+  String get mec0e7784c93f => 'Copiar texto';
+
+  @override
+  String get m947401426836 => 'Texto copiado.';
+
+  @override
+  String get m8204c125bfdc => 'Você pode copiar o texto para compartilhá-lo.';
+
+  @override
+  String get m9f405008aee0 => 'Atividade personalizada';
+
+  @override
+  String get m6c6e96cb9817 => 'Escolher atividades habituais';
+
+  @override
+  String get m956eaf4f5793 =>
+      'O plano foi salvo. Salve novamente para tentar salvar as atividades habituais.';
 }

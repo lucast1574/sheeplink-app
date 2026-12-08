@@ -3,18 +3,19 @@ import '../../../core/widgets/picker_header.dart';
 import 'package:flutter/material.dart';
 import '../../../../data/services/api_client.dart';
 
-Future<void> showPlannerActivityPicker(
+Future<bool?> showPlannerActivityPicker(
   BuildContext context, {
   required String title,
   required String description,
   required List<Map<String, dynamic>> options,
   required Set<String> selected,
+  bool canConfigure = false,
   required Future<void> Function(Set<String>) onSave,
 }) async {
   final draft = {...selected};
   bool saving = false;
   String? error;
-  await showModalBottomSheet<void>(
+  return showModalBottomSheet<bool>(
     context: context,
     showDragHandle: true,
     isScrollControlled: true,
@@ -63,6 +64,16 @@ Future<void> showPlannerActivityPicker(
                     child: Text(error!),
                   ),
                 const SizedBox(height: 16),
+                if (canConfigure)
+                  TextButton(
+                    onPressed:
+                        draft.length != selected.length ||
+                            !draft.containsAll(selected) ||
+                            saving
+                        ? null
+                        : () => Navigator.pop(context, true),
+                    child: Text(tr('Configurar actividades habituales')),
+                  ),
                 FilledButton(
                   onPressed: saving
                       ? null

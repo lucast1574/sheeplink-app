@@ -381,8 +381,8 @@ void main() {
       );
       await press(tester, 'Guardar integrante');
       await press(tester, 'Planificador');
-      await press(tester, 'Bienvenida');
       expect(find.text('Plan protegido'), findsOneWidget);
+      await press(tester, 'Bienvenida');
       expect(model.plannerDirty, isTrue);
       expect(
         tester

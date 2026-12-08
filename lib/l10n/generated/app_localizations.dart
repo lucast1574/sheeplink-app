@@ -6023,6 +6023,210 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No pudimos abrir el curso en la web.'**
   String get mfb752e908962;
+
+  /// Nueva actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva actividad'**
+  String get me2f325c3704b;
+
+  /// Añadir actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir actividad'**
+  String get m81541f4da932;
+
+  /// Editar actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Editar actividad'**
+  String get mc4fd07cc237b;
+
+  /// Detalle de actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle de actividad'**
+  String get m6b2ce8ae784d;
+
+  /// Datos de la actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Datos de la actividad'**
+  String get mfac98b8ee113;
+
+  /// Se añadirá al plan del {{p0}}.
+  ///
+  /// In es, this message translates to:
+  /// **'Se añadirá al plan del {p0}.'**
+  String m8aceb37abcb2(Object p0);
+
+  /// Nombre de la actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre de la actividad'**
+  String get m536d80f980c5;
+
+  /// Escribe un título para la actividad.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un título para la actividad.'**
+  String get mc8772b3b70af;
+
+  /// Duración
+  ///
+  /// In es, this message translates to:
+  /// **'Duración'**
+  String get md5a804455b33;
+
+  /// La duración debe estar entre 1 y 480 minutos.
+  ///
+  /// In es, this message translates to:
+  /// **'La duración debe estar entre 1 y 480 minutos.'**
+  String get mc738b4795896;
+
+  /// min
+  ///
+  /// In es, this message translates to:
+  /// **'min'**
+  String get m1f6fa6f69d18;
+
+  /// Responsable (opcional)
+  ///
+  /// In es, this message translates to:
+  /// **'Responsable (opcional)'**
+  String get m767236e0a699;
+
+  /// Indicaciones (opcional)
+  ///
+  /// In es, this message translates to:
+  /// **'Indicaciones (opcional)'**
+  String get m614048f2768f;
+
+  /// Indicaciones para el responsable
+  ///
+  /// In es, this message translates to:
+  /// **'Indicaciones para el responsable'**
+  String get m900a0f561aaf;
+
+  /// ¿Dónde usarla?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Dónde usarla?'**
+  String get m4bf2229a9c9e;
+
+  /// Solo en este encuentro
+  ///
+  /// In es, this message translates to:
+  /// **'Solo en este encuentro'**
+  String get m21032e8e0880;
+
+  /// También en actividades habituales
+  ///
+  /// In es, this message translates to:
+  /// **'También en actividades habituales'**
+  String get m8b6fa10f790c;
+
+  /// Añadir al plan
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir al plan'**
+  String get me6a33391dd86;
+
+  /// Guardar actividad
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar actividad'**
+  String get m587356d9890e;
+
+  /// Compartir
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get md5e9eac00ad8;
+
+  /// Compartir plan
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir plan'**
+  String get mce9c619f5da7;
+
+  /// Vista previa del mensaje
+  ///
+  /// In es, this message translates to:
+  /// **'Vista previa del mensaje'**
+  String get md6abe0d9832a;
+
+  /// Comparte el itinerario del encuentro en WhatsApp o en otra aplicación.
+  ///
+  /// In es, this message translates to:
+  /// **'Comparte el itinerario del encuentro en WhatsApp o en otra aplicación.'**
+  String get mb2f66a1e2b37;
+
+  /// {{p0}} min
+  ///
+  /// In es, this message translates to:
+  /// **'{p0} min'**
+  String m06808aabded6(Object p0);
+
+  /// {{p0}} min en total
+  ///
+  /// In es, this message translates to:
+  /// **'{p0} min en total'**
+  String me4fa6511a683(Object p0);
+
+  /// Incluir nombres de responsables
+  ///
+  /// In es, this message translates to:
+  /// **'Incluir nombres de responsables'**
+  String get m00535e9a47dc;
+
+  /// Las indicaciones internas quedan fuera del mensaje.
+  ///
+  /// In es, this message translates to:
+  /// **'Las indicaciones internas quedan fuera del mensaje.'**
+  String get m7ce7a941728f;
+
+  /// Compartir por…
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir por…'**
+  String get m6d6a028fb5c0;
+
+  /// Copiar texto
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar texto'**
+  String get mec0e7784c93f;
+
+  /// Texto copiado.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto copiado.'**
+  String get m947401426836;
+
+  /// Puedes copiar el texto para compartirlo.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes copiar el texto para compartirlo.'**
+  String get m8204c125bfdc;
+
+  /// Actividad personalizada
+  ///
+  /// In es, this message translates to:
+  /// **'Actividad personalizada'**
+  String get m9f405008aee0;
+
+  /// Elegir actividades habituales
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir actividades habituales'**
+  String get m6c6e96cb9817;
+
+  /// El plan se guardó. Vuelve a guardar para reintentar las actividades habituales.
+  ///
+  /// In es, this message translates to:
+  /// **'El plan se guardó. Vuelve a guardar para reintentar las actividades habituales.'**
+  String get m956eaf4f5793;
 }
 
 class _AppLocalizationsDelegate

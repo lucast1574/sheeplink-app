@@ -126,6 +126,7 @@ void main() {
       final title = find.byKey(const ValueKey('meeting-title'));
       await tester.enterText(title, 'Una fe que se comparte');
       await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tapText(tester, 'Bienvenida');
       final welcomeAssignee = find.byType(PersonPicker).first;
       await Scrollable.ensureVisible(
         tester.element(welcomeAssignee),
@@ -149,8 +150,9 @@ void main() {
       await tapText(tester, 'Sin asignar');
       expect(
         tester.widget<PersonPicker>(find.byType(PersonPicker).first).value,
-        '',
+        isNull,
       );
+      await tapText(tester, 'Guardar actividad');
       await tester.ensureVisible(
         find.byKey(const ValueKey('meeting-date-selector')),
       );
