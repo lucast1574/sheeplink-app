@@ -67,17 +67,14 @@ class _CoursesViewState extends State<CoursesView> {
     if (oldWidget.teaches != widget.teaches) teaching = loadTeaching();
   }
 
-  void openTeacher(Map<String, dynamic> course, Iterable<String> classes) {
+  void openCourse(Widget body) {
+    FocusManager.instance.primaryFocus?.unfocus();
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => CoursePage(
           title: tr('Cursos'),
           bottomNavigationBar: widget.navigation(context),
-          body: CourseTeacherPage(
-            model: widget.model,
-            course: course,
-            classes: classes,
-          ),
+          body: body,
         ),
       ),
     );
@@ -130,9 +127,12 @@ class _CoursesViewState extends State<CoursesView> {
                     course: course,
                     model: widget.model,
                   ),
-                  onTap: () => openTeacher(
-                    course,
-                    profile.classesFor(course['_id'] as String),
+                  onTap: () => openCourse(
+                    CourseTeacherPage(
+                      model: widget.model,
+                      course: course,
+                      classes: profile.classesFor(course['_id'] as String),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -155,9 +155,7 @@ class _CoursesViewState extends State<CoursesView> {
                     nextCourseClass(profile.classesFor(course.id)),
                   ].join(' · '),
                   icon: Symbol.book,
-                  onTap: () => openCoursePage(
-                    context,
-                    tr('Cursos'),
+                  onTap: () => openCourse(
                     CourseStudentPage(
                       course: course,
                       classes: profile.classesFor(course.id),

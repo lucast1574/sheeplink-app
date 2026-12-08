@@ -8,6 +8,8 @@ class CourseProgress {
       description = data['description'] as String? ?? '',
       instructor = (data['leaderId'] as Map?)?['name'] as String?,
       group = data['groupName'] as String?,
+      time = data['time'] as String?,
+      location = data['location'] as String?,
       average = (data['academicSummary'] as Map?)?['average'] as num?,
       attendancePercent =
           (data['academicSummary'] as Map?)?['attendancePercent'] as num?,
@@ -27,7 +29,7 @@ class CourseProgress {
       ];
 
   final String id, name, description;
-  final String? instructor, group;
+  final String? instructor, group, time, location;
   final num? average, attendancePercent;
   final int absenceCount;
   final bool attendanceBlocked;

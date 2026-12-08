@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../data/repositories/community_repository.dart';
@@ -9,6 +8,7 @@ import '../../../../l10n/locale.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/feedback_panel.dart';
+import '../../../core/widgets/swipe_tab_view.dart';
 import '../view_models/community_view_model.dart';
 import 'course_attendance.dart';
 import 'course_page.dart';
@@ -33,7 +33,7 @@ class CourseTeacherPage extends StatefulWidget {
 
 class _CourseTeacherPageState extends State<CourseTeacherPage>
     with SingleTickerProviderStateMixin {
-  late final tabs = TabController(length: 3, vsync: this);
+  late final TabController tabs;
   AppLifecycleListener? portalReturn;
   late Future<CourseGradebook> gradebook = loadGradebook();
   late Future<List<PendingSubmission>> submissions = loadPendingSubmissions(
@@ -94,6 +94,12 @@ class _CourseTeacherPageState extends State<CourseTeacherPage>
   }
 
   @override
+  void initState() {
+    super.initState();
+    tabs = TabController(length: 3, vsync: this);
+  }
+
+  @override
   void dispose() {
     portalReturn?.dispose();
     tabs.dispose();
@@ -126,84 +132,65 @@ class _CourseTeacherPageState extends State<CourseTeacherPage>
             ],
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: TabBar(
-            controller: tabs,
-            indicator: const UnderlineTabIndicator(
-              borderSide: BorderSide(color: AppTheme.forest, width: 3),
-            ),
-            indicatorSize: TabBarIndicatorSize.tab,
-            dividerColor: Colors.transparent,
-            isScrollable: MediaQuery.textScalerOf(context).scale(14) > 17,
-            tabs: [
-              Tab(text: tr('Resumen')),
-              Tab(text: tr('Asistencia')),
-              Tab(text: tr('Notas')),
-            ],
-          ),
+        CourseTabs(
+          controller: tabs,
+          labels: const ['Resumen', 'Asistencia', 'Notas'],
         ),
         Expanded(
           child: FutureBuilder<CourseGradebook>(
             future: gradebook,
-            builder: (context, snapshot) => ListenableBuilder(
-              listenable: tabs,
-              builder: (context, _) => IndexedStack(
-                index: tabs.index,
-                sizing: StackFit.expand,
-                children: [
-                  _Summary(
-                    course: course,
-                    classes: widget.classes,
-                    gradebook: snapshot,
-                    submissions: submissions,
-                    onAttendance: () => tabs.animateTo(1),
-                    onMaterials: () => openPortal(),
-                    onSubmission: (id) => openPortal(activityId: id),
-                    onEvaluation: (evaluation) =>
-                        openEvaluation(snapshot.data!, evaluation),
-                    onStudents: snapshot.hasData
-                        ? () => openCoursePage(
-                            context,
-                            tr('Alumnos'),
-                            _CourseStudents(students: snapshot.data!.students),
-                          )
-                        : null,
-                    onRetry: refreshGradebook,
-                    onRetrySubmissions: () => setState(
-                      () => submissions = loadPendingSubmissions(
-                        repository,
-                        courseId,
-                      ),
+            builder: (context, snapshot) => SwipeTabView(
+              controller: tabs,
+              children: [
+                _Summary(
+                  course: course,
+                  classes: widget.classes,
+                  gradebook: snapshot,
+                  submissions: submissions,
+                  onAttendance: () => tabs.animateTo(1),
+                  onMaterials: () => openPortal(),
+                  onSubmission: (id) => openPortal(activityId: id),
+                  onEvaluation: (evaluation) =>
+                      openEvaluation(snapshot.data!, evaluation),
+                  onStudents: snapshot.hasData
+                      ? () => openCoursePage(
+                          context,
+                          tr('Alumnos'),
+                          _CourseStudents(students: snapshot.data!.students),
+                        )
+                      : null,
+                  onRetry: refreshGradebook,
+                  onRetrySubmissions: () => setState(
+                    () => submissions = loadPendingSubmissions(
+                      repository,
+                      courseId,
                     ),
                   ),
-                  ListView(
-                    key: const PageStorageKey('teacher-attendance'),
+                ),
+                ListView(
+                  key: const PageStorageKey('teacher-attendance'),
+                  padding: const EdgeInsets.all(20),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  children: [CourseRoster(model: widget.model, course: course)],
+                ),
+                if (snapshot.hasData)
+                  CourseTeacherGrades(
+                    gradebook: snapshot.data!,
+                    onOpen: (evaluation) =>
+                        openEvaluation(snapshot.data!, evaluation),
+                  )
+                else if (snapshot.hasError)
+                  Padding(
                     padding: const EdgeInsets.all(20),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    children: [
-                      CourseRoster(model: widget.model, course: course),
-                    ],
-                  ),
-                  if (snapshot.hasData)
-                    CourseTeacherGrades(
-                      gradebook: snapshot.data!,
-                      onOpen: (evaluation) =>
-                          openEvaluation(snapshot.data!, evaluation),
-                    )
-                  else if (snapshot.hasError)
-                    Padding(
-                      padding: const EdgeInsets.all(20),
-                      child: _CourseLoadError(
-                        error: snapshot.error!,
-                        onRetry: refreshGradebook,
-                      ),
-                    )
-                  else
-                    const Center(child: CircularProgressIndicator()),
-                ],
-              ),
+                    child: _CourseLoadError(
+                      error: snapshot.error!,
+                      onRetry: refreshGradebook,
+                    ),
+                  )
+                else
+                  const Center(child: CircularProgressIndicator()),
+              ],
             ),
           ),
         ),
@@ -236,18 +223,6 @@ class _Summary extends StatelessWidget {
   final ValueChanged<CourseEvaluation> onEvaluation;
   final VoidCallback? onStudents;
 
-  String nextSession() {
-    if (classes.isEmpty) return nextCourseClass(classes);
-    final time = course['time'];
-    final location = course['location'];
-    final clock = time is String ? DateTime.tryParse('2000-01-01T$time') : null;
-    return [
-      nextCourseClass(classes),
-      if (clock != null) DateFormat.jm(appLocale).format(clock),
-      if (location is String && location.trim().isNotEmpty) location,
-    ].join(' · ');
-  }
-
   @override
   Widget build(BuildContext context) {
     final fonts = Theme.of(context).textTheme;
@@ -279,7 +254,11 @@ class _Summary extends StatelessWidget {
               Text(tr('Próxima clase'), style: fonts.titleLarge),
               const SizedBox(height: 6),
               Text(
-                nextSession(),
+                nextCourseClass(
+                  classes,
+                  time: course['time'] as String?,
+                  location: course['location'] as String?,
+                ),
                 style: fonts.bodyMedium?.copyWith(color: AppTheme.muted),
               ),
               const SizedBox(height: 14),

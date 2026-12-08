@@ -121,7 +121,8 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       expect(model.topicDirty, true);
-      await tapText(tester, 'Planificador');
+      await tester.fling(find.byType(TabBarView), const Offset(-310, 0), 950);
+      await tester.pumpAndSettle();
       final title = find.byKey(const ValueKey('meeting-title'));
       await tester.enterText(title, 'Una fe que se comparte');
       await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -170,10 +171,12 @@ void main() {
       await mainTab(tester, 'Hoy');
       await mainTab(tester, 'Mi célula');
       expect(find.text('Integrantes'), findsNWidgets(2));
-      await tapText(tester, 'Planificador');
+      await tester.fling(find.byType(TabBarView), const Offset(310, 0), 950);
+      await tester.pumpAndSettle();
       expect(find.text('Una fe que se comparte'), findsOneWidget);
       expect(model.plannerDirty, true);
-      await tapText(tester, 'Asistencia');
+      await tester.fling(find.byType(TabBarView), const Offset(310, 0), 950);
+      await tester.pumpAndSettle();
       expect(model.marked('ana'), true);
       expect(find.text('Un tema por guardar'), findsOneWidget);
       expect(tester.takeException(), isNull);

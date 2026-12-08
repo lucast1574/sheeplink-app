@@ -319,13 +319,20 @@ void main() {
       final model = CommunityViewModel(repo)
         ..restoring = false
         ..personal = PersonalProfile.fromJson({
+          'calendar': [
+            {'kind': 'COURSE', 'courseId': 'studied', 'date': '2026-12-13'},
+          ],
           'courses': [
             {
               '_id': 'studied',
               'name': 'Liderazgo y servicio',
               'leaderId': {'name': 'Ana'},
+              'time': '19:00',
+              'location': 'Aula de Vista Previa',
+              'academicSummary': {'average': 17, 'attendancePercent': 80},
               'evaluations': [
                 {'_id': 'assignment', 'name': 'Reflexión', 'maxScore': 20},
+                {'_id': 'next', 'name': 'Proyecto final', 'maxScore': 20},
               ],
               'grades': [
                 {
@@ -338,6 +345,7 @@ void main() {
                 {'date': '2026-11-11', 'status': 'PRESENT'},
               ],
             },
+            {'_id': 'empty', 'name': 'Primeros pasos'},
           ],
         })
         ..session = const Session(
@@ -403,6 +411,11 @@ void main() {
       expect(find.byType(AttendancePersonCard), findsOneWidget);
       await tester.tap(find.text('Presente'));
       await tester.pumpAndSettle();
+      await tester.fling(find.byType(TabBarView), const Offset(310, 0), 950);
+      await tester.pumpAndSettle();
+      expect(find.text('Registrar asistencia').hitTestable(), findsOneWidget);
+      await tester.fling(find.byType(TabBarView), const Offset(-310, 0), 950);
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Guardar asistencia'));
       await tester.pumpAndSettle();
       expect((saved?['records'] as List).first['present'], true);
@@ -419,11 +432,32 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Liderazgo y servicio'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Notas'));
+      expect(find.text('Promedio actual').hitTestable(), findsOneWidget);
+      expect(find.text('80%').hitTestable(), findsOneWidget);
+      expect(find.textContaining('Aula de Vista Previa'), findsOneWidget);
+      expect(find.text('Proyecto final').hitTestable(), findsOneWidget);
+      await tester.tap(find.widgetWithText(Tab, 'Notas'));
       await tester.pumpAndSettle();
-      expect(find.text('17 / 20'), findsOneWidget);
+      expect(find.text('Pendiente de calificar').hitTestable(), findsOneWidget);
       expect(find.text('Buena reflexión'), findsOneWidget);
+      await tester.fling(find.byType(TabBarView), const Offset(-310, 0), 950);
+      await tester.pumpAndSettle();
+      expect(find.text('Presente').hitTestable(), findsOneWidget);
+      await tester.fling(find.byType(TabBarView), const Offset(310, 0), 950);
+      await tester.pumpAndSettle();
+      expect(find.text('Buena reflexión').hitTestable(), findsOneWidget);
       expect(find.text('Registrar asistencia'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Primeros pasos'));
+      await tester.tap(find.text('Primeros pasos'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sin próxima clase programada'), findsOneWidget);
+      expect(find.text('Aún no hay evaluaciones.'), findsOneWidget);
+      expect(find.text('—').hitTestable(), findsNWidgets(2));
+      await tester.tap(find.widgetWithText(Tab, 'Asistencia'));
+      await tester.pumpAndSettle();
+      expect(find.text('Aún no hay registros de asistencia.'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
       notices.dispose();
