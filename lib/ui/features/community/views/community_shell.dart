@@ -65,15 +65,13 @@ class _CommunityShellState extends State<CommunityShell>
         return;
       }
       _offeredThisSession = true;
-      // Mark the invitation only after a successful OS permission request.
-      if (!mounted) return;
       final activate = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: Text(tr("Mantente cerca de tu comunidad")),
           content: Text(
             tr(
-              "Te avisamos de los cumpleaños y de tus turnos de servicio: el día anterior y el mismo día. Puedes elegir los avisos en tu perfil.",
+              "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.",
             ),
           ),
           actions: [
@@ -83,7 +81,7 @@ class _CommunityShellState extends State<CommunityShell>
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(tr("Activar")),
+              child: Text(tr("Activar notificaciones")),
             ),
           ],
         ),
@@ -109,6 +107,9 @@ class _CommunityShellState extends State<CommunityShell>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      widget.notifications.refreshPermission();
+    }
     if (state == AppLifecycleState.resumed &&
         !widget.model.dirty &&
         !widget.model.pickingPhoto &&

@@ -131,118 +131,30 @@ class _ProfileViewState extends State<ProfileView> {
           if (profile.responsibilities.isNotEmpty)
             info('A mi cargo', profile.responsibilities.join('\n')),
           const SizedBox(height: 24),
-          const AppIcon(Symbol.bell),
-          const SizedBox(height: 12),
-          Text(
-            tr("Un recordatorio cercano"),
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 8),
-          Text(
-            tr(
-              "Cumpleaños y servicio, a tu manera. Los turnos confirmados se recuerdan a las 19:00 del día anterior y dos horas antes. Abre la app para mantener tus avisos actualizados.",
-            ),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton(
-              onPressed: working
-                  ? null
-                  : () => action(
-                      () => notices.enabled
-                          ? notices.disable()
-                          : notices.enable(
-                              widget.model.members,
-                              widget.model.cell?.timezone ?? 'America/Lima',
-                              assignments: profile.assignments,
-                            ),
-                    ),
-              child: Text(
-                working
-                    ? tr("Un momento…")
-                    : notices.enabled
-                    ? tr("Desactivar avisos")
-                    : tr("Activar notificaciones"),
+          if (notices.enabled)
+            Row(
+              children: [
+                const AppIcon(Symbol.bell),
+                const SizedBox(width: 12),
+                Expanded(child: Text(tr('Notificaciones activadas'))),
+              ],
+            )
+          else
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: working
+                    ? null
+                    : () => action(
+                        () => notices.enable(
+                          widget.model.members,
+                          widget.model.cell?.timezone ?? 'America/Lima',
+                          assignments: profile.assignments,
+                        ),
+                      ),
+                child: Text(tr("Activar notificaciones")),
               ),
             ),
-          ),
-          if (notices.enabled) ...[
-            TextButton(
-              onPressed: working
-                  ? null
-                  : () => action(
-                      () => notices.enable(
-                        widget.model.members,
-                        widget.model.cell?.timezone ?? 'America/Lima',
-                        assignments: profile.assignments,
-                      ),
-                    ),
-              child: Text(tr("Reintentar activación de notificaciones")),
-            ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: Text(tr("Cumpleaños de mi célula")),
-              value: notices.birthdaysEnabled,
-              onChanged: working
-                  ? null
-                  : (value) => action(
-                      () => notices.preferences(
-                        birthdays: value,
-                        members: widget.model.members,
-                        timezone: widget.model.cell?.timezone ?? 'America/Lima',
-                        assignments: profile.assignments,
-                      ),
-                    ),
-            ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: Text(tr("Mis turnos de servicio")),
-              value: notices.serviceEnabled,
-              onChanged: working
-                  ? null
-                  : (value) => action(
-                      () => notices.preferences(
-                        service: value,
-                        members: widget.model.members,
-                        timezone: widget.model.cell?.timezone ?? 'America/Lima',
-                        assignments: profile.assignments,
-                      ),
-                    ),
-            ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: Text(tr('Recordatorio devocional')),
-              subtitle: Text(tr('Cada día a las 19:00')),
-              value: notices.devotionalEnabled,
-              onChanged: working
-                  ? null
-                  : (value) => action(
-                      () => notices.preferences(
-                        devotional: value,
-                        members: widget.model.members,
-                        timezone: widget.model.cell?.timezone ?? 'America/Lima',
-                        assignments: profile.assignments,
-                      ),
-                    ),
-            ),
-            SwitchListTile.adaptive(
-              contentPadding: EdgeInsets.zero,
-              title: Text(tr('Mensajes de ánimo')),
-              subtitle: Text(tr('Un mensaje breve de vez en cuando')),
-              value: notices.encouragementEnabled,
-              onChanged: working
-                  ? null
-                  : (value) => action(
-                      () => notices.preferences(
-                        encouragement: value,
-                        members: widget.model.members,
-                        timezone: widget.model.cell?.timezone ?? 'America/Lima',
-                        assignments: profile.assignments,
-                      ),
-                    ),
-            ),
-          ],
           if (notices.status != null) ...[
             const SizedBox(height: 12),
             FeedbackPanel(notices.status!),

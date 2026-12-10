@@ -1368,5 +1368,18 @@ String message(
   "Cada día a las 19:00" => l.streake5dd5c1867,
   "Mensajes de ánimo" => l.streak33a92b32e2,
   "Un mensaje breve de vez en cuando" => l.streak9cf19878cf,
+  "¿Qué te dejó el versículo de hoy?" => l.mb2ec6b06f259,
+  "¿Qué intención llevaste a la oración?" => l.m693913655ccc,
+  "¿Por qué das gracias hoy?" => l.m93d637a4a836,
+  "¿Qué idea te quedó del capítulo?" => l.mf761da7f9756,
+  "Reflexión personal" => l.mb51cd70b5f0b,
+  "Privada · Mínimo 12 caracteres" => l.m145e004c6cce,
+  "Completar misión" => l.m9565e0b5b7bd,
+  "Escribe una reflexión de 12 a 300 caracteres." => l.mbd0eff1f6042,
+  "Notificaciones activadas" => l.mad7b029026ae,
+  "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo." =>
+    l.m6053e3cd8a30,
+  "Los avisos del servidor se volverán a sincronizar al abrir la app." =>
+    l.m92d092b0bb9d,
   _ => source,
 };

@@ -36,7 +36,10 @@ void main() {
       expect(notices.enabled, isTrue);
       final pending = await FlutterLocalNotificationsPlugin()
           .pendingNotificationRequests();
-      expect(pending.length, 1);
+      expect(
+        pending.where((notice) => notice.payload == 'birthdays'),
+        hasLength(1),
+      );
       final incoming = FirebaseMessaging.onMessage.first.timeout(
         const Duration(seconds: 120),
       );

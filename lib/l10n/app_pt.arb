@@ -5540,5 +5540,49 @@
   "streak9cf19878cf": "Uma mensagem breve de vez em quando",
   "@streak9cf19878cf": {
     "description": "Un mensaje breve de vez en cuando"
+  },
+  "mb2ec6b06f259": "O que ficou com você do versículo de hoje?",
+  "@mb2ec6b06f259": {
+    "description": "¿Qué te dejó el versículo de hoy?"
+  },
+  "m693913655ccc": "Qual intenção você levou à oração?",
+  "@m693913655ccc": {
+    "description": "¿Qué intención llevaste a la oración?"
+  },
+  "m93d637a4a836": "Pelo que você agradece hoje?",
+  "@m93d637a4a836": {
+    "description": "¿Por qué das gracias hoy?"
+  },
+  "mf761da7f9756": "Que ideia do capítulo ficou com você?",
+  "@mf761da7f9756": {
+    "description": "¿Qué idea te quedó del capítulo?"
+  },
+  "mb51cd70b5f0b": "Reflexão pessoal",
+  "@mb51cd70b5f0b": {
+    "description": "Reflexión personal"
+  },
+  "m145e004c6cce": "Privada · Mínimo de 12 caracteres",
+  "@m145e004c6cce": {
+    "description": "Privada · Mínimo 12 caracteres"
+  },
+  "m9565e0b5b7bd": "Concluir missão",
+  "@m9565e0b5b7bd": {
+    "description": "Completar misión"
+  },
+  "mbd0eff1f6042": "Escreva uma reflexão de 12 a 300 caracteres.",
+  "@mbd0eff1f6042": {
+    "description": "Escribe una reflexión de 12 a 300 caracteres."
+  },
+  "mad7b029026ae": "Notificações ativadas",
+  "@mad7b029026ae": {
+    "description": "Notificaciones activadas"
+  },
+  "m6053e3cd8a30": "Receba avisos da comunidade, lembretes devocionais e mensagens de encorajamento.",
+  "@m6053e3cd8a30": {
+    "description": "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo."
+  },
+  "m92d092b0bb9d": "As notificações push serão sincronizadas novamente ao abrir o app.",
+  "@m92d092b0bb9d": {
+    "description": "Los avisos del servidor se volverán a sincronizar al abrir la app."
   }
 }

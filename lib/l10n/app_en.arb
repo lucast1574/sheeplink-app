@@ -5540,5 +5540,49 @@
   "streak9cf19878cf": "A short message from time to time",
   "@streak9cf19878cf": {
     "description": "Un mensaje breve de vez en cuando"
+  },
+  "mb2ec6b06f259": "What stood out to you in today’s verse?",
+  "@mb2ec6b06f259": {
+    "description": "¿Qué te dejó el versículo de hoy?"
+  },
+  "m693913655ccc": "What did you pray for?",
+  "@m693913655ccc": {
+    "description": "¿Qué intención llevaste a la oración?"
+  },
+  "m93d637a4a836": "What are you grateful for today?",
+  "@m93d637a4a836": {
+    "description": "¿Por qué das gracias hoy?"
+  },
+  "mf761da7f9756": "What idea stayed with you from the chapter?",
+  "@mf761da7f9756": {
+    "description": "¿Qué idea te quedó del capítulo?"
+  },
+  "mb51cd70b5f0b": "Personal reflection",
+  "@mb51cd70b5f0b": {
+    "description": "Reflexión personal"
+  },
+  "m145e004c6cce": "Private · At least 12 characters",
+  "@m145e004c6cce": {
+    "description": "Privada · Mínimo 12 caracteres"
+  },
+  "m9565e0b5b7bd": "Complete mission",
+  "@m9565e0b5b7bd": {
+    "description": "Completar misión"
+  },
+  "mbd0eff1f6042": "Write a reflection between 12 and 300 characters.",
+  "@mbd0eff1f6042": {
+    "description": "Escribe una reflexión de 12 a 300 caracteres."
+  },
+  "mad7b029026ae": "Notifications enabled",
+  "@mad7b029026ae": {
+    "description": "Notificaciones activadas"
+  },
+  "m6053e3cd8a30": "Receive community updates, devotional reminders, and encouraging messages.",
+  "@m6053e3cd8a30": {
+    "description": "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo."
+  },
+  "m92d092b0bb9d": "Push notifications will sync again when you open the app.",
+  "@m92d092b0bb9d": {
+    "description": "Los avisos del servidor se volverán a sincronizar al abrir la app."
   }
 }

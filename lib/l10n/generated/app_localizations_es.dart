@@ -3715,4 +3715,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get streak9cf19878cf => 'Un mensaje breve de vez en cuando';
+
+  @override
+  String get mb2ec6b06f259 => '¿Qué te dejó el versículo de hoy?';
+
+  @override
+  String get m693913655ccc => '¿Qué intención llevaste a la oración?';
+
+  @override
+  String get m93d637a4a836 => '¿Por qué das gracias hoy?';
+
+  @override
+  String get mf761da7f9756 => '¿Qué idea te quedó del capítulo?';
+
+  @override
+  String get mb51cd70b5f0b => 'Reflexión personal';
+
+  @override
+  String get m145e004c6cce => 'Privada · Mínimo 12 caracteres';
+
+  @override
+  String get m9565e0b5b7bd => 'Completar misión';
+
+  @override
+  String get mbd0eff1f6042 => 'Escribe una reflexión de 12 a 300 caracteres.';
+
+  @override
+  String get mad7b029026ae => 'Notificaciones activadas';
+
+  @override
+  String get m6053e3cd8a30 =>
+      'Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.';
+
+  @override
+  String get m92d092b0bb9d =>
+      'Los avisos del servidor se volverán a sincronizar al abrir la app.';
 }

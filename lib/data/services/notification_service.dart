@@ -28,8 +28,6 @@ class NotificationService extends ChangeNotifier {
     importance: Importance.high,
   );
   bool available = false, enabled = false;
-  bool birthdaysEnabled = true, serviceEnabled = true;
-  bool devotionalEnabled = false, encouragementEnabled = false;
   String? status;
   String? _token;
   int _syncGeneration = 0;
@@ -83,17 +81,11 @@ class NotificationService extends ChangeNotifier {
         destination.value = 'today';
       }
     } catch (_) {
-      status = tr("Los avisos push no están disponibles en este dispositivo.");
+      available = false;
     }
-    enabled = await _storage.read(key: 'sheeplink.notifications') == 'true';
-    birthdaysEnabled =
-        await _storage.read(key: 'sheeplink.reminders.birthdays') != 'false';
-    serviceEnabled =
-        await _storage.read(key: 'sheeplink.reminders.service') != 'false';
-    devotionalEnabled =
-        await _storage.read(key: 'sheeplink.reminders.devotional') == 'true';
-    encouragementEnabled =
-        await _storage.read(key: 'sheeplink.reminders.encouragement') == 'true';
+    enabled =
+        await _storage.read(key: 'sheeplink.notifications') == 'true' &&
+        await _hasPermission();
     notifyListeners();
   }
 
@@ -115,42 +107,54 @@ class NotificationService extends ChangeNotifier {
     List<ServiceAssignment> assignments = const [],
   }) async {
     try {
-      if (available) {
-        final settings = await FirebaseMessaging.instance.requestPermission();
-        if (settings.authorizationStatus != AuthorizationStatus.authorized &&
-            settings.authorizationStatus != AuthorizationStatus.provisional) {
-          status = tr(
-            "Permiso denegado. Puedes habilitarlo en los ajustes del teléfono.",
-          );
-          notifyListeners();
-          return;
-        }
-      } else {
-        final granted = await _plugin
-            .resolvePlatformSpecificImplementation<
-              AndroidFlutterLocalNotificationsPlugin
-            >()
-            ?.requestNotificationsPermission();
-        final appleGranted = await _plugin
-            .resolvePlatformSpecificImplementation<
-              IOSFlutterLocalNotificationsPlugin
-            >()
-            ?.requestPermissions(alert: true, badge: true, sound: true);
-        if (granted == false || appleGranted == false) {
-          status = tr(
-            "Permite las notificaciones en los ajustes del teléfono.",
-          );
-          notifyListeners();
-          return;
-        }
+      if (!await _requestPermission()) {
+        status = tr(
+          "Permiso denegado. Puedes habilitarlo en los ajustes del teléfono.",
+        );
+        notifyListeners();
+        return;
       }
       await markPromptSeen();
-      enabled = true;
       await _storage.write(key: 'sheeplink.notifications', value: 'true');
+      enabled = true;
+      status = null;
+      notifyListeners();
       await synchronize(members, timezone, assignments: assignments);
     } catch (_) {
       status = tr("No pudimos activar todos los avisos. Inténtalo de nuevo.");
     }
+    notifyListeners();
+  }
+
+  AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >();
+  IOSFlutterLocalNotificationsPlugin? get _ios => _plugin
+      .resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin
+      >();
+
+  Future<bool> _requestPermission() async => switch (defaultTargetPlatform) {
+    TargetPlatform.android =>
+      await _android?.requestNotificationsPermission() ?? false,
+    TargetPlatform.iOS =>
+      await _ios?.requestPermissions(alert: true, badge: true, sound: true) ??
+          false,
+    _ => false,
+  };
+
+  Future<bool> _hasPermission() async => switch (defaultTargetPlatform) {
+    TargetPlatform.android =>
+      await _android?.areNotificationsEnabled() ?? false,
+    TargetPlatform.iOS => (await _ios?.checkPermissions())?.isEnabled ?? false,
+    _ => false,
+  };
+
+  Future<void> refreshPermission() async {
+    if (!enabled || await _hasPermission()) return;
+    enabled = false;
+    status = null;
     notifyListeners();
   }
 
@@ -175,6 +179,8 @@ class NotificationService extends ChangeNotifier {
   ) async {
     if (!enabled) return;
     try {
+      await refreshPermission();
+      if (!enabled) return;
       await scheduleReminders(members, timezone, assignments);
       if (available) {
         await _refresh?.cancel();
@@ -206,15 +212,13 @@ class NotificationService extends ChangeNotifier {
         await repository.registerDevice(installationId);
       }
       status = available
-          ? tr(
-              "Notificaciones activadas y dispositivo sincronizado. Recordatorios actualizados.",
-            )
+          ? null
           : tr(
               "Recordatorios locales actualizados. Los avisos del servidor no están disponibles en este dispositivo.",
             );
     } catch (_) {
       status = tr(
-        "No pudimos completar la sincronización de los avisos. Reintenta desde Perfil.",
+        "Los avisos del servidor se volverán a sincronizar al abrir la app.",
       );
     }
     notifyListeners();
@@ -241,47 +245,6 @@ class NotificationService extends ChangeNotifier {
       await _storage.read(key: 'sheeplink.notifications.prompted.v2') != 'true';
   Future<void> markPromptSeen() =>
       _storage.write(key: 'sheeplink.notifications.prompted.v2', value: 'true');
-  Future<void> preferences({
-    bool? birthdays,
-    bool? service,
-    bool? devotional,
-    bool? encouragement,
-    required List<Member> members,
-    required String timezone,
-    required List<ServiceAssignment> assignments,
-  }) async {
-    if (birthdays != null) {
-      birthdaysEnabled = birthdays;
-      await _storage.write(
-        key: 'sheeplink.reminders.birthdays',
-        value: '$birthdays',
-      );
-    }
-    if (service != null) {
-      serviceEnabled = service;
-      await _storage.write(
-        key: 'sheeplink.reminders.service',
-        value: '$service',
-      );
-    }
-    if (devotional != null) {
-      devotionalEnabled = devotional;
-      await _storage.write(
-        key: 'sheeplink.reminders.devotional',
-        value: '$devotional',
-      );
-    }
-    if (encouragement != null) {
-      encouragementEnabled = encouragement;
-      await _storage.write(
-        key: 'sheeplink.reminders.encouragement',
-        value: '$encouragement',
-      );
-    }
-    await synchronize(members, timezone, assignments: assignments);
-    notifyListeners();
-  }
-
   Future<void> scheduleReminders(
     List<Member> members,
     String timezone,
@@ -292,10 +255,8 @@ class NotificationService extends ChangeNotifier {
       assignments: assignments,
       birthdayTimezone: timezone,
       now: DateTime.now(),
-      birthdays: birthdaysEnabled,
-      service: serviceEnabled,
-      devotional: devotionalEnabled,
-      encouragement: encouragementEnabled,
+      devotional: true,
+      encouragement: true,
     );
     await _plugin.cancelAll();
     for (var index = 0; index < planned.length; index++) {
@@ -336,7 +297,7 @@ class NotificationService extends ChangeNotifier {
           await FirebaseMessaging.instance.unregister();
         })().timeout(const Duration(seconds: 2)).catchError((Object _) {}),
     ]);
-    status = tr("Avisos desactivados.");
+    status = null;
     notifyListeners();
   }
 

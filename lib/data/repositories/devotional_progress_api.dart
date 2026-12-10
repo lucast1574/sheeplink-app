@@ -13,13 +13,16 @@ class DevotionalProgressApi {
     (await client.dio.get<Map<String, dynamic>>(_root)).data!,
   );
 
-  Future<DevotionalProgress> setMission(String key, bool done) async =>
-      DevotionalProgress(
-        (await client.dio.put<Map<String, dynamic>>(
-          '$_root/progress/mission',
-          data: {'key': key, 'done': done},
-        )).data!,
-      );
+  Future<DevotionalProgress> setMission(
+    String key,
+    bool done, {
+    String? reflection,
+  }) async => DevotionalProgress(
+    (await client.dio.put<Map<String, dynamic>>(
+      '$_root/progress/mission',
+      data: {'key': key, 'done': done, 'reflection': ?reflection},
+    )).data!,
+  );
 
   Future<List<DevotionalChallenge>> challenges() async => _challenges(
     (await client.dio.get<List<dynamic>>('$_root/challenges')).data!,

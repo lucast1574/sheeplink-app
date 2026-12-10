@@ -5664,5 +5664,49 @@
   "streak9cf19878cf": "Un mensaje breve de vez en cuando",
   "@streak9cf19878cf": {
     "description": "Un mensaje breve de vez en cuando"
+  },
+  "mb2ec6b06f259": "¿Qué te dejó el versículo de hoy?",
+  "@mb2ec6b06f259": {
+    "description": "¿Qué te dejó el versículo de hoy?"
+  },
+  "m693913655ccc": "¿Qué intención llevaste a la oración?",
+  "@m693913655ccc": {
+    "description": "¿Qué intención llevaste a la oración?"
+  },
+  "m93d637a4a836": "¿Por qué das gracias hoy?",
+  "@m93d637a4a836": {
+    "description": "¿Por qué das gracias hoy?"
+  },
+  "mf761da7f9756": "¿Qué idea te quedó del capítulo?",
+  "@mf761da7f9756": {
+    "description": "¿Qué idea te quedó del capítulo?"
+  },
+  "mb51cd70b5f0b": "Reflexión personal",
+  "@mb51cd70b5f0b": {
+    "description": "Reflexión personal"
+  },
+  "m145e004c6cce": "Privada · Mínimo 12 caracteres",
+  "@m145e004c6cce": {
+    "description": "Privada · Mínimo 12 caracteres"
+  },
+  "m9565e0b5b7bd": "Completar misión",
+  "@m9565e0b5b7bd": {
+    "description": "Completar misión"
+  },
+  "mbd0eff1f6042": "Escribe una reflexión de 12 a 300 caracteres.",
+  "@mbd0eff1f6042": {
+    "description": "Escribe una reflexión de 12 a 300 caracteres."
+  },
+  "mad7b029026ae": "Notificaciones activadas",
+  "@mad7b029026ae": {
+    "description": "Notificaciones activadas"
+  },
+  "m6053e3cd8a30": "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.",
+  "@m6053e3cd8a30": {
+    "description": "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo."
+  },
+  "m92d092b0bb9d": "Los avisos del servidor se volverán a sincronizar al abrir la app.",
+  "@m92d092b0bb9d": {
+    "description": "Los avisos del servidor se volverán a sincronizar al abrir la app."
   }
 }

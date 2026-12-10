@@ -5,6 +5,7 @@ import '../../../../../data/services/api_client.dart';
 import '../../../../../l10n/locale.dart';
 import '../../../../core/widgets/feedback_panel.dart';
 import '../course_page.dart';
+import 'mission_reflection_dialog.dart';
 import 'streak_ranking_view.dart';
 import 'streak_stats_view.dart';
 
@@ -23,13 +24,26 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
   String? error;
 
   Future<void> mission(String key, bool done) async {
+    if (working) return;
     setState(() {
       working = true;
       error = null;
     });
-    try {
-      final next = await widget.api.setMission(key, done);
+    Future<void> save(String? reflection) async {
+      final next = await widget.api.setMission(
+        key,
+        done,
+        reflection: reflection,
+      );
       if (mounted) setState(() => progress = Future.value(next));
+    }
+
+    try {
+      if (done) {
+        await askMissionReflection(context, key, save);
+      } else {
+        await save(null);
+      }
     } catch (cause) {
       if (mounted) setState(() => error = friendlyError(cause));
     } finally {

@@ -3691,4 +3691,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get streak9cf19878cf => 'A short message from time to time';
+
+  @override
+  String get mb2ec6b06f259 => 'What stood out to you in today’s verse?';
+
+  @override
+  String get m693913655ccc => 'What did you pray for?';
+
+  @override
+  String get m93d637a4a836 => 'What are you grateful for today?';
+
+  @override
+  String get mf761da7f9756 => 'What idea stayed with you from the chapter?';
+
+  @override
+  String get mb51cd70b5f0b => 'Personal reflection';
+
+  @override
+  String get m145e004c6cce => 'Private · At least 12 characters';
+
+  @override
+  String get m9565e0b5b7bd => 'Complete mission';
+
+  @override
+  String get mbd0eff1f6042 =>
+      'Write a reflection between 12 and 300 characters.';
+
+  @override
+  String get mad7b029026ae => 'Notifications enabled';
+
+  @override
+  String get m6053e3cd8a30 =>
+      'Receive community updates, devotional reminders, and encouraging messages.';
+
+  @override
+  String get m92d092b0bb9d =>
+      'Push notifications will sync again when you open the app.';
 }

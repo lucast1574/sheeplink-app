@@ -6695,6 +6695,72 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Un mensaje breve de vez en cuando'**
   String get streak9cf19878cf;
+
+  /// ¿Qué te dejó el versículo de hoy?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué te dejó el versículo de hoy?'**
+  String get mb2ec6b06f259;
+
+  /// ¿Qué intención llevaste a la oración?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué intención llevaste a la oración?'**
+  String get m693913655ccc;
+
+  /// ¿Por qué das gracias hoy?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Por qué das gracias hoy?'**
+  String get m93d637a4a836;
+
+  /// ¿Qué idea te quedó del capítulo?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué idea te quedó del capítulo?'**
+  String get mf761da7f9756;
+
+  /// Reflexión personal
+  ///
+  /// In es, this message translates to:
+  /// **'Reflexión personal'**
+  String get mb51cd70b5f0b;
+
+  /// Privada · Mínimo 12 caracteres
+  ///
+  /// In es, this message translates to:
+  /// **'Privada · Mínimo 12 caracteres'**
+  String get m145e004c6cce;
+
+  /// Completar misión
+  ///
+  /// In es, this message translates to:
+  /// **'Completar misión'**
+  String get m9565e0b5b7bd;
+
+  /// Escribe una reflexión de 12 a 300 caracteres.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe una reflexión de 12 a 300 caracteres.'**
+  String get mbd0eff1f6042;
+
+  /// Notificaciones activadas
+  ///
+  /// In es, this message translates to:
+  /// **'Notificaciones activadas'**
+  String get mad7b029026ae;
+
+  /// Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.
+  ///
+  /// In es, this message translates to:
+  /// **'Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.'**
+  String get m6053e3cd8a30;
+
+  /// Los avisos del servidor se volverán a sincronizar al abrir la app.
+  ///
+  /// In es, this message translates to:
+  /// **'Los avisos del servidor se volverán a sincronizar al abrir la app.'**
+  String get m92d092b0bb9d;
 }
 
 class _AppLocalizationsDelegate
