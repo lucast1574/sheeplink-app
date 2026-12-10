@@ -3,6 +3,7 @@ import 'picker_header.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'app_icon.dart';
+import 'app_modal.dart';
 
 /// A full-width field with a scrollable, accessible sheet for choosing a person.
 class PersonPicker extends StatelessWidget {
@@ -20,14 +21,8 @@ class PersonPicker extends StatelessWidget {
 
   Future<void> choose(BuildContext context) async {
     FocusManager.instance.primaryFocus?.unfocus();
-    final selected = await showModalBottomSheet<String>(
+    final selected = await showAppSheet<String>(
       context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      backgroundColor: AppTheme.paper,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (context) => SafeArea(
         top: false,
         child: ConstrainedBox(

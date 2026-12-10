@@ -5,6 +5,8 @@ import 'package:intl/intl.dart';
 import '../../../../domain/models/personal_profile.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_modal.dart';
+import '../../../core/widgets/modal_draft_guard.dart';
 
 class ServiceSection extends StatelessWidget {
   const ServiceSection({
@@ -24,40 +26,44 @@ class ServiceSection extends StatelessWidget {
     BuildContext context,
     ServiceAssignment shift,
   ) async {
-    final controller = TextEditingController();
-    final reason = await showDialog<String?>(
+    var draft = '';
+    final reason = await showAppDialog<String?>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(tr("Reportar ausencia")),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('${shift.ministry} · ${shift.time}'),
-            const SizedBox(height: 12),
-            TextField(
-              controller: controller,
-              maxLength: 200,
-              decoration: InputDecoration(
-                labelText: tr("Motivo (opcional)"),
-                hintText: 'Ej. Viaje o tema familiar',
-              ),
+      builder: (context) => StatefulBuilder(
+        builder: (context, update) => ModalDraftGuard(
+          dirty: draft.isNotEmpty,
+          saving: false,
+          builder: (cancel) => AlertDialog(
+            title: Text(tr("Reportar ausencia")),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('${shift.ministry} · ${shift.time}'),
+                const SizedBox(height: 12),
+                TextField(
+                  onChanged: (value) => update(() => draft = value.trim()),
+                  onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                  textInputAction: TextInputAction.done,
+                  maxLength: 200,
+                  decoration: InputDecoration(
+                    labelText: tr("Motivo (opcional)"),
+                    hintText: 'Ej. Viaje o tema familiar',
+                  ),
+                ),
+              ],
             ),
-          ],
+            actions: [
+              TextButton(onPressed: cancel, child: Text(tr("Cancelar"))),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, draft),
+                child: Text(tr("Confirmar ausencia")),
+              ),
+            ],
+          ),
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(tr("Cancelar")),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: Text(tr("Confirmar ausencia")),
-          ),
-        ],
       ),
     );
-    controller.dispose();
     if (reason != null && onDecline != null) {
       await onDecline!(shift, reason.isEmpty ? null : reason);
     }

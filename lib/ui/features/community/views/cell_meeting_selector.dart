@@ -9,6 +9,7 @@ import '../view_models/community_view_model.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/feedback_panel.dart';
+import '../../../core/widgets/app_modal.dart';
 
 /// Date and cell selection shared by attendance and the planner.
 class CellMeetingSelector extends StatelessWidget {
@@ -19,10 +20,8 @@ class CellMeetingSelector extends StatelessWidget {
   Future<void> changeDate(BuildContext context) async {
     if (locked) return;
     FocusManager.instance.primaryFocus?.unfocus();
-    final selected = await showModalBottomSheet<Object>(
+    final selected = await showAppSheet<Object>(
       context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
       builder: (_) => MeetingDateSheet(
         date: model.date,
         meetingDay: model.cell?.meetingDay ?? 'Saturday',
@@ -45,10 +44,8 @@ class CellMeetingSelector extends StatelessWidget {
     if (locked) return;
     FocusManager.instance.primaryFocus?.unfocus();
     if (!context.mounted) return;
-    final selected = await showModalBottomSheet<Cell>(
+    final selected = await showAppSheet<Cell>(
       context: context,
-      showDragHandle: true,
-      isScrollControlled: true,
       builder: (context) => SafeArea(
         child: ConstrainedBox(
           constraints: BoxConstraints(

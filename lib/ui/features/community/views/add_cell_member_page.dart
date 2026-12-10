@@ -6,6 +6,7 @@ import '../../../../domain/models/new_cell_member.dart';
 import '../../../../data/services/api_client.dart';
 import '../../../../l10n/locale.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_modal.dart';
 import '../../../core/widgets/feedback_panel.dart';
 import '../view_models/community_view_model.dart';
 
@@ -67,6 +68,7 @@ class _AddCellMemberPageState extends State<AddCellMemberPage> {
       firstDate: DateTime(now.year - 120),
       lastDate: DateTime(now.year, now.month, now.day),
       cancelText: tr('Cancelar'),
+      builder: (_, dialog) => SwipeToCloseModal(child: dialog!),
     );
     if (selected != null && mounted) setState(() => birthday = selected);
   }

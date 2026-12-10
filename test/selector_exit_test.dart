@@ -6,6 +6,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:sheeplink/domain/models/community.dart';
 import 'package:sheeplink/ui/core/theme/app_theme.dart';
 import 'package:sheeplink/ui/core/widgets/person_picker.dart';
+import 'package:sheeplink/ui/core/widgets/app_modal.dart';
 import 'package:sheeplink/ui/features/community/view_models/community_view_model.dart';
 import 'package:sheeplink/ui/features/community/views/cell_meeting_selector.dart';
 import 'package:sheeplink/ui/features/community/views/planner_activity_picker.dart';
@@ -13,13 +14,57 @@ import 'fake_repository.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('es'));
+
+  testWidgets('a centered confirmation can be dismissed by swiping down', (
+    tester,
+  ) async {
+    bool? confirmed;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                confirmed = await showAppDialog<bool>(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    title: const Text('Confirmación'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context, true),
+                        child: const Text('Aceptar'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              child: const Text('Abrir'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Abrir'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.text('Confirmación'), const Offset(0, 240));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(confirmed, isNull);
+
+    await tester.tap(find.text('Abrir'));
+    await tester.pumpAndSettle();
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+
   for (final selector in ['fecha', 'célula', 'responsable', 'actividades']) {
     final exits = [
       selector == 'fecha' ? 'Cancelar' : 'Cerrar',
       'fuera',
       'atrás',
       'Escape',
-      if (selector != 'fecha') 'arrastrar',
+      'arrastrar',
     ];
     for (final exit in exits) {
       testWidgets('$selector can exit via $exit without applying changes', (

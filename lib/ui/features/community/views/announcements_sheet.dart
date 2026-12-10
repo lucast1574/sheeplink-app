@@ -5,18 +5,13 @@ import '../../../../domain/models/personal_profile.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../view_models/community_view_model.dart';
+import '../../../core/widgets/app_modal.dart';
 
 Future<void> showAnnouncementsSheet(
   BuildContext context,
   CommunityViewModel model,
-) => showModalBottomSheet<void>(
+) => showAppSheet<void>(
   context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
-  backgroundColor: AppTheme.paper,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-  ),
   builder: (context) => _AnnouncementsSheet(model: model),
 );
 

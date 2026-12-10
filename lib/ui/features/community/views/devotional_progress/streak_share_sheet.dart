@@ -11,14 +11,11 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/feedback_panel.dart';
 import 'streak_labels.dart';
+import '../../../../core/widgets/app_modal.dart';
 
 Future<void> showStreakShareSheet(BuildContext context, int days) =>
-    showModalBottomSheet<void>(
+    showAppSheet<void>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      showDragHandle: true,
-      backgroundColor: AppTheme.paper,
       builder: (_) => _StreakShareSheet(days: days),
     );
 
@@ -88,57 +85,60 @@ class _StreakShareSheetState extends State<_StreakShareSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    top: false,
-    minimum: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-    child: SingleChildScrollView(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            tr('Compartir racha'),
-            style: Theme.of(context).textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 16),
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 216),
-              child: AspectRatio(
-                aspectRatio: 9 / 16,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: RepaintBoundary(
-                    key: _poster,
-                    child: FittedBox(
-                      child: SizedBox(
-                        width: 216,
-                        height: 384,
-                        child: _StreakPoster(days: widget.days),
+  Widget build(BuildContext context) => PopScope(
+    canPop: !_sharing,
+    child: SafeArea(
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              tr('Compartir racha'),
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 216),
+                child: AspectRatio(
+                  aspectRatio: 9 / 16,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: RepaintBoundary(
+                      key: _poster,
+                      child: FittedBox(
+                        child: SizedBox(
+                          width: 216,
+                          height: 384,
+                          child: _StreakPoster(days: widget.days),
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(height: 24),
-          if (_failed) ...[
-            FeedbackPanel(
-              tr('No se pudo compartir. Inténtalo de nuevo.'),
-              error: true,
+            const SizedBox(height: 24),
+            if (_failed) ...[
+              FeedbackPanel(
+                tr('No se pudo compartir. Inténtalo de nuevo.'),
+                error: true,
+              ),
+              const SizedBox(height: 12),
+            ],
+            Builder(
+              builder: (buttonContext) => FilledButton.icon(
+                onPressed: _sharing ? null : () => _share(buttonContext),
+                icon: const AppIcon(Symbol.share, size: 18),
+                label: Text(tr('Compartir')),
+              ),
             ),
-            const SizedBox(height: 12),
           ],
-          Builder(
-            builder: (buttonContext) => FilledButton.icon(
-              onPressed: _sharing ? null : () => _share(buttonContext),
-              icon: const AppIcon(Symbol.share, size: 18),
-              label: Text(tr('Compartir')),
-            ),
-          ),
-        ],
+        ),
       ),
     ),
   );

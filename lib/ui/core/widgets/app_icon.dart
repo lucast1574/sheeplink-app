@@ -20,6 +20,7 @@ enum Symbol {
   chevron,
   download,
   camera,
+  gallery,
   edit,
   document,
   copy,
@@ -51,6 +52,8 @@ class AppIcon extends StatelessWidget {
         '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5H6a2 2 0 0 0-2 2v10"/>',
     Symbol.edit: '<path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15Z"/>',
     Symbol.logout: '<path d="M9 4H4v16h5m6-12 4 4-4 4m-6-4h10"/>',
+    Symbol.gallery:
+        '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5-7 8-2-2-4 4"/>',
     Symbol.camera:
         '<path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/>',
     Symbol.home:

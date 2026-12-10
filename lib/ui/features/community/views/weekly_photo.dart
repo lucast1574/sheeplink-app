@@ -61,6 +61,10 @@ class _WeeklyPhotoState extends State<WeeklyPhoto> {
   @override
   Widget build(BuildContext context) {
     final model = widget.model, photo = model.pendingPhoto ?? model.photoBytes;
+    final canPick = !model.busy && !model.pickingPhoto;
+    final buttonShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -106,33 +110,45 @@ class _WeeklyPhotoState extends State<WeeklyPhoto> {
           ),
         if (model.canWrite) ...[
           const SizedBox(height: 16),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: TextButton.icon(
-                  onPressed: model.busy || model.pickingPhoto
-                      ? null
-                      : () => pick(ImageSource.camera),
-                  style: TextButton.styleFrom(alignment: Alignment.centerLeft),
-                  icon: const AppIcon(Symbol.camera, size: 20),
-                  label: Text(tr('Tomar foto')),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: TextButton(
-                  onPressed: model.busy || model.pickingPhoto
-                      ? null
-                      : () => pick(ImageSource.gallery),
-                  style: TextButton.styleFrom(alignment: Alignment.centerRight),
-                  child: Text(
-                    tr('Elegir de galería'),
-                    textAlign: TextAlign.right,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: FilledButton.tonalIcon(
+                    onPressed: canPick ? () => pick(ImageSource.camera) : null,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: AppTheme.leaf,
+                      foregroundColor: AppTheme.forest,
+                      minimumSize: const Size(48, 52),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      shape: buttonShape,
+                    ),
+                    icon: const AppIcon(Symbol.camera, size: 18),
+                    label: Text(tr('Tomar foto')),
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(width: 12),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: canPick ? () => pick(ImageSource.gallery) : null,
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(48, 52),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      shape: buttonShape,
+                    ),
+                    icon: const AppIcon(Symbol.gallery, size: 18),
+                    label: Text(tr('Elegir de galería')),
+                  ),
+                ),
+              ],
+            ),
           ),
           if (model.pendingPhoto != null)
             TextButton(

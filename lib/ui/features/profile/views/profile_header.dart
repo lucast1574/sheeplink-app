@@ -8,6 +8,7 @@ import '../../../../data/services/photo_service.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/feedback_panel.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/app_modal.dart';
 
 class ProfileHeader extends StatefulWidget {
   const ProfileHeader({super.key, required this.model});
@@ -46,9 +47,8 @@ class _ProfileHeaderState extends State<ProfileHeader> {
         !mounted) {
       return;
     }
-    final source = await showModalBottomSheet<ImageSource>(
+    final source = await showAppSheet<ImageSource>(
       context: context,
-      showDragHandle: true,
       builder: (context) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 24),

@@ -2,6 +2,7 @@ import '../../../../l10n/locale.dart';
 import '../../../core/widgets/picker_header.dart';
 import 'package:flutter/material.dart';
 import '../../../../data/services/api_client.dart';
+import '../../../core/widgets/app_modal.dart';
 
 Future<bool?> showPlannerActivityPicker(
   BuildContext context, {
@@ -15,10 +16,8 @@ Future<bool?> showPlannerActivityPicker(
   final draft = {...selected};
   bool saving = false;
   String? error;
-  return showModalBottomSheet<bool>(
+  return showAppSheet<bool>(
     context: context,
-    showDragHandle: true,
-    isScrollControlled: true,
     builder: (context) => StatefulBuilder(
       builder: (context, update) => SafeArea(
         top: false,

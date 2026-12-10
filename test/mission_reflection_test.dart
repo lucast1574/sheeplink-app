@@ -132,7 +132,12 @@ void main() {
       expect(editable.focusNode.hasFocus, isFalse);
       expect(field, findsOneWidget);
 
+      tester.view.resetViewInsets();
+      await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(field, findsOneWidget);
+      await tester.tap(find.text(tr('Descartar cambios')));
       await tester.pumpAndSettle();
       expect(field, findsNothing);
     },

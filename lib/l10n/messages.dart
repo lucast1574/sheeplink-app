@@ -182,6 +182,7 @@ String message(
   "Devocional registrado" => l.devotionalRegistered,
   "Mañana podrás registrar otro." => l.devotionalTomorrow,
   "Se perderán los cambios de este devocional." => l.discardDevotionalChanges,
+  "Perderás los cambios sin guardar." => l.discardUnsavedModalChanges,
   "Editar" => l.editSavedDevotional,
   "Guardar cambios" => l.saveDevotionalChanges,
   "Devocional guardado." => l.m4e142b0fcf09,

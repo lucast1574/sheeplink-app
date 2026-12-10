@@ -769,6 +769,7 @@
   "devotionalRegistered": "Devocional registrado",
   "devotionalTomorrow": "Mañana podrás registrar otro.",
   "discardDevotionalChanges": "Se perderán los cambios de este devocional.",
+  "discardUnsavedModalChanges": "Perderás los cambios sin guardar.",
   "editSavedDevotional": "Editar",
   "saveDevotionalChanges": "Guardar cambios",
   "m4e142b0fcf09": "Devocional guardado.",

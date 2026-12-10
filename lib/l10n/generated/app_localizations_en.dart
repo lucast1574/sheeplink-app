@@ -495,6 +495,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your changes to this devotional will be lost.';
 
   @override
+  String get discardUnsavedModalChanges => 'Your unsaved changes will be lost.';
+
+  @override
   String get editSavedDevotional => 'Edit';
 
   @override

@@ -977,6 +977,12 @@ abstract class AppLocalizations {
   /// **'Se perderán los cambios de este devocional.'**
   String get discardDevotionalChanges;
 
+  /// No description provided for @discardUnsavedModalChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Perderás los cambios sin guardar.'**
+  String get discardUnsavedModalChanges;
+
   /// No description provided for @editSavedDevotional.
   ///
   /// In es, this message translates to:

@@ -769,6 +769,7 @@
   "devotionalRegistered": "Devotional recorded",
   "devotionalTomorrow": "You can log another one tomorrow.",
   "discardDevotionalChanges": "Your changes to this devotional will be lost.",
+  "discardUnsavedModalChanges": "Your unsaved changes will be lost.",
   "editSavedDevotional": "Edit",
   "saveDevotionalChanges": "Save changes",
   "m4e142b0fcf09": "Devotional saved.",

@@ -2,6 +2,7 @@ import '../../../l10n/locale.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'app_modal.dart';
 
 Future<bool> acceptPhotoPolicy(
   BuildContext context,
@@ -18,7 +19,7 @@ Future<bool> acceptPhotoPolicy(
     // Ask again rather than failing or assuming consent.
   }
   if (!context.mounted) return false;
-  final accepted = await showDialog<bool>(
+  final accepted = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       title: Text(tr("Fotos que cuidan de todos")),

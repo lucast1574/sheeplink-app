@@ -3,26 +3,18 @@ import 'package:flutter/material.dart';
 import '../../../../data/services/api_client.dart';
 import '../../../../domain/models/devotional_journal.dart';
 import '../../../../l10n/locale.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback_panel.dart';
 import 'devotional_fields.dart';
+import '../../../core/widgets/app_modal.dart';
+import '../../../core/widgets/modal_draft_guard.dart';
 
 Future<void> editDevotionalSheet(
   BuildContext context,
   DevotionalJournal entry,
   Future<void> Function(String reading, String reflection) onSave,
-) => showModalBottomSheet<void>(
+) => showAppSheet<void>(
   context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
   isDismissible: false,
-  enableDrag: false,
-  requestFocus: false,
-  backgroundColor: AppTheme.paper,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-  ),
-  clipBehavior: Clip.antiAlias,
   builder: (_) => _DevotionalEditSheet(entry: entry, onSave: onSave),
 );
 
@@ -46,19 +38,6 @@ class _DevotionalEditSheetState extends State<_DevotionalEditSheet> {
   bool get dirty =>
       reading.text.trim() != widget.entry.reading ||
       reflection.text.trim() != widget.entry.reflection;
-
-  Future<void> cancel() async {
-    if (sending) return;
-    FocusScope.of(context).unfocus();
-    if (dirty &&
-        !await confirmDiscard(
-          context,
-          message: tr('Se perderán los cambios de este devocional.'),
-        )) {
-      return;
-    }
-    if (mounted) Navigator.of(context).pop();
-  }
 
   Future<void> save() async {
     if (sending) return;
@@ -99,17 +78,11 @@ class _DevotionalEditSheetState extends State<_DevotionalEditSheet> {
           minimum: const EdgeInsets.fromLTRB(24, 16, 24, 16),
           child: ListenableBuilder(
             listenable: draft,
-            builder: (context, _) => PopScope(
-              canPop: !sending && !dirty && keyboard == 0,
-              onPopInvokedWithResult: (didPop, _) {
-                if (didPop || sending) return;
-                if (keyboard > 0) {
-                  FocusScope.of(context).unfocus();
-                } else {
-                  cancel();
-                }
-              },
-              child: Column(
+            builder: (context, _) => ModalDraftGuard(
+              dirty: dirty,
+              saving: sending,
+              discardMessage: tr('Se perderán los cambios de este devocional.'),
+              builder: (cancel) => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Semantics(
@@ -146,7 +119,7 @@ class _DevotionalEditSheetState extends State<_DevotionalEditSheet> {
                     overflowSpacing: 8,
                     children: [
                       TextButton(
-                        onPressed: sending ? null : cancel,
+                        onPressed: cancel,
                         child: Text(tr('Cancelar')),
                       ),
                       FilledButton(

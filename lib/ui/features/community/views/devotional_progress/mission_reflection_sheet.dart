@@ -4,6 +4,8 @@ import '../../../../../data/services/api_client.dart';
 import '../../../../../l10n/locale.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/feedback_panel.dart';
+import '../../../../core/widgets/app_modal.dart';
+import '../../../../core/widgets/modal_draft_guard.dart';
 
 const _prompts = {
   'verse': '¿Qué te dejó el versículo de hoy?',
@@ -16,18 +18,9 @@ Future<void> askMissionReflection(
   BuildContext context,
   String key,
   Future<void> Function(String) onSave,
-) => showModalBottomSheet<void>(
+) => showAppSheet<void>(
   context: context,
-  isScrollControlled: true,
-  useSafeArea: true,
   isDismissible: false,
-  enableDrag: false,
-  requestFocus: false,
-  backgroundColor: AppTheme.paper,
-  shape: const RoundedRectangleBorder(
-    borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-  ),
-  clipBehavior: Clip.antiAlias,
   builder: (_) =>
       _MissionReflectionSheet(prompt: _prompts[key]!, onSave: onSave),
 );
@@ -68,9 +61,10 @@ class _MissionReflectionSheetState extends State<_MissionReflectionSheet> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !sending,
-    child: Padding(
+  Widget build(BuildContext context) => ModalDraftGuard(
+    dirty: reflection.isNotEmpty,
+    saving: sending,
+    builder: (cancel) => Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SafeArea(
         top: false,
@@ -132,10 +126,7 @@ class _MissionReflectionSheetState extends State<_MissionReflectionSheet> {
               spacing: 8,
               overflowSpacing: 8,
               children: [
-                TextButton(
-                  onPressed: sending ? null : () => Navigator.pop(context),
-                  child: Text(tr('Cancelar')),
-                ),
+                TextButton(onPressed: cancel, child: Text(tr('Cancelar'))),
                 FilledButton(
                   onPressed:
                       !sending &&

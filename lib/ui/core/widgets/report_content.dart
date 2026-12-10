@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../../../data/repositories/community_repository.dart';
 import '../../../data/services/api_client.dart';
+import 'app_modal.dart';
+import 'modal_draft_guard.dart';
 
 class ReportContent extends StatefulWidget {
   const ReportContent({
@@ -54,51 +56,53 @@ class _ReportContentState extends State<ReportContent> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !sending,
-    child: AlertDialog(
-      title: Text(tr("Reportar contenido o usuario")),
-      content: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              tr(
-                "Indica qué contenido o usuario debemos revisar. El reporte lo recibe el equipo de soporte de SheepLink.",
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: text,
-              enabled: !sending,
-              maxLines: 5,
-              maxLength: 2000,
-              decoration: InputDecoration(
-                labelText: tr("¿Qué ocurrió?"),
-                hintText: tr(
-                  "Incluye la célula, semana o nombre del usuario. No envíes contraseñas.",
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: text,
+    builder: (_, _) => ModalDraftGuard(
+      dirty: text.text.trim().isNotEmpty,
+      saving: sending,
+      builder: (cancel) => AlertDialog(
+        title: Text(tr("Reportar contenido o usuario")),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                tr(
+                  "Indica qué contenido o usuario debemos revisar. El reporte lo recibe el equipo de soporte de SheepLink.",
                 ),
               ),
-            ),
-            if (error != null)
-              Text(
-                error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              const SizedBox(height: 16),
+              TextField(
+                controller: text,
+                enabled: !sending,
+                onTapOutside: (_) => FocusScope.of(context).unfocus(),
+                maxLines: 5,
+                maxLength: 2000,
+                decoration: InputDecoration(
+                  labelText: tr("¿Qué ocurrió?"),
+                  hintText: tr(
+                    "Incluye la célula, semana o nombre del usuario. No envíes contraseñas.",
+                  ),
+                ),
               ),
-          ],
+              if (error != null)
+                Text(
+                  error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+            ],
+          ),
         ),
+        actions: [
+          TextButton(onPressed: cancel, child: Text(tr("Cancelar"))),
+          FilledButton(
+            onPressed: sending ? null : send,
+            child: Text(sending ? tr("Enviando…") : tr("Enviar reporte")),
+          ),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: sending ? null : () => Navigator.pop(context, false),
-          child: Text(tr("Cancelar")),
-        ),
-        FilledButton(
-          onPressed: sending ? null : send,
-          child: Text(sending ? tr("Enviando…") : tr("Enviar reporte")),
-        ),
-      ],
     ),
   );
 }
@@ -108,7 +112,7 @@ Future<void> openContentReport(
   CommunityRepository repository,
   String reference,
 ) async {
-  final sent = await showDialog<bool>(
+  final sent = await showAppDialog<bool>(
     context: context,
     barrierDismissible: false,
     builder: (context) =>

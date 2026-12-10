@@ -1,6 +1,7 @@
 import '../../../l10n/locale.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'app_modal.dart';
 
 class FeedbackPanel extends StatelessWidget {
   const FeedbackPanel(this.text, {super.key, this.error = false, this.action});
@@ -26,7 +27,7 @@ class FeedbackPanel extends StatelessWidget {
 }
 
 Future<bool> confirmDiscard(BuildContext context, {String? message}) =>
-    showDialog<bool>(
+    showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(tr("Tienes cambios sin guardar")),

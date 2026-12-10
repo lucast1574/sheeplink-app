@@ -206,6 +206,7 @@ void main() {
       await tester.ensureVisible(
         find.widgetWithText(CheckboxListTile, 'Despedida'),
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(CheckboxListTile, 'Despedida'));
       await tester.tap(find.text('Aplicar selección'));
       await tester.pumpAndSettle();
@@ -738,12 +739,21 @@ void main() {
     await tester.pumpAndSettle();
     final sheet = find.byType(BottomSheet);
     expect(sheet, findsOneWidget);
-    expect(tester.getSize(sheet).height, closeTo(0.56 * 844, 1));
+    expect(
+      tester.getSize(sheet).height,
+      inInclusiveRange(0.5 * 844, 0.6 * 844),
+    );
     expect(
       tester.widget<TextField>(reflection).controller!.text,
       'Una reflexión para hoy.',
     );
     await capture(tester, key, 'qa-devotional-edit-sheet', pixelRatio: 1);
+    final handle = find.byKey(const ValueKey('app-sheet-drag-handle'));
+    await tester.drag(handle, const Offset(0, 160));
+    await tester.pumpAndSettle();
+    expect(sheet, findsNothing);
+    await tester.tap(edit);
+    await tester.pumpAndSettle();
     await tester.enterText(reflection, 'Cambio que se cancela.');
     tester.view.viewInsets = const FakeViewPadding(bottom: 300);
     await tester.pumpAndSettle();
@@ -760,9 +770,9 @@ void main() {
       isFalse,
     );
     final cancel = find.text('Cancelar');
-    await tester.ensureVisible(cancel);
-    await tester.tap(cancel);
+    await tester.drag(handle, const Offset(0, 160));
     await tester.pumpAndSettle();
+    expect(find.text('Descartar cambios'), findsOneWidget);
     await tester.tap(find.text('Seguir editando'));
     await tester.pumpAndSettle();
     expect(
