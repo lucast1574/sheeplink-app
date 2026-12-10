@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:sheeplink/data/repositories/community_repository.dart';
 import 'package:sheeplink/data/services/api_client.dart';
@@ -600,6 +601,17 @@ void main() {
       return 'test-target';
     });
     addTearDown(() => messenger.setMockMethodCallHandler(shareChannel, null));
+    const reviewChannel = MethodChannel('dev.britannio.in_app_review');
+    FlutterSecureStorage.setMockInitialValues({});
+    addTearDown(() => FlutterSecureStorage.setMockInitialValues({}));
+    var reviewRequests = 0;
+    messenger.setMockMethodCallHandler(reviewChannel, (call) async {
+      if (call.method == 'isAvailable') return true;
+      expect(call.method, 'requestReview');
+      reviewRequests++;
+      return null;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(reviewChannel, null));
     final client = ApiClient();
     client.dio.interceptors.clear();
     client.dio.interceptors.add(
@@ -638,10 +650,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(FilledButton), findsNothing);
     expect(find.text('Lectura bíblica'), findsOneWidget);
     expect(find.text('0 días de racha'), findsOneWidget);
-    final save = find.widgetWithText(TextButton, 'Guardar');
+    expect(reviewRequests, 0);
+    final save = find.widgetWithText(FilledButton, 'Guardar');
     final share = find.widgetWithText(TextButton, 'Compartir');
     void expectSameRow() {
       expect(tester.getCenter(save).dx, lessThan(tester.getCenter(share).dx));
@@ -662,6 +674,7 @@ void main() {
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(find.text('1 día de racha'), findsOneWidget);
+    expect(reviewRequests, 1);
 
     expectSameRow();
     expect(tester.widget<TextButton>(share).onPressed, isNotNull);
@@ -697,6 +710,7 @@ void main() {
     await tester.tap(share);
     await tester.pumpAndSettle();
     expect(shares.last['text'], contains('Reflexión editada.'));
+    expect(reviewRequests, 1);
 
     tester.view.physicalSize = const Size(320, 640);
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;

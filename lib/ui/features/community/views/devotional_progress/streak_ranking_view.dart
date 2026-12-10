@@ -5,8 +5,7 @@ import '../../../../../l10n/locale.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_icon.dart';
 
-String streakDaysLabel(int days) =>
-    days == 1 ? tr('1 día') : tr('{{p0}} días', {'p0': days});
+import 'streak_labels.dart';
 
 class StreakRankingView extends StatefulWidget {
   const StreakRankingView({super.key, required this.ranking});

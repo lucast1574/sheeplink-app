@@ -5,7 +5,8 @@ import '../../../../../data/repositories/devotional_progress_api.dart';
 import '../../../../../l10n/locale.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/app_icon.dart';
-import 'streak_ranking_view.dart';
+import 'streak_labels.dart';
+import 'streak_share_sheet.dart';
 
 class StreakStatsView extends StatelessWidget {
   const StreakStatsView({super.key, required this.progress, this.recovery});
@@ -112,6 +113,17 @@ class StreakStatsView extends StatelessWidget {
                       ),
                     ),
                 ],
+              ),
+              const SizedBox(height: 12),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  onPressed: progress.days > 0
+                      ? () => showStreakShareSheet(context, progress.days)
+                      : null,
+                  icon: const AppIcon(Symbol.share, size: 18),
+                  label: Text(tr('Compartir racha')),
+                ),
               ),
             ],
           ),

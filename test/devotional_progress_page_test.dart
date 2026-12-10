@@ -1,3 +1,8 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:image/image.dart' as images;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -49,7 +54,12 @@ class PreviewProgressApi extends DevotionalProgressApi {
 }
 
 void main() {
-  setUpAll(() => initializeDateFormatting('es'));
+  setUpAll(() async {
+    await initializeDateFormatting('es');
+    final font = FontLoader('Figtree')
+      ..addFont(rootBundle.load('assets/fonts/Figtree.ttf'));
+    await font.load();
+  });
 
   Future<void> mount(WidgetTester tester, {bool empty = false}) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -85,6 +95,55 @@ void main() {
     expect(find.text('Misiones de hoy'), findsOneWidget);
     expect(find.text('Esta semana'), findsOneWidget);
     expect(find.text('Racha actual'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('progress shares a portrait PNG and localized caption', (
+    tester,
+  ) async {
+    final directory = Directory.systemTemp.createTempSync('streak-share-test');
+    addTearDown(() => directory.deleteSync(recursive: true));
+    const shareChannel = MethodChannel('dev.fluttercommunity.plus/share');
+    const pathChannel = MethodChannel('plugins.flutter.io/path_provider');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      pathChannel,
+      (_) async => directory.path,
+    );
+    addTearDown(() => messenger.setMockMethodCallHandler(pathChannel, null));
+    addTearDown(() => messenger.setMockMethodCallHandler(shareChannel, null));
+
+    await mount(tester);
+    await tester.tap(find.text('Progreso'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Compartir racha'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mi racha devocional'), findsOneWidget);
+    final shareButton = tester.widget<FilledButton>(
+      find.ancestor(
+        of: find.text('Compartir'),
+        matching: find.byWidgetPredicate((widget) => widget is FilledButton),
+      ),
+    );
+    final arguments = await tester.runAsync(() async {
+      final share = Completer<Map<Object?, Object?>>();
+      messenger.setMockMethodCallHandler(shareChannel, (call) async {
+        share.complete(call.arguments as Map<Object?, Object?>);
+        return 'test-target';
+      });
+      shareButton.onPressed!();
+      return share.future.timeout(const Duration(seconds: 5));
+    });
+    expect(arguments!['text'], 'Mi racha devocional\n4 días · SheepLink');
+    expect(arguments['mimeTypes'], ['image/png']);
+    expect(arguments['originWidth'], greaterThan(0));
+    final path = (arguments['paths'] as List<Object?>).single as String;
+    final image = images.decodePng(File(path).readAsBytesSync())!;
+    expect(image.width, 1080);
+    expect(image.height, 1920);
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
 

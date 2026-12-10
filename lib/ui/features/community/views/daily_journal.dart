@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../../core/widgets/share_text_button.dart';
 import '../../../../l10n/locale.dart';
 import 'package:flutter/material.dart';
@@ -7,6 +9,7 @@ import '../../../../data/repositories/devotional_progress_api.dart';
 import 'devotional_progress/streak_recovery_link.dart';
 import 'devotional_streak_card.dart';
 import '../../../../data/services/api_client.dart';
+import '../../../../data/services/devotional_review.dart';
 import '../view_models/community_view_model.dart';
 
 class DailyJournal extends StatefulWidget {
@@ -90,7 +93,8 @@ class _DailyJournalState extends State<DailyJournal> {
   }
 
   Future<void> save() async {
-    final current = journal!;
+    final current = journal;
+    if (busy || current == null) return;
     final savedReading = reading.text.trim();
     final savedReflection = reflection.text.trim();
     FocusScope.of(context).unfocus();
@@ -106,11 +110,19 @@ class _DailyJournalState extends State<DailyJournal> {
         journal = current.withSavedEntry(savedReading, savedReflection);
         message = tr('Devocional guardado.');
       });
+      if (!current.completedToday) unawaited(_reviewSavedDevotional());
     } catch (error) {
       if (mounted) setState(() => message = friendlyError(error));
     } finally {
       if (mounted) setState(() => busy = false);
     }
+  }
+
+  Future<void> _reviewSavedDevotional() async {
+    await WidgetsBinding.instance.endOfFrame;
+    await requestDevotionalReview(
+      canPrompt: () => mounted && ModalRoute.isCurrentOf(context) == true,
+    );
   }
 
   @override
@@ -169,15 +181,11 @@ class _DailyJournalState extends State<DailyJournal> {
           Row(
             children: [
               Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton(
-                    onPressed: busy || journal == null ? null : save,
-                    child: Text(
-                      busy && journal != null
-                          ? tr('Guardando…')
-                          : tr('Guardar'),
-                    ),
+                child: FilledButton(
+                  onPressed: busy || journal == null ? null : save,
+                  child: Text(
+                    busy && journal != null ? tr('Guardando…') : tr('Guardar'),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
