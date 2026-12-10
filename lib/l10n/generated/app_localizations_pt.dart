@@ -3498,4 +3498,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shareFailed => 'Não foi possível compartilhar. Tente novamente.';
+
+  @override
+  String get rateOnAppStore => 'Avaliar na App Store';
 }

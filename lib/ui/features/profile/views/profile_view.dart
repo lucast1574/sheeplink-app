@@ -74,6 +74,17 @@ class _ProfileViewState extends State<ProfileView> {
   Widget build(BuildContext context) {
     final notices = widget.notifications;
     final profile = widget.model.personal;
+    final rating = switch (Theme.of(context).platform) {
+      TargetPlatform.android => (
+        url: playStoreListing,
+        label: tr('Valorar en Google Play'),
+      ),
+      TargetPlatform.iOS => (
+        url: appStoreReviewListing,
+        label: tr('Valorar en App Store'),
+      ),
+      _ => null,
+    };
     return ListenableBuilder(
       listenable: notices,
       builder: (context, _) => Column(
@@ -205,17 +216,17 @@ class _ProfileViewState extends State<ProfileView> {
           Wrap(
             spacing: 12,
             children: [
-              if (Theme.of(context).platform == TargetPlatform.android)
+              if (rating != null)
                 TextButton(
                   onPressed: () => action(() async {
                     if (!await launchUrl(
-                      playStoreListing,
+                      rating.url,
                       mode: LaunchMode.externalApplication,
                     )) {
                       throw StateError(tr('No browser'));
                     }
                   }),
-                  child: Text(tr('Valorar en Google Play')),
+                  child: Text(rating.label),
                 ),
               TextButton(
                 onPressed: () => action(() async {

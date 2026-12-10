@@ -5246,5 +5246,9 @@
   "shareFailed": "Não foi possível compartilhar. Tente novamente.",
   "@shareFailed": {
     "description": "No se pudo compartir. Inténtalo de nuevo."
+  },
+  "rateOnAppStore": "Avaliar na App Store",
+  "@rateOnAppStore": {
+    "description": "Valorar en App Store"
   }
 }

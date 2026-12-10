@@ -1295,5 +1295,6 @@ String message(
   "Compartir racha" => l.shareStreak,
   "Mi racha devocional" => l.shareStreakTitle,
   "No se pudo compartir. Inténtalo de nuevo." => l.shareFailed,
+  "Valorar en App Store" => l.rateOnAppStore,
   _ => source,
 };

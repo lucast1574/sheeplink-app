@@ -1,3 +1,5 @@
+import 'package:sheeplink/ui/core/theme/app_theme.dart';
+import 'package:sheeplink/ui/features/profile/views/profile_view.dart';
 import 'package:sheeplink/domain/models/personal_profile.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -221,6 +223,53 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
     n.dispose();
+    model.dispose();
+  });
+  testWidgets('profile opens the appropriate store for voluntary ratings', (
+    tester,
+  ) async {
+    const channel = MethodChannel('plugins.flutter.io/url_launcher');
+    final messenger = tester.binding.defaultBinaryMessenger;
+    final urls = <String>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      expect(call.method, 'launch');
+      urls.add((call.arguments as Map)['url'] as String);
+      expect((call.arguments as Map)['useWebView'], isFalse);
+      expect((call.arguments as Map)['useSafariVC'], isFalse);
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    final repository = FakeRepository();
+    final model = CommunityViewModel(repository);
+    await model.restore();
+    final notifications = TestNotifications(repository);
+    for (final (platform, label) in [
+      (TargetPlatform.android, 'Valorar en Google Play'),
+      (TargetPlatform.iOS, 'Valorar en App Store'),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light.copyWith(platform: platform),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ProfileView(model: model, notifications: notifications),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final rating = find.text(label);
+      await tester.ensureVisible(rating);
+      await tester.tap(rating);
+      await tester.pumpAndSettle();
+    }
+    expect(urls, [
+      'https://play.google.com/store/apps/details?id=app.sheeplink.sheeplink',
+      'https://apps.apple.com/app/id6829374579?action=write-review',
+    ]);
+    await tester.pumpWidget(const SizedBox());
+    notifications.dispose();
     model.dispose();
   });
 }

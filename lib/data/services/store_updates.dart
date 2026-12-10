@@ -6,6 +6,9 @@ final playStoreListing = Uri.https('play.google.com', '/store/apps/details', {
   'id': 'app.sheeplink.sheeplink',
 });
 final _appStoreListing = Uri.https('apps.apple.com', '/app/id6829374579');
+final appStoreReviewListing = _appStoreListing.replace(
+  queryParameters: {'action': 'write-review'},
+);
 
 class StoreUpdates {
   StoreUpdates(this.platform);

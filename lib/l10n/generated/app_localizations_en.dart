@@ -3474,4 +3474,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareFailed => 'Couldn’t share. Try again.';
+
+  @override
+  String get rateOnAppStore => 'Rate on the App Store';
 }

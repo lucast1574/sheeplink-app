@@ -613,7 +613,15 @@ void main() {
     expect(find.byType(FilledButton), findsNothing);
     expect(find.text('Lectura bíblica'), findsOneWidget);
     expect(find.text('0 días de racha'), findsOneWidget);
-    expect(find.text('Compartir devocional'), findsNothing);
+    final save = find.widgetWithText(TextButton, 'Guardar');
+    final share = find.widgetWithText(TextButton, 'Compartir');
+    void expectSameRow() {
+      expect(tester.getCenter(save).dx, lessThan(tester.getCenter(share).dx));
+      expect(tester.getCenter(save).dy, tester.getCenter(share).dy);
+    }
+
+    expectSameRow();
+    expect(tester.widget<TextButton>(share).onPressed, isNull);
     await tester.enterText(find.byType(TextField).first, 'Salmo 23');
     await tester.enterText(
       find.byType(TextField).last,
@@ -621,13 +629,15 @@ void main() {
     );
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    final save = find.text('Guardar devocional');
+    expect(tester.widget<TextButton>(share).onPressed, isNull);
     await tester.ensureVisible(save);
     await tester.tap(save);
     await tester.pumpAndSettle();
     expect(find.text('1 día de racha'), findsOneWidget);
 
-    await tester.tap(find.text('Compartir devocional'));
+    expectSameRow();
+    expect(tester.widget<TextButton>(share).onPressed, isNotNull);
+    await tester.tap(share);
     await tester.pumpAndSettle();
     final shareStreak = find.text('Compartir racha');
     await tester.ensureVisible(shareStreak);
@@ -647,6 +657,24 @@ void main() {
     expect(tester.takeException(), isNull);
     await capture(tester, key, 'qa-journal-fixed', pixelRatio: 1);
 
+    final reflection = find.byType(TextField).last;
+    await tester.enterText(reflection, 'Reflexión editada.');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextButton>(share).onPressed, isNull);
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextButton>(share).onPressed, isNotNull);
+    await tester.tap(share);
+    await tester.pumpAndSettle();
+    expect(shares.last['text'], contains('Reflexión editada.'));
+
+    tester.view.physicalSize = const Size(320, 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    await tester.pumpAndSettle();
+    expectSameRow();
+    expect(tester.takeException(), isNull);
     tester.view.physicalSize = const Size(1024, 768);
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

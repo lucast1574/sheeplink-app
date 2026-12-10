@@ -15,6 +15,7 @@ class DailyJournal extends StatefulWidget {
 
 class _DailyJournalState extends State<DailyJournal> {
   final reading = TextEditingController(), reflection = TextEditingController();
+  late final draft = Listenable.merge([reading, reflection]);
   DevotionalJournal? journal;
   String? message;
   bool busy = false;
@@ -35,13 +36,36 @@ class _DailyJournalState extends State<DailyJournal> {
         if (!busy &&
             current != null &&
             current.day != today &&
-            reading.text == current.reading &&
-            reflection.text == current.reflection) {
+            matchesSaved(current)) {
           load();
         }
       },
     );
     load();
+  }
+
+  bool matchesSaved(DevotionalJournal current) =>
+      reading.text.trim() == current.reading &&
+      reflection.text.trim() == current.reflection;
+
+  String? shareText(String title) {
+    final current = journal;
+    if (busy ||
+        current == null ||
+        !current.completedToday ||
+        !matchesSaved(current)) {
+      return null;
+    }
+    return [
+      title,
+      displayDate(current.day, weekday: true),
+      '',
+      tr('Lectura bíblica'),
+      current.reading,
+      '',
+      tr('Mi reflexión'),
+      current.reflection,
+    ].join('\n');
   }
 
   Future<void> load() async {
@@ -139,32 +163,36 @@ class _DailyJournalState extends State<DailyJournal> {
               child: Text(message!),
             ),
           const SizedBox(height: 8),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 8,
-            runSpacing: 8,
+          Row(
             children: [
-              if (journal case final current? when current.completedToday)
-                ShareTextButton(
-                  label: tr('Compartir devocional'),
-                  title: tr('Mi devocional'),
-                  text: [
-                    tr('Mi devocional'),
-                    displayDate(current.day, weekday: true),
-                    '',
-                    tr('Lectura bíblica'),
-                    current.reading,
-                    '',
-                    tr('Mi reflexión'),
-                    current.reflection,
-                  ].join('\n'),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    onPressed: busy || journal == null ? null : save,
+                    child: Text(
+                      busy && journal != null
+                          ? tr('Guardando…')
+                          : tr('Guardar'),
+                    ),
+                  ),
                 ),
-              TextButton(
-                onPressed: busy || journal == null ? null : save,
-                child: Text(
-                  busy && journal != null
-                      ? tr('Guardando…')
-                      : tr('Guardar devocional'),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: ListenableBuilder(
+                    listenable: draft,
+                    builder: (context, _) {
+                      final title = tr('Mi devocional');
+                      return ShareTextButton(
+                        label: tr('Compartir'),
+                        title: title,
+                        text: shareText(title),
+                      );
+                    },
+                  ),
                 ),
               ),
             ],

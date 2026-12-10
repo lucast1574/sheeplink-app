@@ -14,16 +14,16 @@ class ShareTextButton extends StatelessWidget {
 
   final String label;
   final String title;
-  final String text;
+  final String? text;
 
-  Future<void> _share(BuildContext buttonContext) async {
+  Future<void> _share(BuildContext buttonContext, String message) async {
     final box = buttonContext.findRenderObject() as RenderBox;
     try {
       final result = await SharePlus.instance.share(
         ShareParams(
           title: title,
           subject: title,
-          text: text,
+          text: message,
           sharePositionOrigin: box.localToGlobal(Offset.zero) & box.size,
         ),
       );
@@ -41,9 +41,12 @@ class ShareTextButton extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) => TextButton.icon(
-    onPressed: () => _share(context),
-    icon: const AppIcon(Symbol.share, size: 18),
-    label: Text(label),
-  );
+  Widget build(BuildContext context) {
+    final message = text;
+    return TextButton.icon(
+      onPressed: message == null ? null : () => _share(context, message),
+      icon: const AppIcon(Symbol.share, size: 18),
+      label: Text(label),
+    );
+  }
 }

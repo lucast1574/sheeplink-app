@@ -6299,6 +6299,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se pudo compartir. Inténtalo de nuevo.'**
   String get shareFailed;
+
+  /// Valorar en App Store
+  ///
+  /// In es, this message translates to:
+  /// **'Valorar en App Store'**
+  String get rateOnAppStore;
 }
 
 class _AppLocalizationsDelegate
