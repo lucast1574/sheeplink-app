@@ -29,27 +29,19 @@ class AttendancePersonCard extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             for (final mark in [true, false]) ...[
-              Semantics(
+              _AttendanceMark(
+                compact: true,
+                present: mark,
                 selected: present == mark,
-                child: IconButton(
-                  tooltip: tr(mark ? 'Presente' : 'Ausente'),
-                  onPressed: onChanged == null
-                      ? null
-                      : () {
-                          if (present == mark && onClear != null) {
-                            onClear!();
-                          } else {
-                            onChanged!(mark);
-                          }
-                        },
-                  style: IconButton.styleFrom(
-                    backgroundColor: present == mark
-                        ? AppTheme.leaf
-                        : AppTheme.surface,
-                    minimumSize: const Size(48, 48),
-                  ),
-                  icon: AppIcon(mark ? Symbol.check : Symbol.close, size: 20),
-                ),
+                onTap: onChanged == null
+                    ? null
+                    : () {
+                        if (present == mark && onClear != null) {
+                          onClear!();
+                        } else {
+                          onChanged!(mark);
+                        }
+                      },
               ),
               if (mark) const SizedBox(width: 8),
             ],
@@ -89,18 +81,16 @@ class AttendancePersonCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _AttendanceMark(
-                  label: tr("Presente"),
+                  present: true,
                   selected: present == true,
-                  symbol: Symbol.check,
                   onTap: onChanged == null ? null : () => onChanged!(true),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
                 child: _AttendanceMark(
-                  label: tr("Ausente"),
+                  present: false,
                   selected: present == false,
-                  symbol: Symbol.close,
                   onTap: onChanged == null ? null : () => onChanged!(false),
                 ),
               ),
@@ -114,42 +104,62 @@ class AttendancePersonCard extends StatelessWidget {
 
 class _AttendanceMark extends StatelessWidget {
   const _AttendanceMark({
-    required this.label,
+    required this.present,
     required this.selected,
-    required this.symbol,
     required this.onTap,
+    this.compact = false,
   });
-  final String label;
+
+  final bool present;
   final bool selected;
-  final Symbol symbol;
   final VoidCallback? onTap;
+  final bool compact;
+
   @override
-  Widget build(BuildContext context) => Semantics(
-    selected: selected,
-    child: TextButton.icon(
-      onPressed: onTap,
-      style: TextButton.styleFrom(
-        backgroundColor: selected ? AppTheme.forest : AppTheme.control,
-        foregroundColor: selected ? Colors.white : AppTheme.ink,
-        textStyle: TextStyle(
-          fontFamily: 'Figtree',
-          fontSize: 14,
-          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      ),
-      icon: AppIcon(
-        symbol,
-        size: 18,
-        color: selected ? Colors.white : AppTheme.ink,
-      ),
-      label: Text(
-        label,
-        style: TextStyle(
-          color: selected ? Colors.white : AppTheme.ink,
-          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-        ),
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final (markColor, onMarkColor) = present
+        ? (colors.primary, colors.onPrimary)
+        : (colors.error, colors.onError);
+    final label = tr(present ? 'Presente' : 'Ausente');
+    final icon = AppIcon(
+      present ? Symbol.check : Symbol.close,
+      size: compact ? 20 : 18,
+    );
+    final style = TextButton.styleFrom(
+      backgroundColor: selected ? markColor : colors.surfaceContainerHighest,
+      foregroundColor: selected ? onMarkColor : colors.onSurfaceVariant,
+      disabledBackgroundColor: selected ? markColor : null,
+      disabledForegroundColor: selected ? onMarkColor : null,
+      minimumSize: const Size(48, 48),
+      padding: compact ? EdgeInsets.zero : const EdgeInsets.all(12),
+      shape: selected
+          ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))
+          : null,
+      animationDuration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : null,
+    );
+    return Semantics(
+      selected: selected,
+      child: compact
+          ? IconButton(
+              tooltip: label,
+              onPressed: onTap,
+              style: style,
+              icon: icon,
+            )
+          : TextButton.icon(
+              onPressed: onTap,
+              style: style,
+              icon: selected ? icon : null,
+              label: Text(
+                label,
+                style: TextStyle(
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
+              ),
+            ),
+    );
+  }
 }

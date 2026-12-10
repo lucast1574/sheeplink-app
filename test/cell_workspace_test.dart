@@ -100,15 +100,38 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       final model = await readyModel(tester);
       final key = await mountShell(tester, model);
-      await tester.tap(find.byTooltip('Presente').first);
+      final present = find.byTooltip('Presente').first;
+      final absent = find.byTooltip('Ausente').first;
+      Color? markFill(Finder tooltip) => tester
+          .widget<IconButton>(
+            find.ancestor(of: tooltip, matching: find.byType(IconButton)),
+          )
+          .style
+          ?.backgroundColor
+          ?.resolve({});
+      final colors = Theme.of(tester.element(present)).colorScheme;
+      expect(markFill(present), colors.surfaceContainerHighest);
+      expect(markFill(absent), colors.surfaceContainerHighest);
+
+      await tester.tap(present);
       await tester.pumpAndSettle();
       expect(model.marked('ana'), true);
-      await tester.tap(find.byTooltip('Presente').first);
+      expect(markFill(present), colors.primary);
+      expect(markFill(absent), colors.surfaceContainerHighest);
+
+      await tester.tap(absent);
+      await tester.pumpAndSettle();
+      expect(model.marked('ana'), false);
+      expect(markFill(present), colors.surfaceContainerHighest);
+      expect(markFill(absent), colors.error);
+
+      await tester.tap(absent);
       await tester.pumpAndSettle();
       expect(model.marked('ana'), null);
-      await tester.tap(find.byTooltip('Presente').first);
-      await tester.pumpAndSettle();
-      model.mark('luis', false);
+      expect(markFill(absent), colors.surfaceContainerHighest);
+
+      await tester.tap(present);
+      await tester.tap(find.byTooltip('Ausente').at(1));
       model.mark('sofia', true);
       await tester.pumpAndSettle();
       await capture(tester, key, 'cell-ux-01-attendance', pixelRatio: 1);
