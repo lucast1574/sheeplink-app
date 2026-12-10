@@ -84,6 +84,7 @@ void main() {
         );
       final repository = ApiCommunityRepository(client);
       final journal = await repository.devotionalJournal(day);
+      expect(journal.hasEntry, isTrue);
       expect(journal.streak, 35);
       expect(journal.reading, 'Salmo 23');
       await repository.saveDevotional(journal, 'Salmo 24', 'Mi reflexión');

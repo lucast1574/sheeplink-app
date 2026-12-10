@@ -765,6 +765,8 @@
     "description": "¿Qué te dejó la lectura de hoy?",
     "placeholders": {}
   },
+  "editSavedDevotional": "Edit",
+  "saveDevotionalChanges": "Save changes",
   "m4e142b0fcf09": "Devotional saved.",
   "@m4e142b0fcf09": {
     "description": "Devocional guardado.",

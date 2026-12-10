@@ -586,7 +586,9 @@ void main() {
     },
   );
 
-  testWidgets('journal saves the streak and shares texts', (tester) async {
+  testWidgets('journal edits one entry per day and shares saved texts', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -614,18 +616,30 @@ void main() {
     addTearDown(() => messenger.setMockMethodCallHandler(reviewChannel, null));
     final client = ApiClient();
     client.dio.interceptors.clear();
+    final entries = <String, Map<String, dynamic>>{};
+    final writes = <String>[];
+    var now = DateTime.utc(2026, 12, 10, 17);
     client.dio.interceptors.add(
       InterceptorsWrapper(
-        onRequest: (request, handler) => handler.resolve(
-          Response(
-            requestOptions: request,
-            data: request.path == '/personal'
-                ? {
-                    'member': {'_id': 'member'},
-                  }
-                : {'entry': null},
-          ),
-        ),
+        onRequest: (request, handler) {
+          final Object? data;
+          if (request.path == '/personal') {
+            data = {
+              'member': {'_id': 'member'},
+            };
+          } else if (request.method == 'PUT') {
+            final entry = Map<String, dynamic>.from(request.data as Map);
+            final day = entry['date'] as String;
+            writes.add(day);
+            data = entries[day] = {...entry, 'completed': true};
+          } else {
+            data = {
+              'entry': entries[request.queryParameters['date']],
+              'history': entries.values.toList(),
+            };
+          }
+          handler.resolve(Response(requestOptions: request, data: data));
+        },
       ),
     );
     final model = CommunityViewModel(ApiCommunityRepository(client));
@@ -641,7 +655,7 @@ void main() {
                 constraints: const BoxConstraints(maxWidth: 600),
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(20),
-                  child: DailyJournal(model: model),
+                  child: DailyJournal(model: model, now: () => now),
                 ),
               ),
             ),
@@ -655,12 +669,14 @@ void main() {
     expect(reviewRequests, 0);
     final save = find.widgetWithText(FilledButton, 'Guardar');
     final share = find.widgetWithText(TextButton, 'Compartir');
-    void expectSameRow() {
-      expect(tester.getCenter(save).dx, lessThan(tester.getCenter(share).dx));
-      expect(tester.getCenter(save).dy, tester.getCenter(share).dy);
+    final edit = find.text('Editar');
+    final reflection = find.byType(TextField).last;
+    void expectSameRow(Finder action) {
+      expect(tester.getCenter(action).dx, lessThan(tester.getCenter(share).dx));
+      expect(tester.getCenter(action).dy, tester.getCenter(share).dy);
     }
 
-    expectSameRow();
+    expectSameRow(save);
     expect(tester.widget<TextButton>(share).onPressed, isNull);
     await tester.enterText(find.byType(TextField).first, 'Salmo 23');
     await tester.enterText(
@@ -676,7 +692,10 @@ void main() {
     expect(find.text('1 día de racha'), findsOneWidget);
     expect(reviewRequests, 1);
 
-    expectSameRow();
+    expect(writes, ['2026-12-10']);
+    expect(save, findsNothing);
+    expect(tester.widget<TextField>(reflection).readOnly, isTrue);
+    expectSameRow(edit);
     expect(tester.widget<TextButton>(share).onPressed, isNotNull);
     await tester.tap(share);
     await tester.pumpAndSettle();
@@ -698,24 +717,45 @@ void main() {
     expect(tester.takeException(), isNull);
     await capture(tester, key, 'qa-journal-fixed', pixelRatio: 1);
 
-    final reflection = find.byType(TextField).last;
+    await tester.ensureVisible(edit);
+    await tester.tap(edit);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(reflection).readOnly, isFalse);
+    await tester.enterText(reflection, 'Cambio que se cancela.');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final cancel = find.text('Cancelar');
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(reflection).controller!.text,
+      'Una reflexión para hoy.',
+    );
+    expect(writes, ['2026-12-10']);
+
+    await tester.tap(edit);
+    await tester.pumpAndSettle();
     await tester.enterText(reflection, 'Reflexión editada.');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(tester.widget<TextButton>(share).onPressed, isNull);
-    await tester.ensureVisible(save);
-    await tester.tap(save);
+    expect(share, findsNothing);
+    final update = find.widgetWithText(FilledButton, 'Guardar cambios');
+    await tester.ensureVisible(update);
+    await tester.tap(update);
     await tester.pumpAndSettle();
     expect(tester.widget<TextButton>(share).onPressed, isNotNull);
     await tester.tap(share);
     await tester.pumpAndSettle();
     expect(shares.last['text'], contains('Reflexión editada.'));
     expect(reviewRequests, 1);
+    expect(writes, ['2026-12-10', '2026-12-10']);
+    expect(entries, hasLength(1));
 
     tester.view.physicalSize = const Size(320, 640);
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     await tester.pumpAndSettle();
-    expectSameRow();
+    expectSameRow(edit);
     expect(tester.takeException(), isNull);
     tester.view.physicalSize = const Size(1024, 768);
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
@@ -723,5 +763,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await capture(tester, key, 'qa-journal-wide', pixelRatio: 1);
+
+    await tester.ensureVisible(edit);
+    await tester.tap(edit);
+    await tester.pumpAndSettle();
+    await tester.enterText(reflection, 'Borrador cerca de medianoche.');
+    now = DateTime.utc(2026, 12, 11, 5);
+    await tester.pump(const Duration(hours: 12));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(reflection).controller!.text,
+      'Borrador cerca de medianoche.',
+    );
+    expect(find.text('Mi devocional de hoy'), findsNothing);
+    await tester.ensureVisible(cancel);
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(reflection).readOnly, isFalse);
+    expect(tester.widget<TextField>(reflection).controller!.text, isEmpty);
+    expect(save, findsOneWidget);
+    expect(edit, findsNothing);
+    expect(find.text('1 día de racha'), findsOneWidget);
+    expect(writes, hasLength(2));
+    await tester.pumpWidget(const SizedBox());
+    model.dispose();
   });
 }

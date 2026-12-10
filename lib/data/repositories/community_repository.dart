@@ -168,6 +168,7 @@ class ApiCommunityRepository implements CommunityRepository {
     return DevotionalJournal(
       day: day,
       memberId: memberId,
+      hasEntry: entry != null,
       reading: entry?['reading'] as String? ?? '',
       reflection: entry?['reflection'] as String? ?? '',
       completedDays: completed,

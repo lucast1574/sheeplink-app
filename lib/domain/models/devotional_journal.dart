@@ -8,12 +8,14 @@ class DevotionalJournal {
     required this.reflection,
     required Set<String> completedDays,
     this.memberId,
+    this.hasEntry = false,
   }) : completedDays = Set.unmodifiable(completedDays);
 
   final DateTime day;
   final String reading;
   final String reflection;
   final String? memberId;
+  final bool hasEntry;
   final Set<String> completedDays;
 
   bool get completedToday => completedDays.contains(devotionalDateKey(day));
@@ -42,6 +44,9 @@ class DevotionalJournal {
         reading: reading,
         reflection: reflection,
         memberId: memberId,
-        completedDays: {...completedDays, devotionalDateKey(day)},
+        hasEntry: true,
+        completedDays: hasEntry
+            ? completedDays
+            : {...completedDays, devotionalDateKey(day)},
       );
 }

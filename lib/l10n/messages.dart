@@ -178,6 +178,8 @@ String message(
   "Lectura bíblica" => l.ma4bf84d85b20,
   "Mi reflexión" => l.m2bfbf01f3576,
   "¿Qué te dejó la lectura de hoy?" => l.m1270f237be68,
+  "Editar" => l.editSavedDevotional,
+  "Guardar cambios" => l.saveDevotionalChanges,
   "Devocional guardado." => l.m4e142b0fcf09,
   "Guardar devocional" => l.md634470d9348,
   "No pudimos cargar el tema." => l.mb30192f8cdf1,

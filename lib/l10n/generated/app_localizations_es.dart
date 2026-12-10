@@ -483,6 +483,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get m1270f237be68 => '¿Qué te dejó la lectura de hoy?';
 
   @override
+  String get editSavedDevotional => 'Editar';
+
+  @override
+  String get saveDevotionalChanges => 'Guardar cambios';
+
+  @override
   String get m4e142b0fcf09 => 'Devocional guardado.';
 
   @override

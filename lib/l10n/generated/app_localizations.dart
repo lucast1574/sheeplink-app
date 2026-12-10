@@ -953,6 +953,18 @@ abstract class AppLocalizations {
   /// **'¿Qué te dejó la lectura de hoy?'**
   String get m1270f237be68;
 
+  /// No description provided for @editSavedDevotional.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar'**
+  String get editSavedDevotional;
+
+  /// No description provided for @saveDevotionalChanges.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios'**
+  String get saveDevotionalChanges;
+
   /// Devocional guardado.
   ///
   /// In es, this message translates to:

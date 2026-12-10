@@ -128,7 +128,7 @@ class _MissionReflectionSheetState extends State<_MissionReflectionSheet> {
               ),
             ),
             OverflowBar(
-              alignment: MainAxisAlignment.end,
+              alignment: MainAxisAlignment.spaceBetween,
               spacing: 8,
               overflowSpacing: 8,
               children: [

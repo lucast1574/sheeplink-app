@@ -43,6 +43,7 @@ void main() {
     await tester.pumpAndSettle();
     final submit = find.widgetWithText(FilledButton, tr('Completar misión'));
     final field = find.byType(TextField);
+    expect(tester.getTopRight(submit).dx, tester.getTopRight(field).dx);
     await tester.enterText(field, '  Paz  ');
     await tester.pump();
     expect(tester.widget<FilledButton>(submit).onPressed, isNull);
@@ -98,6 +99,9 @@ void main() {
         FilledButton,
         tr('Completar misión'),
       );
+      final cancelButton = find.widgetWithText(TextButton, tr('Cancelar'));
+      expect(tester.getTopLeft(cancelButton).dx, tester.getTopLeft(field).dx);
+
       final editable = tester.widget<EditableText>(find.byType(EditableText));
       expect(editable.focusNode.hasFocus, isFalse);
       await tester.enterText(field, 'Pedí paz para mi familia.');
