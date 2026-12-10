@@ -2,6 +2,9 @@ import '../../../core/widgets/share_text_button.dart';
 import '../../../../l10n/locale.dart';
 import 'package:flutter/material.dart';
 import '../../../../domain/models/devotional_journal.dart';
+import '../../../../data/repositories/community_repository.dart';
+import '../../../../data/repositories/devotional_progress_api.dart';
+import 'devotional_progress/streak_recovery_card.dart';
 import 'devotional_streak_card.dart';
 import '../../../../data/services/api_client.dart';
 import '../view_models/community_view_model.dart';
@@ -200,6 +203,14 @@ class _DailyJournalState extends State<DailyJournal> {
           if (journal case final current?) ...[
             const SizedBox(height: 24),
             DevotionalStreakCard(journal: current),
+            if (streakWebCheckout)
+              if (widget.model.repository case ApiCommunityRepository repo)
+                StreakRecoveryCard(
+                  api: DevotionalProgressApi(repo.client),
+                  onReturn: () {
+                    if (!busy && matchesSaved(current)) load();
+                  },
+                ),
           ],
         ],
       ),

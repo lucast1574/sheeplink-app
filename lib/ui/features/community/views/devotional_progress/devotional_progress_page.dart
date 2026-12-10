@@ -7,6 +7,7 @@ import '../../../../core/widgets/feedback_panel.dart';
 import '../course_page.dart';
 import 'mission_reflection_sheet.dart';
 import 'streak_ranking_view.dart';
+import 'streak_recovery_card.dart';
 import 'streak_stats_view.dart';
 
 class DevotionalProgressPage extends StatefulWidget {
@@ -35,7 +36,11 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
         done,
         reflection: reflection,
       );
-      if (mounted) setState(() => progress = Future.value(next));
+      if (mounted) {
+        setState(() {
+          progress = Future.value(next);
+        });
+      }
     }
 
     try {
@@ -104,15 +109,28 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
                       StreakStatsView(
                         progress: value,
                         onMission: working ? null : mission,
+                        recovery: streakWebCheckout
+                            ? StreakRecoveryCard(
+                                api: widget.api,
+                                onReturn: () => setState(() {
+                                  progress = widget.api.progress();
+                                  ranking = widget.api.ranking();
+                                }),
+                              )
+                            : null,
                       ),
                     ],
                   ),
-                  () => setState(() => progress = widget.api.progress()),
+                  () => setState(() {
+                    progress = widget.api.progress();
+                  }),
                 ),
                 panel(
                   ranking,
                   (value) => StreakRankingView(ranking: value),
-                  () => setState(() => ranking = widget.api.ranking()),
+                  () => setState(() {
+                    ranking = widget.api.ranking();
+                  }),
                 ),
               ],
             ),

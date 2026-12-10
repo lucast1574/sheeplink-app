@@ -12,8 +12,10 @@ class StreakStatsView extends StatelessWidget {
     super.key,
     required this.progress,
     required this.onMission,
+    this.recovery,
   });
   final DevotionalProgress progress;
+  final Widget? recovery;
   final void Function(String key, bool done)? onMission;
 
   static const _missions = {
@@ -109,6 +111,7 @@ class StreakStatsView extends StatelessWidget {
               ),
           ],
         ),
+        ?recovery,
         const SizedBox(height: 28),
         Row(
           children: [

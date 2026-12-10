@@ -1381,5 +1381,6 @@ String message(
     l.m6053e3cd8a30,
   "Los avisos del servidor se volverán a sincronizar al abrir la app." =>
     l.m92d092b0bb9d,
+  "Pago único opcional en la web." => l.streakWebPaymentNote,
   _ => source,
 };
