@@ -593,6 +593,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetViewInsets);
     const shareChannel = MethodChannel('dev.fluttercommunity.plus/share');
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -618,6 +619,7 @@ void main() {
     client.dio.interceptors.clear();
     final entries = <String, Map<String, dynamic>>{};
     final writes = <String>[];
+    var failEdit = false;
     var now = DateTime.utc(2026, 12, 10, 17);
     client.dio.interceptors.add(
       InterceptorsWrapper(
@@ -628,6 +630,17 @@ void main() {
               'member': {'_id': 'member'},
             };
           } else if (request.method == 'PUT') {
+            if (failEdit) {
+              failEdit = false;
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  type: DioExceptionType.badResponse,
+                  response: Response(requestOptions: request, statusCode: 503),
+                ),
+              );
+              return;
+            }
             final entry = Map<String, dynamic>.from(request.data as Map);
             final day = entry['date'] as String;
             writes.add(day);
@@ -645,12 +658,13 @@ void main() {
     final model = CommunityViewModel(ApiCommunityRepository(client));
     final key = GlobalKey();
     await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: Scaffold(
-          body: RepaintBoundary(
-            key: key,
-            child: Center(
+      RepaintBoundary(
+        key: key,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 600),
                 child: SingleChildScrollView(
@@ -694,7 +708,9 @@ void main() {
 
     expect(writes, ['2026-12-10']);
     expect(save, findsNothing);
-    expect(tester.widget<TextField>(reflection).readOnly, isTrue);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.text('Devocional registrado'), findsOneWidget);
+    expect(find.text('Mañana podrás registrar otro.'), findsOneWidget);
     expectSameRow(edit);
     expect(tester.widget<TextButton>(share).onPressed, isNotNull);
     await tester.tap(share);
@@ -720,30 +736,68 @@ void main() {
     await tester.ensureVisible(edit);
     await tester.tap(edit);
     await tester.pumpAndSettle();
-    expect(tester.widget<TextField>(reflection).readOnly, isFalse);
+    final sheet = find.byType(BottomSheet);
+    expect(sheet, findsOneWidget);
+    expect(tester.getSize(sheet).height, closeTo(0.56 * 844, 1));
+    expect(
+      tester.widget<TextField>(reflection).controller!.text,
+      'Una reflexión para hoy.',
+    );
+    await capture(tester, key, 'qa-devotional-edit-sheet', pixelRatio: 1);
     await tester.enterText(reflection, 'Cambio que se cancela.');
-    await tester.testTextInput.receiveAction(TextInputAction.done);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
     await tester.pumpAndSettle();
+    final update = find.widgetWithText(FilledButton, 'Guardar cambios');
+    expect(tester.getBottomRight(update).dy, lessThanOrEqualTo(544));
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    tester.view.resetViewInsets();
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<EditableText>(find.byType(EditableText).last)
+          .focusNode
+          .hasFocus,
+      isFalse,
+    );
     final cancel = find.text('Cancelar');
     await tester.ensureVisible(cancel);
     await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Seguir editando'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(reflection).controller!.text,
+      'Cambio que se cancela.',
+    );
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    final discard = find.text('Descartar cambios');
+    await tester.tap(discard);
+    await tester.pumpAndSettle();
+    expect(sheet, findsNothing);
+    expect(writes, ['2026-12-10']);
+
+    await tester.tap(edit);
     await tester.pumpAndSettle();
     expect(
       tester.widget<TextField>(reflection).controller!.text,
       'Una reflexión para hoy.',
     );
-    expect(writes, ['2026-12-10']);
-
-    await tester.tap(edit);
-    await tester.pumpAndSettle();
     await tester.enterText(reflection, 'Reflexión editada.');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(share, findsNothing);
-    final update = find.widgetWithText(FilledButton, 'Guardar cambios');
     await tester.ensureVisible(update);
+    failEdit = true;
     await tester.tap(update);
     await tester.pumpAndSettle();
+    expect(sheet, findsOneWidget);
+    expect(
+      tester.widget<TextField>(reflection).controller!.text,
+      'Reflexión editada.',
+    );
+    await tester.tap(update);
+    await tester.pumpAndSettle();
+    expect(sheet, findsNothing);
     expect(tester.widget<TextButton>(share).onPressed, isNotNull);
     await tester.tap(share);
     await tester.pumpAndSettle();
@@ -775,10 +829,13 @@ void main() {
       tester.widget<TextField>(reflection).controller!.text,
       'Borrador cerca de medianoche.',
     );
-    expect(find.text('Mi devocional de hoy'), findsNothing);
     await tester.ensureVisible(cancel);
     await tester.tap(cancel);
     await tester.pumpAndSettle();
+    await tester.tap(discard);
+    await tester.pumpAndSettle();
+    expect(sheet, findsNothing);
+    expect(find.text('Mi devocional de hoy'), findsOneWidget);
     expect(tester.widget<TextField>(reflection).readOnly, isFalse);
     expect(tester.widget<TextField>(reflection).controller!.text, isEmpty);
     expect(save, findsOneWidget);

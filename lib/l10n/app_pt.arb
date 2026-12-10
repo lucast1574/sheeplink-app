@@ -765,6 +765,10 @@
     "description": "¿Qué te dejó la lectura de hoy?",
     "placeholders": {}
   },
+  "editDevotionalTitle": "Editar devocional",
+  "devotionalRegistered": "Devocional registrado",
+  "devotionalTomorrow": "Amanhã você poderá registrar outro.",
+  "discardDevotionalChanges": "As alterações neste devocional serão perdidas.",
   "editSavedDevotional": "Editar",
   "saveDevotionalChanges": "Salvar alterações",
   "m4e142b0fcf09": "Devocional salvo.",

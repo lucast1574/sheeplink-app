@@ -1,17 +1,21 @@
 import 'dart:async';
 
-import '../../../core/widgets/share_text_button.dart';
-import '../../../core/widgets/app_icon.dart';
-import '../../../../l10n/locale.dart';
 import 'package:flutter/material.dart';
-import '../../../../domain/models/devotional_journal.dart';
+
 import '../../../../data/repositories/community_repository.dart';
 import '../../../../data/repositories/devotional_progress_api.dart';
-import 'devotional_progress/streak_recovery_link.dart';
-import 'devotional_streak_card.dart';
 import '../../../../data/services/api_client.dart';
 import '../../../../data/services/devotional_review.dart';
+import '../../../../domain/models/devotional_journal.dart';
+import '../../../../l10n/locale.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/share_text_button.dart';
 import '../view_models/community_view_model.dart';
+import 'devotional_edit_sheet.dart';
+import 'devotional_fields.dart';
+import 'devotional_progress/streak_recovery_link.dart';
+import 'devotional_streak_card.dart';
 
 class DailyJournal extends StatefulWidget {
   const DailyJournal({super.key, required this.model, this.now = DateTime.now});
@@ -26,7 +30,7 @@ class _DailyJournalState extends State<DailyJournal> {
   DevotionalJournal? journal;
   String? message;
   bool busy = false;
-  bool editing = false;
+  bool _editorOpen = false;
   Timer? _nextDay;
   late final AppLifecycleListener lifecycle;
 
@@ -55,11 +59,10 @@ class _DailyJournalState extends State<DailyJournal> {
     final nextMidnight = day.add(const Duration(days: 1)).add(_limaOffset);
     _nextDay = Timer(nextMidnight.difference(instant), _refreshDay);
 
-    if (busy) return;
+    if (busy || _editorOpen) return;
     final current = journal;
     if (current == null ||
-        (matchesSaved(current) &&
-            (current.day != day || (refreshSaved && !editing)))) {
+        (matchesSaved(current) && (current.day != day || refreshSaved))) {
       unawaited(load());
     } else if (current.day != day) {
       setState(() {});
@@ -72,7 +75,7 @@ class _DailyJournalState extends State<DailyJournal> {
 
   String? shareText(String title) {
     final current = journal;
-    if (busy || editing || current == null || !current.hasEntry) return null;
+    if (busy || current == null || !current.hasEntry) return null;
     return [
       title,
       displayDate(current.day, weekday: true),
@@ -96,7 +99,6 @@ class _DailyJournalState extends State<DailyJournal> {
       setState(() {
         journal = result;
         message = null;
-        editing = false;
       });
     } catch (error) {
       if (mounted) setState(() => message = friendlyError(error));
@@ -108,39 +110,58 @@ class _DailyJournalState extends State<DailyJournal> {
     }
   }
 
-  void _cancelEdit(DevotionalJournal entry) {
+  void _discardDraft(DevotionalJournal entry) {
     FocusScope.of(context).unfocus();
     reading.text = entry.reading;
     reflection.text = entry.reflection;
     setState(() {
-      editing = false;
       message = null;
     });
     _refreshDay();
   }
 
+  Future<void> _persist(
+    DevotionalJournal current,
+    String savedReading,
+    String savedReflection,
+  ) async {
+    await widget.model.repository.saveDevotional(
+      current,
+      savedReading,
+      savedReflection,
+    );
+    if (!mounted) return;
+    reading.text = savedReading;
+    reflection.text = savedReflection;
+    setState(() {
+      journal = current.withSavedEntry(savedReading, savedReflection);
+      message = null;
+    });
+  }
+
+  Future<void> _edit(DevotionalJournal entry) async {
+    if (busy || _editorOpen) return;
+    _editorOpen = true;
+    try {
+      await editDevotionalSheet(
+        context,
+        entry,
+        (reading, reflection) => _persist(entry, reading, reflection),
+      );
+    } finally {
+      _editorOpen = false;
+      if (mounted) _refreshDay();
+    }
+  }
+
   Future<void> save() async {
     final current = journal;
-    if (busy || current == null || (current.hasEntry && !editing)) return;
-    final savedReading = reading.text.trim();
-    final savedReflection = reflection.text.trim();
+    if (busy || current == null || current.hasEntry) return;
     FocusScope.of(context).unfocus();
     setState(() => busy = true);
     try {
-      await widget.model.repository.saveDevotional(
-        current,
-        savedReading,
-        savedReflection,
-      );
-      if (!mounted) return;
-      setState(() {
-        journal = current.withSavedEntry(savedReading, savedReflection);
-        message = null;
-        editing = false;
-      });
-      if (!current.hasEntry && current.day == today) {
-        unawaited(_reviewSavedDevotional());
-      }
+      await _persist(current, reading.text.trim(), reflection.text.trim());
+      if (mounted && current.day == today) unawaited(_reviewSavedDevotional());
     } catch (error) {
       if (mounted) setState(() => message = friendlyError(error));
     } finally {
@@ -172,9 +193,7 @@ class _DailyJournalState extends State<DailyJournal> {
     final current = journal;
     final saved = current?.hasEntry == true;
     final isPastDay = current != null && current.day != today;
-    final readOnly = busy || current == null || (saved && !editing);
-    final feedback =
-        message ?? (saved && !editing ? tr('Devocional guardado.') : null);
+    final canSave = !busy && current != null && !saved;
     final shareTitle = tr('Mi devocional');
     return Card(
       elevation: 0,
@@ -192,60 +211,35 @@ class _DailyJournalState extends State<DailyJournal> {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 16),
-            Text(tr("Lectura bíblica")),
-            const SizedBox(height: 8),
-            TextField(
-              controller: reading,
-              readOnly: readOnly,
-              canRequestFocus: !readOnly,
-              decoration: const InputDecoration(hintText: 'Ej. Salmo 23'),
-              textInputAction: TextInputAction.next,
-              onTapOutside: (_) => FocusScope.of(context).unfocus(),
-            ),
-            const SizedBox(height: 16),
-            Text(tr("Mi reflexión")),
-            const SizedBox(height: 8),
-            TextField(
-              controller: reflection,
-              readOnly: readOnly,
-              canRequestFocus: !readOnly,
-              minLines: 4,
-              maxLines: 10,
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => FocusScope.of(context).unfocus(),
-              onTapOutside: (_) => FocusScope.of(context).unfocus(),
-              decoration: InputDecoration(
-                hintText: tr("¿Qué te dejó la lectura de hoy?"),
+            if (saved)
+              _RegisteredDevotional(showTomorrow: !isPastDay)
+            else
+              DevotionalFields(
+                reading: reading,
+                reflection: reflection,
+                enabled: canSave,
               ),
-            ),
-            if (feedback != null)
+            if (message case final status?)
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: Text(feedback),
+                child: Text(status),
               ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
-                  child: saved && !editing
+                  child: saved
                       ? OutlinedButton.icon(
-                          onPressed: busy
-                              ? null
-                              : () => setState(() {
-                                  editing = true;
-                                  message = null;
-                                }),
+                          onPressed: busy ? null : () => _edit(current!),
                           icon: const AppIcon(Symbol.edit, size: 18),
                           label: Text(tr('Editar')),
                         )
                       : FilledButton(
-                          onPressed: readOnly ? null : save,
+                          onPressed: canSave ? save : null,
                           child: Text(
                             tr(
                               busy && current != null
                                   ? 'Guardando…'
-                                  : saved
-                                  ? 'Guardar cambios'
                                   : 'Guardar',
                             ),
                             textAlign: TextAlign.center,
@@ -256,9 +250,11 @@ class _DailyJournalState extends State<DailyJournal> {
                 Expanded(
                   child: Align(
                     alignment: AlignmentDirectional.centerEnd,
-                    child: current != null && (editing || isPastDay)
+                    child: current != null && isPastDay && !saved
                         ? TextButton(
-                            onPressed: busy ? null : () => _cancelEdit(current),
+                            onPressed: busy
+                                ? null
+                                : () => _discardDraft(current),
                             child: Text(tr('Cancelar')),
                           )
                         : ShareTextButton(
@@ -278,7 +274,9 @@ class _DailyJournalState extends State<DailyJournal> {
                   StreakRecoveryLink(
                     api: DevotionalProgressApi(repo.client),
                     onReturn: () {
-                      if (!busy && matchesSaved(current)) load();
+                      if (!busy && !_editorOpen && matchesSaved(current)) {
+                        load();
+                      }
                     },
                   ),
             ],
@@ -287,4 +285,44 @@ class _DailyJournalState extends State<DailyJournal> {
       ),
     );
   }
+}
+
+class _RegisteredDevotional extends StatelessWidget {
+  const _RegisteredDevotional({required this.showTomorrow});
+
+  final bool showTomorrow;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppTheme.leaf,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const AppIcon(Symbol.check, color: AppTheme.forest),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  tr('Devocional registrado'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                if (showTomorrow) ...[
+                  const SizedBox(height: 4),
+                  Text(tr('Mañana podrás registrar otro.')),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
