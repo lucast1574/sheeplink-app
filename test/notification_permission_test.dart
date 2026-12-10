@@ -26,11 +26,13 @@ void main() {
         'initialize' => true,
         'requestPermissions' => granted,
         'checkPermissions' => {'isEnabled': granted},
+        'openAppNotificationSettings' => true,
         _ => null,
       };
     });
     addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-    final notices = NotificationService(FakeRepository());
+    final repo = FakeRepository();
+    final notices = NotificationService(repo);
     addTearDown(notices.dispose);
     await notices.initialize();
     final initialize = calls.singleWhere((call) => call.method == 'initialize');
@@ -38,6 +40,7 @@ void main() {
       expect(initialize.arguments['request${key}Permission'], isFalse);
     }
     expect(calls.any((call) => call.method == 'requestPermissions'), isFalse);
+    expect(calls.any((call) => call.method == 'checkPermissions'), isTrue);
 
     await notices.enable([], 'America/Lima');
     final request = calls.singleWhere(
@@ -49,13 +52,33 @@ void main() {
     expect(notices.enabled, isFalse);
     expect(calls.any((call) => call.method == 'zonedSchedule'), isFalse);
 
+    final reopened = NotificationService(repo);
+    addTearDown(reopened.dispose);
+    await reopened.initialize();
+    expect(reopened.enabled, isFalse);
+    await reopened.enable([], 'America/Lima');
+    expect(
+      calls.where((call) => call.method == 'requestPermissions'),
+      hasLength(1),
+    );
+    expect(
+      calls.where((call) => call.method == 'openAppNotificationSettings'),
+      hasLength(1),
+    );
+
     granted = true;
-    await notices.enable([], 'America/Lima');
-    expect(notices.enabled, isTrue);
+    expect(await reopened.refreshPermission(), isTrue);
+    expect(reopened.enabled, isTrue);
+    await reopened.synchronize([], 'America/Lima');
     expect(calls.any((call) => call.method == 'zonedSchedule'), isTrue);
 
+    final alreadyGranted = NotificationService(repo);
+    addTearDown(alreadyGranted.dispose);
+    await alreadyGranted.initialize();
+    expect(alreadyGranted.enabled, isTrue);
+
     granted = false;
-    await notices.refreshPermission();
-    expect(notices.enabled, isFalse);
+    await alreadyGranted.refreshPermission();
+    expect(alreadyGranted.enabled, isFalse);
   });
 }

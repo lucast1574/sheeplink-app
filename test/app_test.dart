@@ -20,13 +20,14 @@ import 'community_test.dart' show FakeGoogleIdentity;
 class TestNotifications extends NotificationService {
   TestNotifications(super.repository);
   bool offer = false;
+  bool systemPermission = false;
+  int activationRequests = 0;
   bool failDisable = false;
   @override
   Future<void> disable() async {
     if (failDisable) throw StateError("offline");
   }
 
-  int prompts = 0;
   @override
   Future<void> synchronize(
     List<Member> members,
@@ -34,11 +35,23 @@ class TestNotifications extends NotificationService {
     List<ServiceAssignment> assignments = const [],
   }) async {}
   @override
-  Future<bool> shouldOffer() async => offer;
+  bool get canActivate => offer;
+
   @override
-  Future<void> markPromptSeen() async {
-    prompts++;
-    offer = false;
+  Future<bool> refreshPermission() async {
+    if (enabled == systemPermission) return false;
+    enabled = systemPermission;
+    notifyListeners();
+    return true;
+  }
+
+  @override
+  Future<void> enable(
+    List<Member> members,
+    String timezone, {
+    List<ServiceAssignment> assignments = const [],
+  }) async {
+    activationRequests++;
   }
 }
 
@@ -72,32 +85,40 @@ void main() {
       ..addFont(rootBundle.load('assets/fonts/Figtree.ttf'));
     await font.load();
   });
-  testWidgets(
-    'notification invitation can be deferred and does not nag on refresh',
-    (tester) async {
-      final repo = FakeRepository();
-      final model = CommunityViewModel(repo);
-      await model.restore();
-      final notifications = TestNotifications(repo)..offer = true;
-      await tester.pumpWidget(
-        SheeplinkApp(model: model, notifications: notifications),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Mantente cerca de tu comunidad'), findsOneWidget);
-      await tester.tap(find.text('Ahora no'));
-      await tester.pumpAndSettle();
-      await model.refresh();
-      await tester.pumpAndSettle();
-      expect(find.text('Mantente cerca de tu comunidad'), findsNothing);
-      expect(
-        notifications.prompts,
-        0,
-      ); // Deferring does not consume the OS permission invitation.
-      await tester.pumpWidget(const SizedBox());
-      notifications.dispose();
-      model.dispose();
-    },
-  );
+  testWidgets('startup shows activation until the system grants permission', (
+    tester,
+  ) async {
+    final repo = FakeRepository();
+    final model = CommunityViewModel(repo);
+    await model.restore();
+    final notifications = TestNotifications(repo)..offer = true;
+    await tester.pumpWidget(
+      SheeplinkApp(model: model, notifications: notifications),
+    );
+    await tester.pumpAndSettle();
+    final activate = find.text('Activar notificaciones');
+    expect(activate, findsOneWidget);
+    expect(notifications.activationRequests, 0);
+    await tester.tap(activate);
+    await tester.pumpAndSettle();
+    expect(notifications.activationRequests, 1);
+    expect(activate, findsOneWidget);
+
+    notifications.systemPermission = true;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(activate, findsNothing);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    notifications.systemPermission = false;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(activate, findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox());
+    notifications.dispose();
+    model.dispose();
+  });
   testWidgets('logout succeeds when notification cleanup fails', (
     tester,
   ) async {

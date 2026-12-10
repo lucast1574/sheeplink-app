@@ -139,11 +139,11 @@ class _ProfileViewState extends State<ProfileView> {
                 Expanded(child: Text(tr('Notificaciones activadas'))),
               ],
             )
-          else
+          else if (notices.canActivate)
             SizedBox(
               width: double.infinity,
               child: FilledButton(
-                onPressed: working
+                onPressed: working || notices.activating
                     ? null
                     : () => action(
                         () => notices.enable(
@@ -155,9 +155,9 @@ class _ProfileViewState extends State<ProfileView> {
                 child: Text(tr("Activar notificaciones")),
               ),
             ),
-          if (notices.status != null) ...[
+          if (notices.activationStatus case final status?) ...[
             const SizedBox(height: 12),
-            FeedbackPanel(notices.status!),
+            FeedbackPanel(status),
           ],
           if (error != null) ...[
             const SizedBox(height: 12),

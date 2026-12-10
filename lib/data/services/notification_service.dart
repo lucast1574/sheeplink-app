@@ -27,7 +27,15 @@ class NotificationService extends ChangeNotifier {
     description: tr("Cumpleaños y avisos de tu comunidad"),
     importance: Importance.high,
   );
-  bool available = false, enabled = false;
+  static const _optInKey = 'sheeplink.notifications';
+  bool available = false, enabled = false, activating = false;
+  bool _optedIn = false;
+  bool get canActivate =>
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  String? get activationStatus =>
+      status ?? (_optedIn && !enabled ? _permissionMessage : null);
   String? status;
   String? _token;
   int _syncGeneration = 0;
@@ -83,10 +91,8 @@ class NotificationService extends ChangeNotifier {
     } catch (_) {
       available = false;
     }
-    enabled =
-        await _storage.read(key: 'sheeplink.notifications') == 'true' &&
-        await _hasPermission();
-    notifyListeners();
+    _optedIn = await _storage.read(key: _optInKey) == 'true';
+    await refreshPermission();
   }
 
   static final _details = NotificationDetails(
@@ -106,24 +112,40 @@ class NotificationService extends ChangeNotifier {
     String timezone, {
     List<ServiceAssignment> assignments = const [],
   }) async {
+    if (!canActivate || activating || enabled) return;
+    activating = true;
+    status = null;
+    notifyListeners();
     try {
-      if (!await _requestPermission()) {
-        status = tr(
-          "Permiso denegado. Puedes habilitarlo en los ajustes del teléfono.",
-        );
-        notifyListeners();
+      final granted = await _hasPermission();
+      if (!granted && _optedIn) {
+        if (await _plugin.openAppNotificationSettings() != true) {
+          status = _permissionMessage;
+        }
         return;
       }
-      await markPromptSeen();
-      await _storage.write(key: 'sheeplink.notifications', value: 'true');
-      enabled = true;
-      status = null;
-      notifyListeners();
+      await _rememberOptIn();
+      if (!granted && !await _requestPermission()) {
+        status = _permissionMessage;
+        return;
+      }
+      await refreshPermission();
       await synchronize(members, timezone, assignments: assignments);
     } catch (_) {
       status = tr("No pudimos activar todos los avisos. Inténtalo de nuevo.");
+    } finally {
+      activating = false;
+      notifyListeners();
     }
-    notifyListeners();
+  }
+
+  String get _permissionMessage =>
+      tr("Permiso denegado. Puedes habilitarlo en los ajustes del teléfono.");
+
+  Future<void> _rememberOptIn() async {
+    if (_optedIn) return;
+    await _storage.write(key: _optInKey, value: 'true');
+    _optedIn = true;
   }
 
   AndroidFlutterLocalNotificationsPlugin? get _android => _plugin
@@ -151,11 +173,14 @@ class NotificationService extends ChangeNotifier {
     _ => false,
   };
 
-  Future<void> refreshPermission() async {
-    if (!enabled || await _hasPermission()) return;
-    enabled = false;
+  Future<bool> refreshPermission() async {
+    final granted = await _hasPermission();
+    final next = _optedIn && granted;
+    if (next == enabled) return false;
+    enabled = next;
     status = null;
     notifyListeners();
+    return true;
   }
 
   Future<void> synchronize(
@@ -240,11 +265,6 @@ class NotificationService extends ChangeNotifier {
     throw StateError('APNs registration did not complete. Retry from Profile.');
   }
 
-  Future<bool> shouldOffer() async =>
-      !enabled &&
-      await _storage.read(key: 'sheeplink.notifications.prompted.v2') != 'true';
-  Future<void> markPromptSeen() =>
-      _storage.write(key: 'sheeplink.notifications.prompted.v2', value: 'true');
   Future<void> scheduleReminders(
     List<Member> members,
     String timezone,
@@ -279,7 +299,8 @@ class NotificationService extends ChangeNotifier {
   Future<void> disable() async {
     enabled = false;
     ++_syncGeneration;
-    await _storage.delete(key: 'sheeplink.notifications');
+    _optedIn = false;
+    await _storage.delete(key: _optInKey);
     await _plugin.cancelAll();
     await _refresh?.cancel();
     _refresh = null;

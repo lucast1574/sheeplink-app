@@ -28,7 +28,6 @@ class _CommunityShellState extends State<CommunityShell>
     with WidgetsBindingObserver {
   int tab = 0;
   String? _roster;
-  bool _offering = false, _offeredThisSession = false;
   final _scroll = ScrollController();
   @override
   void initState() {
@@ -46,55 +45,23 @@ class _CommunityShellState extends State<CommunityShell>
         '$appLocale:${DateTime.now().day}:${model.personal.assignments.map((a) => '${a.id}/${a.confirmation}/${a.blocked}/${a.date}/${a.time}').join(',')}:${model.session!.id}:${model.cell?.id}:${model.members.map((m) => '${m.id}/${m.birthday}').join(',')}';
     if (signature == _roster) return;
     _roster = signature;
-    widget.notifications.synchronize(
-      model.members,
-      model.cell?.timezone ?? 'America/Lima',
-      assignments: model.personal.assignments,
-    );
-    if (!_offering) {
-      _offering = true;
-      WidgetsBinding.instance.addPostFrameCallback((_) => offerNotifications());
-    }
+    syncNotifications();
   }
 
-  Future<void> offerNotifications() async {
-    try {
-      if (_offeredThisSession ||
-          !await widget.notifications.shouldOffer() ||
-          !mounted) {
-        return;
-      }
-      _offeredThisSession = true;
-      final activate = await showDialog<bool>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(tr("Mantente cerca de tu comunidad")),
-          content: Text(
-            tr(
-              "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.",
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(tr("Ahora no")),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(tr("Activar notificaciones")),
-            ),
-          ],
-        ),
-      );
-      if (activate == true && mounted) {
-        await widget.notifications.enable(
-          widget.model.members,
-          widget.model.cell?.timezone ?? 'America/Lima',
-          assignments: widget.model.personal.assignments,
-        );
-      }
-    } finally {
-      _offering = false;
+  Future<void> syncNotifications() => widget.notifications.synchronize(
+    widget.model.members,
+    widget.model.cell?.timezone ?? 'America/Lima',
+    assignments: widget.model.personal.assignments,
+  );
+
+  Future<void> recheckNotifications() async {
+    final notices = widget.notifications;
+    if (notices.activating) return;
+    if (await notices.refreshPermission() &&
+        notices.enabled &&
+        mounted &&
+        widget.model.session != null) {
+      await syncNotifications();
     }
   }
 
@@ -108,7 +75,7 @@ class _CommunityShellState extends State<CommunityShell>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      widget.notifications.refreshPermission();
+      recheckNotifications();
     }
     if (state == AppLifecycleState.resumed &&
         !widget.model.dirty &&
@@ -153,6 +120,40 @@ class _CommunityShellState extends State<CommunityShell>
       NavigationDestination(icon: AppIcon(Symbol.user), label: tr('Perfil')),
     ],
   );
+
+  Widget notificationActivation() {
+    final notices = widget.notifications;
+    return ListenableBuilder(
+      listenable: notices,
+      builder: (context, _) {
+        if (notices.enabled || !notices.canActivate) {
+          return const SizedBox.shrink();
+        }
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16),
+          child: FeedbackPanel(
+            notices.activationStatus ??
+                tr(
+                  "Recibe avisos de tu comunidad, recordatorios devocionales y mensajes de ánimo.",
+                ),
+            action: Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: FilledButton(
+                onPressed: notices.activating
+                    ? null
+                    : () => notices.enable(
+                        widget.model.members,
+                        widget.model.cell?.timezone ?? 'America/Lima',
+                        assignments: widget.model.personal.assignments,
+                      ),
+                child: Text(tr("Activar notificaciones")),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -266,6 +267,7 @@ class _CommunityShellState extends State<CommunityShell>
                                 FeedbackPanel(model.notice!),
                                 const SizedBox(height: 16),
                               ],
+                              if (tab == 0) notificationActivation(),
                               switch (tab) {
                                 0 => TodayView(
                                   model: model,
