@@ -65,6 +65,39 @@ void main() {
       expect(plan([shift()], service: false), isEmpty);
     },
   );
+  test('devotional and encouragement notices are independent opt-ins', () {
+    final now = DateTime.utc(2026, 10, 24, 0, 5);
+    List<PlannedReminder> reminders({
+      bool devotional = false,
+      bool encouragement = false,
+    }) => reminderPlan(
+      members: const [],
+      assignments: const [],
+      birthdayTimezone: 'America/Lima',
+      now: now,
+      birthdays: false,
+      service: false,
+      devotional: devotional,
+      encouragement: encouragement,
+    );
+    expect(reminders(), isEmpty);
+    final devotional = reminders(devotional: true).single;
+    expect(devotional.daily, isTrue);
+    expect(devotional.when.hour, 19);
+    expect(devotional.when.day, 24);
+    final encouragement = reminders(encouragement: true);
+    expect(encouragement.length, inInclusiveRange(6, 8));
+    expect(
+      encouragement.every((item) => !item.daily && item.when.isAfter(now)),
+      isTrue,
+    );
+    expect(
+      encouragement.every(
+        (item) => item.when.hour >= 10 && item.when.hour <= 16,
+      ),
+      isTrue,
+    );
+  });
   test(
     'early service remains on same day; past reminders are not backfilled',
     () {

@@ -6305,6 +6305,396 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Valorar en App Store'**
   String get rateOnAppStore;
+
+  /// Mi progreso devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Mi progreso devocional'**
+  String get streak175939c64b;
+
+  /// Racha actual
+  ///
+  /// In es, this message translates to:
+  /// **'Racha actual'**
+  String get streake3c381a36a;
+
+  /// Récord personal
+  ///
+  /// In es, this message translates to:
+  /// **'Récord personal'**
+  String get streak02f207548b;
+
+  /// Devocionales realizados
+  ///
+  /// In es, this message translates to:
+  /// **'Devocionales realizados'**
+  String get streak982367beea;
+
+  /// Devocionales de esta semana
+  ///
+  /// In es, this message translates to:
+  /// **'Devocionales de esta semana'**
+  String get streak3564444625;
+
+  /// Misiones de hoy
+  ///
+  /// In es, this message translates to:
+  /// **'Misiones de hoy'**
+  String get streak422c9a1153;
+
+  /// Realizar mi devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Realizar mi devocional'**
+  String get streak4d78f3f44c;
+
+  /// Leer el versículo del día
+  ///
+  /// In es, this message translates to:
+  /// **'Leer el versículo del día'**
+  String get streakb67535c6e8;
+
+  /// Orar por una persona
+  ///
+  /// In es, this message translates to:
+  /// **'Orar por una persona'**
+  String get streak796c72e2aa;
+
+  /// Escribir un motivo de gratitud
+  ///
+  /// In es, this message translates to:
+  /// **'Escribir un motivo de gratitud'**
+  String get streak7fbdd7efa9;
+
+  /// Leer un capítulo de la Biblia
+  ///
+  /// In es, this message translates to:
+  /// **'Leer un capítulo de la Biblia'**
+  String get streak388274da4b;
+
+  /// Esta semana
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana'**
+  String get streakcc74a23b8c;
+
+  /// Registrar 3 devocionales
+  ///
+  /// In es, this message translates to:
+  /// **'Registrar 3 devocionales'**
+  String get streakbaa2d32701;
+
+  /// Orar en 3 días
+  ///
+  /// In es, this message translates to:
+  /// **'Orar en 3 días'**
+  String get streak64a3552831;
+
+  /// Participar en tu célula
+  ///
+  /// In es, this message translates to:
+  /// **'Participar en tu célula'**
+  String get streak8f0489490e;
+
+  /// Insignias
+  ///
+  /// In es, this message translates to:
+  /// **'Insignias'**
+  String get streakecd5419e91;
+
+  /// Primer paso
+  ///
+  /// In es, this message translates to:
+  /// **'Primer paso'**
+  String get streakd5b2374630;
+
+  /// Primer devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Primer devocional'**
+  String get streakea5e47b448;
+
+  /// Constancia
+  ///
+  /// In es, this message translates to:
+  /// **'Constancia'**
+  String get streaka659730dcd;
+
+  /// 7 días seguidos
+  ///
+  /// In es, this message translates to:
+  /// **'7 días seguidos'**
+  String get streak7dca4e3780;
+
+  /// En la Palabra
+  ///
+  /// In es, this message translates to:
+  /// **'En la Palabra'**
+  String get streakeae0c4d089;
+
+  /// 30 devocionales
+  ///
+  /// In es, this message translates to:
+  /// **'30 devocionales'**
+  String get streak859555120e;
+
+  /// Vida de oración
+  ///
+  /// In es, this message translates to:
+  /// **'Vida de oración'**
+  String get streak49bedf4cec;
+
+  /// 7 días de oración
+  ///
+  /// In es, this message translates to:
+  /// **'7 días de oración'**
+  String get streak80ccb6474b;
+
+  /// Comunidad
+  ///
+  /// In es, this message translates to:
+  /// **'Comunidad'**
+  String get streak46439222be;
+
+  /// Participar en una célula
+  ///
+  /// In es, this message translates to:
+  /// **'Participar en una célula'**
+  String get streakc2ecb5a79a;
+
+  /// Perseverancia
+  ///
+  /// In es, this message translates to:
+  /// **'Perseverancia'**
+  String get streakfe7d15b48c;
+
+  /// 100 devocionales
+  ///
+  /// In es, this message translates to:
+  /// **'100 devocionales'**
+  String get streak54fc858f6c;
+
+  /// Conseguida
+  ///
+  /// In es, this message translates to:
+  /// **'Conseguida'**
+  String get streakc9f3fda421;
+
+  /// Pendiente
+  ///
+  /// In es, this message translates to:
+  /// **'Pendiente'**
+  String get streak7d63af37f6;
+
+  /// Top 10 de mi iglesia
+  ///
+  /// In es, this message translates to:
+  /// **'Top 10 de mi iglesia'**
+  String get streak74c9adde13;
+
+  /// Top 10
+  ///
+  /// In es, this message translates to:
+  /// **'Top 10'**
+  String get streak5a99c00759;
+
+  /// Tú
+  ///
+  /// In es, this message translates to:
+  /// **'Tú'**
+  String get streake0b8ada702;
+
+  /// Todavía no hay rachas activas en tu iglesia.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no hay rachas activas en tu iglesia.'**
+  String get streak50e9ad6bd9;
+
+  /// Te faltan {{p0}} para entrar al Top 10.
+  ///
+  /// In es, this message translates to:
+  /// **'Te faltan {p0} para entrar al Top 10.'**
+  String streak2b261d181f(String p0);
+
+  /// Tu puesto es el {{p0}}.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu puesto es el {p0}.'**
+  String streak6a0a1ce514(String p0);
+
+  /// 1 día
+  ///
+  /// In es, this message translates to:
+  /// **'1 día'**
+  String get streak35cec75327;
+
+  /// {{p0}} días
+  ///
+  /// In es, this message translates to:
+  /// **'{p0} días'**
+  String streaked90e5ae14(String p0);
+
+  /// Cargando progreso…
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando progreso…'**
+  String get streak48a5431c46;
+
+  /// Ver mi progreso y Top 10
+  ///
+  /// In es, this message translates to:
+  /// **'Ver mi progreso y Top 10'**
+  String get streaka8a1ae22e0;
+
+  /// Progreso
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso'**
+  String get streak5ac0617956;
+
+  /// Retos activos
+  ///
+  /// In es, this message translates to:
+  /// **'Retos activos'**
+  String get streakba8cb29b3b;
+
+  /// Cargando retos…
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando retos…'**
+  String get streak6e922c3929;
+
+  /// 21 días con Dios
+  ///
+  /// In es, this message translates to:
+  /// **'21 días con Dios'**
+  String get streak83d26a9bb9;
+
+  /// 30 días de gratitud
+  ///
+  /// In es, this message translates to:
+  /// **'30 días de gratitud'**
+  String get streak214b4456fa;
+
+  /// {{p0}} participantes
+  ///
+  /// In es, this message translates to:
+  /// **'{p0} participantes'**
+  String streakbb2eeef240(String p0);
+
+  /// Unirme
+  ///
+  /// In es, this message translates to:
+  /// **'Unirme'**
+  String get streakb2a200baaf;
+
+  /// Recuperar mi racha
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperar mi racha'**
+  String get streakf65ffaf5b4;
+
+  /// Pago confirmado. Completa el devocional del día recuperado.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago confirmado. Completa el devocional del día recuperado.'**
+  String get streak59a905619f;
+
+  /// Completa el devocional del {{p0}} para volver a sumar ese día a tu racha.
+  ///
+  /// In es, this message translates to:
+  /// **'Completa el devocional del {p0} para volver a sumar ese día a tu racha.'**
+  String streakc5c757d5ac(String p0);
+
+  /// Abrir el devocional pendiente
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir el devocional pendiente'**
+  String get streakaf3f907d40;
+
+  /// Pago único opcional. Se cobra a la tarjeta que elijas. Tu iglesia conserva su suscripción actual.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago único opcional. Se cobra a la tarjeta que elijas. Tu iglesia conserva su suscripción actual.'**
+  String get streakd46c4f2a05;
+
+  /// Recuperar por {{p0}}
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperar por {p0}'**
+  String streaked3fcfaa8e(String p0);
+
+  /// El pago para recuperar la racha aún no está disponible.
+  ///
+  /// In es, this message translates to:
+  /// **'El pago para recuperar la racha aún no está disponible.'**
+  String get streak1b938c4dac;
+
+  /// Un momento con Dios
+  ///
+  /// In es, this message translates to:
+  /// **'Un momento con Dios'**
+  String get streakf3f2160cf4;
+
+  /// Haz un espacio para tu devocional de hoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Haz un espacio para tu devocional de hoy.'**
+  String get streak7f96ee5afd;
+
+  /// Recuerda que Cristo te ama.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuerda que Cristo te ama.'**
+  String get streak618bc68d6c;
+
+  /// Que hoy te acompañe la oración de tu comunidad.
+  ///
+  /// In es, this message translates to:
+  /// **'Que hoy te acompañe la oración de tu comunidad.'**
+  String get streak39a03c602c;
+
+  /// No tienes que cargar con todo. Puedes llevarlo a la oración.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes que cargar con todo. Puedes llevarlo a la oración.'**
+  String get streaka83b252262;
+
+  /// Que encuentres paz en lo pequeño de hoy.
+  ///
+  /// In es, this message translates to:
+  /// **'Que encuentres paz en lo pequeño de hoy.'**
+  String get streakc8791022f3;
+
+  /// Un mensaje de ánimo
+  ///
+  /// In es, this message translates to:
+  /// **'Un mensaje de ánimo'**
+  String get streakb96e46ca88;
+
+  /// Recordatorio devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorio devocional'**
+  String get streake6df2a2b16;
+
+  /// Cada día a las 19:00
+  ///
+  /// In es, this message translates to:
+  /// **'Cada día a las 19:00'**
+  String get streake5dd5c1867;
+
+  /// Mensajes de ánimo
+  ///
+  /// In es, this message translates to:
+  /// **'Mensajes de ánimo'**
+  String get streak33a92b32e2;
+
+  /// Un mensaje breve de vez en cuando
+  ///
+  /// In es, this message translates to:
+  /// **'Un mensaje breve de vez en cuando'**
+  String get streak9cf19878cf;
 }
 
 class _AppLocalizationsDelegate

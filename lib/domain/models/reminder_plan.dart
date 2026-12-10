@@ -1,3 +1,4 @@
+import 'dart:math';
 import '../../l10n/locale.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'community.dart';
@@ -9,9 +10,11 @@ class PlannedReminder {
     required this.title,
     required this.body,
     required this.destination,
+    this.daily = false,
   });
   final tz.TZDateTime when;
   final String title, body, destination;
+  final bool daily;
 }
 
 List<PlannedReminder> reminderPlan({
@@ -21,12 +24,74 @@ List<PlannedReminder> reminderPlan({
   required DateTime now,
   bool birthdays = true,
   bool service = true,
+  bool devotional = false,
+  bool encouragement = false,
 }) {
   final planned = <PlannedReminder>[];
   void add(PlannedReminder reminder) {
     if (reminder.when.isAfter(now) &&
         reminder.when.difference(now) <= const Duration(days: 31)) {
       planned.add(reminder);
+    }
+  }
+
+  if (devotional || encouragement) {
+    final location = tz.getLocation(birthdayTimezone);
+    final local = tz.TZDateTime.from(now, location);
+    if (devotional) {
+      final today = tz.TZDateTime(
+        location,
+        local.year,
+        local.month,
+        local.day,
+        19,
+      );
+      add(
+        PlannedReminder(
+          when: today.isAfter(now)
+              ? today
+              : tz.TZDateTime(
+                  location,
+                  local.year,
+                  local.month,
+                  local.day + 1,
+                  19,
+                ),
+          title: tr('Un momento con Dios'),
+          body: tr('Haz un espacio para tu devocional de hoy.'),
+          destination: 'today',
+          daily: true,
+        ),
+      );
+    }
+    if (encouragement) {
+      const messages = [
+        'Recuerda que Cristo te ama.',
+        'Que hoy te acompañe la oración de tu comunidad.',
+        'No tienes que cargar con todo. Puedes llevarlo a la oración.',
+        'Que encuentres paz en lo pequeño de hoy.',
+      ];
+      for (var offset = 0; offset < 28; offset++) {
+        final day = DateTime.utc(local.year, local.month, local.day + offset);
+        final serial =
+            day.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay;
+        final random = Random(serial ~/ 4);
+        if (serial % 4 != random.nextInt(4)) continue;
+        add(
+          PlannedReminder(
+            when: tz.TZDateTime(
+              location,
+              day.year,
+              day.month,
+              day.day,
+              10 + random.nextInt(7),
+            ),
+            title: tr('Un mensaje de ánimo'),
+            body: tr(messages[random.nextInt(messages.length)]),
+            destination: 'today',
+          ),
+        );
+      }
     }
   }
 

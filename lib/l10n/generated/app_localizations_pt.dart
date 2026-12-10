@@ -3501,4 +3501,218 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get rateOnAppStore => 'Avaliar na App Store';
+
+  @override
+  String get streak175939c64b => 'Meu progresso devocional';
+
+  @override
+  String get streake3c381a36a => 'Sequência atual';
+
+  @override
+  String get streak02f207548b => 'Recorde pessoal';
+
+  @override
+  String get streak982367beea => 'Devocionais concluídos';
+
+  @override
+  String get streak3564444625 => 'Devocionais desta semana';
+
+  @override
+  String get streak422c9a1153 => 'Missões de hoje';
+
+  @override
+  String get streak4d78f3f44c => 'Fazer meu devocional';
+
+  @override
+  String get streakb67535c6e8 => 'Ler o versículo do dia';
+
+  @override
+  String get streak796c72e2aa => 'Orar por alguém';
+
+  @override
+  String get streak7fbdd7efa9 => 'Escrever um motivo de gratidão';
+
+  @override
+  String get streak388274da4b => 'Ler um capítulo da Bíblia';
+
+  @override
+  String get streakcc74a23b8c => 'Nesta semana';
+
+  @override
+  String get streakbaa2d32701 => 'Registrar 3 devocionais';
+
+  @override
+  String get streak64a3552831 => 'Orar em 3 dias';
+
+  @override
+  String get streak8f0489490e => 'Participar da sua célula';
+
+  @override
+  String get streakecd5419e91 => 'Conquistas';
+
+  @override
+  String get streakd5b2374630 => 'Primeiro passo';
+
+  @override
+  String get streakea5e47b448 => 'Primeiro devocional';
+
+  @override
+  String get streaka659730dcd => 'Constância';
+
+  @override
+  String get streak7dca4e3780 => '7 dias seguidos';
+
+  @override
+  String get streakeae0c4d089 => 'Na Palavra';
+
+  @override
+  String get streak859555120e => '30 devocionais';
+
+  @override
+  String get streak49bedf4cec => 'Vida de oração';
+
+  @override
+  String get streak80ccb6474b => '7 dias de oração';
+
+  @override
+  String get streak46439222be => 'Comunidade';
+
+  @override
+  String get streakc2ecb5a79a => 'Participar de uma célula';
+
+  @override
+  String get streakfe7d15b48c => 'Perseverança';
+
+  @override
+  String get streak54fc858f6c => '100 devocionais';
+
+  @override
+  String get streakc9f3fda421 => 'Conquistada';
+
+  @override
+  String get streak7d63af37f6 => 'Pendente';
+
+  @override
+  String get streak74c9adde13 => 'Top 10 da minha igreja';
+
+  @override
+  String get streak5a99c00759 => 'Top 10';
+
+  @override
+  String get streake0b8ada702 => 'Você';
+
+  @override
+  String get streak50e9ad6bd9 =>
+      'Ainda não há sequências ativas na sua igreja.';
+
+  @override
+  String streak2b261d181f(String p0) {
+    return 'Faltam $p0 para entrar no Top 10.';
+  }
+
+  @override
+  String streak6a0a1ce514(String p0) {
+    return 'Você está na posição $p0.';
+  }
+
+  @override
+  String get streak35cec75327 => '1 dia';
+
+  @override
+  String streaked90e5ae14(String p0) {
+    return '$p0 dias';
+  }
+
+  @override
+  String get streak48a5431c46 => 'Carregando progresso…';
+
+  @override
+  String get streaka8a1ae22e0 => 'Ver meu progresso e o Top 10';
+
+  @override
+  String get streak5ac0617956 => 'Progresso';
+
+  @override
+  String get streakba8cb29b3b => 'Desafios ativos';
+
+  @override
+  String get streak6e922c3929 => 'Carregando desafios…';
+
+  @override
+  String get streak83d26a9bb9 => '21 dias com Deus';
+
+  @override
+  String get streak214b4456fa => '30 dias de gratidão';
+
+  @override
+  String streakbb2eeef240(String p0) {
+    return '$p0 participantes';
+  }
+
+  @override
+  String get streakb2a200baaf => 'Participar';
+
+  @override
+  String get streakf65ffaf5b4 => 'Recuperar minha sequência';
+
+  @override
+  String get streak59a905619f =>
+      'Pagamento confirmado. Complete o devocional do dia recuperado.';
+
+  @override
+  String streakc5c757d5ac(String p0) {
+    return 'Complete o devocional de $p0 para voltar a contar esse dia na sua sequência.';
+  }
+
+  @override
+  String get streakaf3f907d40 => 'Abrir o devocional pendente';
+
+  @override
+  String get streakd46c4f2a05 =>
+      'Pagamento único e opcional. A cobrança é feita no cartão escolhido. Sua igreja mantém a assinatura atual.';
+
+  @override
+  String streaked3fcfaa8e(String p0) {
+    return 'Recuperar por $p0';
+  }
+
+  @override
+  String get streak1b938c4dac =>
+      'O pagamento para recuperar a sequência ainda não está disponível.';
+
+  @override
+  String get streakf3f2160cf4 => 'Um momento com Deus';
+
+  @override
+  String get streak7f96ee5afd => 'Reserve um tempo para o devocional de hoje.';
+
+  @override
+  String get streak618bc68d6c => 'Lembre-se de que Cristo ama você.';
+
+  @override
+  String get streak39a03c602c =>
+      'Que a oração da sua comunidade acompanhe você hoje.';
+
+  @override
+  String get streaka83b252262 =>
+      'Você não precisa carregar tudo. Leve isso a Deus em oração.';
+
+  @override
+  String get streakc8791022f3 =>
+      'Que você encontre paz nas pequenas coisas de hoje.';
+
+  @override
+  String get streakb96e46ca88 => 'Uma mensagem de encorajamento';
+
+  @override
+  String get streake6df2a2b16 => 'Lembrete devocional';
+
+  @override
+  String get streake5dd5c1867 => 'Todos os dias às 19h';
+
+  @override
+  String get streak33a92b32e2 => 'Mensagens de encorajamento';
+
+  @override
+  String get streak9cf19878cf => 'Uma mensagem breve de vez em quando';
 }

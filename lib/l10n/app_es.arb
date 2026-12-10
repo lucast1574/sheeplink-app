@@ -5374,5 +5374,295 @@
   "rateOnAppStore": "Valorar en App Store",
   "@rateOnAppStore": {
     "description": "Valorar en App Store"
+  },
+  "streak175939c64b": "Mi progreso devocional",
+  "@streak175939c64b": {
+    "description": "Mi progreso devocional"
+  },
+  "streake3c381a36a": "Racha actual",
+  "@streake3c381a36a": {
+    "description": "Racha actual"
+  },
+  "streak02f207548b": "Récord personal",
+  "@streak02f207548b": {
+    "description": "Récord personal"
+  },
+  "streak982367beea": "Devocionales realizados",
+  "@streak982367beea": {
+    "description": "Devocionales realizados"
+  },
+  "streak3564444625": "Devocionales de esta semana",
+  "@streak3564444625": {
+    "description": "Devocionales de esta semana"
+  },
+  "streak422c9a1153": "Misiones de hoy",
+  "@streak422c9a1153": {
+    "description": "Misiones de hoy"
+  },
+  "streak4d78f3f44c": "Realizar mi devocional",
+  "@streak4d78f3f44c": {
+    "description": "Realizar mi devocional"
+  },
+  "streakb67535c6e8": "Leer el versículo del día",
+  "@streakb67535c6e8": {
+    "description": "Leer el versículo del día"
+  },
+  "streak796c72e2aa": "Orar por una persona",
+  "@streak796c72e2aa": {
+    "description": "Orar por una persona"
+  },
+  "streak7fbdd7efa9": "Escribir un motivo de gratitud",
+  "@streak7fbdd7efa9": {
+    "description": "Escribir un motivo de gratitud"
+  },
+  "streak388274da4b": "Leer un capítulo de la Biblia",
+  "@streak388274da4b": {
+    "description": "Leer un capítulo de la Biblia"
+  },
+  "streakcc74a23b8c": "Esta semana",
+  "@streakcc74a23b8c": {
+    "description": "Esta semana"
+  },
+  "streakbaa2d32701": "Registrar 3 devocionales",
+  "@streakbaa2d32701": {
+    "description": "Registrar 3 devocionales"
+  },
+  "streak64a3552831": "Orar en 3 días",
+  "@streak64a3552831": {
+    "description": "Orar en 3 días"
+  },
+  "streak8f0489490e": "Participar en tu célula",
+  "@streak8f0489490e": {
+    "description": "Participar en tu célula"
+  },
+  "streakecd5419e91": "Insignias",
+  "@streakecd5419e91": {
+    "description": "Insignias"
+  },
+  "streakd5b2374630": "Primer paso",
+  "@streakd5b2374630": {
+    "description": "Primer paso"
+  },
+  "streakea5e47b448": "Primer devocional",
+  "@streakea5e47b448": {
+    "description": "Primer devocional"
+  },
+  "streaka659730dcd": "Constancia",
+  "@streaka659730dcd": {
+    "description": "Constancia"
+  },
+  "streak7dca4e3780": "7 días seguidos",
+  "@streak7dca4e3780": {
+    "description": "7 días seguidos"
+  },
+  "streakeae0c4d089": "En la Palabra",
+  "@streakeae0c4d089": {
+    "description": "En la Palabra"
+  },
+  "streak859555120e": "30 devocionales",
+  "@streak859555120e": {
+    "description": "30 devocionales"
+  },
+  "streak49bedf4cec": "Vida de oración",
+  "@streak49bedf4cec": {
+    "description": "Vida de oración"
+  },
+  "streak80ccb6474b": "7 días de oración",
+  "@streak80ccb6474b": {
+    "description": "7 días de oración"
+  },
+  "streak46439222be": "Comunidad",
+  "@streak46439222be": {
+    "description": "Comunidad"
+  },
+  "streakc2ecb5a79a": "Participar en una célula",
+  "@streakc2ecb5a79a": {
+    "description": "Participar en una célula"
+  },
+  "streakfe7d15b48c": "Perseverancia",
+  "@streakfe7d15b48c": {
+    "description": "Perseverancia"
+  },
+  "streak54fc858f6c": "100 devocionales",
+  "@streak54fc858f6c": {
+    "description": "100 devocionales"
+  },
+  "streakc9f3fda421": "Conseguida",
+  "@streakc9f3fda421": {
+    "description": "Conseguida"
+  },
+  "streak7d63af37f6": "Pendiente",
+  "@streak7d63af37f6": {
+    "description": "Pendiente"
+  },
+  "streak74c9adde13": "Top 10 de mi iglesia",
+  "@streak74c9adde13": {
+    "description": "Top 10 de mi iglesia"
+  },
+  "streak5a99c00759": "Top 10",
+  "@streak5a99c00759": {
+    "description": "Top 10"
+  },
+  "streake0b8ada702": "Tú",
+  "@streake0b8ada702": {
+    "description": "Tú"
+  },
+  "streak50e9ad6bd9": "Todavía no hay rachas activas en tu iglesia.",
+  "@streak50e9ad6bd9": {
+    "description": "Todavía no hay rachas activas en tu iglesia."
+  },
+  "streak2b261d181f": "Te faltan {p0} para entrar al Top 10.",
+  "@streak2b261d181f": {
+    "description": "Te faltan {{p0}} para entrar al Top 10.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "streak6a0a1ce514": "Tu puesto es el {p0}.",
+  "@streak6a0a1ce514": {
+    "description": "Tu puesto es el {{p0}}.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "streak35cec75327": "1 día",
+  "@streak35cec75327": {
+    "description": "1 día"
+  },
+  "streaked90e5ae14": "{p0} días",
+  "@streaked90e5ae14": {
+    "description": "{{p0}} días",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "streak48a5431c46": "Cargando progreso…",
+  "@streak48a5431c46": {
+    "description": "Cargando progreso…"
+  },
+  "streaka8a1ae22e0": "Ver mi progreso y Top 10",
+  "@streaka8a1ae22e0": {
+    "description": "Ver mi progreso y Top 10"
+  },
+  "streak5ac0617956": "Progreso",
+  "@streak5ac0617956": {
+    "description": "Progreso"
+  },
+  "streakba8cb29b3b": "Retos activos",
+  "@streakba8cb29b3b": {
+    "description": "Retos activos"
+  },
+  "streak6e922c3929": "Cargando retos…",
+  "@streak6e922c3929": {
+    "description": "Cargando retos…"
+  },
+  "streak83d26a9bb9": "21 días con Dios",
+  "@streak83d26a9bb9": {
+    "description": "21 días con Dios"
+  },
+  "streak214b4456fa": "30 días de gratitud",
+  "@streak214b4456fa": {
+    "description": "30 días de gratitud"
+  },
+  "streakbb2eeef240": "{p0} participantes",
+  "@streakbb2eeef240": {
+    "description": "{{p0}} participantes",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "streakb2a200baaf": "Unirme",
+  "@streakb2a200baaf": {
+    "description": "Unirme"
+  },
+  "streakf65ffaf5b4": "Recuperar mi racha",
+  "@streakf65ffaf5b4": {
+    "description": "Recuperar mi racha"
+  },
+  "streak59a905619f": "Pago confirmado. Completa el devocional del día recuperado.",
+  "@streak59a905619f": {
+    "description": "Pago confirmado. Completa el devocional del día recuperado."
+  },
+  "streakc5c757d5ac": "Completa el devocional del {p0} para volver a sumar ese día a tu racha.",
+  "@streakc5c757d5ac": {
+    "description": "Completa el devocional del {{p0}} para volver a sumar ese día a tu racha.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "streakaf3f907d40": "Abrir el devocional pendiente",
+  "@streakaf3f907d40": {
+    "description": "Abrir el devocional pendiente"
+  },
+  "streakd46c4f2a05": "Pago único opcional. Se cobra a la tarjeta que elijas. Tu iglesia conserva su suscripción actual.",
+  "@streakd46c4f2a05": {
+    "description": "Pago único opcional. Se cobra a la tarjeta que elijas. Tu iglesia conserva su suscripción actual."
+  },
+  "streaked3fcfaa8e": "Recuperar por {p0}",
+  "@streaked3fcfaa8e": {
+    "description": "Recuperar por {{p0}}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "streak1b938c4dac": "El pago para recuperar la racha aún no está disponible.",
+  "@streak1b938c4dac": {
+    "description": "El pago para recuperar la racha aún no está disponible."
+  },
+  "streakf3f2160cf4": "Un momento con Dios",
+  "@streakf3f2160cf4": {
+    "description": "Un momento con Dios"
+  },
+  "streak7f96ee5afd": "Haz un espacio para tu devocional de hoy.",
+  "@streak7f96ee5afd": {
+    "description": "Haz un espacio para tu devocional de hoy."
+  },
+  "streak618bc68d6c": "Recuerda que Cristo te ama.",
+  "@streak618bc68d6c": {
+    "description": "Recuerda que Cristo te ama."
+  },
+  "streak39a03c602c": "Que hoy te acompañe la oración de tu comunidad.",
+  "@streak39a03c602c": {
+    "description": "Que hoy te acompañe la oración de tu comunidad."
+  },
+  "streaka83b252262": "No tienes que cargar con todo. Puedes llevarlo a la oración.",
+  "@streaka83b252262": {
+    "description": "No tienes que cargar con todo. Puedes llevarlo a la oración."
+  },
+  "streakc8791022f3": "Que encuentres paz en lo pequeño de hoy.",
+  "@streakc8791022f3": {
+    "description": "Que encuentres paz en lo pequeño de hoy."
+  },
+  "streakb96e46ca88": "Un mensaje de ánimo",
+  "@streakb96e46ca88": {
+    "description": "Un mensaje de ánimo"
+  },
+  "streake6df2a2b16": "Recordatorio devocional",
+  "@streake6df2a2b16": {
+    "description": "Recordatorio devocional"
+  },
+  "streake5dd5c1867": "Cada día a las 19:00",
+  "@streake5dd5c1867": {
+    "description": "Cada día a las 19:00"
+  },
+  "streak33a92b32e2": "Mensajes de ánimo",
+  "@streak33a92b32e2": {
+    "description": "Mensajes de ánimo"
+  },
+  "streak9cf19878cf": "Un mensaje breve de vez en cuando",
+  "@streak9cf19878cf": {
+    "description": "Un mensaje breve de vez en cuando"
   }
 }

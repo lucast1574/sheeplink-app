@@ -13,6 +13,8 @@ enum Symbol {
   calendar,
   book,
   flame,
+  heart,
+  award,
   download,
   camera,
   edit,
@@ -29,6 +31,10 @@ class AppIcon extends StatelessWidget {
   final Color? color;
   final double size;
   static const paths = {
+    Symbol.heart:
+        '<path d="M20.8 8a4.8 4.8 0 0 0-8.8-2.5A4.8 4.8 0 0 0 3.2 8c0 5 8.8 11 8.8 11s8.8-6 8.8-11Z"/>',
+    Symbol.award:
+        '<circle cx="12" cy="8" r="5"/><path d="m8.8 12-2 8 5.2-2 5.2 2-2-8"/>',
     Symbol.download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
     Symbol.flame:
         '<path d="M12 22c-4 0-7-3-7-7 0-2.5 1.3-4.5 3-6 .2 2 1 3 2 3 2-2 2.9-5 2-9 4.2 2.4 7 7.5 7 12a7 7 0 0 1-7 7Z"/><path d="M12 21c-1.7 0-3-1.3-3-3 0-1.6 1.3-2.9 3-4 1.7 1.1 3 2.4 3 4 0 1.7-1.3 3-3 3Z"/>',

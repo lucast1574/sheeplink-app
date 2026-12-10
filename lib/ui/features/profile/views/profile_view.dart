@@ -1,3 +1,6 @@
+import '../../../../data/repositories/devotional_progress_api.dart';
+import '../../../../data/repositories/community_repository.dart';
+import 'devotional_challenges_panel.dart';
 import '../../../../data/services/store_updates.dart';
 import '../../../../l10n/locale.dart';
 import '../../../core/widgets/report_content.dart';
@@ -91,6 +94,10 @@ class _ProfileViewState extends State<ProfileView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ProfileHeader(model: widget.model),
+          if (widget.model.repository case ApiCommunityRepository repo) ...[
+            const SizedBox(height: 24),
+            DevotionalChallengesPanel(api: DevotionalProgressApi(repo.client)),
+          ],
           if (widget.model.session!.permissions.contains('platform')) ...[
             const SizedBox(height: 16),
             info(tr("Iglesia seleccionada"), widget.model.session!.churchName),
@@ -197,6 +204,38 @@ class _ProfileViewState extends State<ProfileView> {
                   : (value) => action(
                       () => notices.preferences(
                         service: value,
+                        members: widget.model.members,
+                        timezone: widget.model.cell?.timezone ?? 'America/Lima',
+                        assignments: profile.assignments,
+                      ),
+                    ),
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text(tr('Recordatorio devocional')),
+              subtitle: Text(tr('Cada día a las 19:00')),
+              value: notices.devotionalEnabled,
+              onChanged: working
+                  ? null
+                  : (value) => action(
+                      () => notices.preferences(
+                        devotional: value,
+                        members: widget.model.members,
+                        timezone: widget.model.cell?.timezone ?? 'America/Lima',
+                        assignments: profile.assignments,
+                      ),
+                    ),
+            ),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: Text(tr('Mensajes de ánimo')),
+              subtitle: Text(tr('Un mensaje breve de vez en cuando')),
+              value: notices.encouragementEnabled,
+              onChanged: working
+                  ? null
+                  : (value) => action(
+                      () => notices.preferences(
+                        encouragement: value,
                         members: widget.model.members,
                         timezone: widget.model.cell?.timezone ?? 'America/Lima',
                         assignments: profile.assignments,

@@ -1,3 +1,6 @@
+import '../../../../data/repositories/devotional_progress_api.dart';
+import '../../../../data/repositories/community_repository.dart';
+import 'devotional_progress/devotional_progress_page.dart';
 import '../../../../l10n/locale.dart';
 import 'daily_journal.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +32,23 @@ class TodayView extends StatelessWidget {
       Text(tr("Lo importante es estar cerca.")),
       const SizedBox(height: 28),
       DailyJournal(model: model),
+      if (model.repository case ApiCommunityRepository repo)
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton(
+            onPressed: () {
+              FocusManager.instance.primaryFocus?.unfocus();
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => DevotionalProgressPage(
+                    api: DevotionalProgressApi(repo.client),
+                  ),
+                ),
+              );
+            },
+            child: Text(tr('Ver mi progreso y Top 10')),
+          ),
+        ),
       const SizedBox(height: 24),
       ServiceSection(
         assignments: model.personal.assignments,

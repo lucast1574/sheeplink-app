@@ -29,6 +29,7 @@ class NotificationService extends ChangeNotifier {
   );
   bool available = false, enabled = false;
   bool birthdaysEnabled = true, serviceEnabled = true;
+  bool devotionalEnabled = false, encouragementEnabled = false;
   String? status;
   String? _token;
   int _syncGeneration = 0;
@@ -89,6 +90,10 @@ class NotificationService extends ChangeNotifier {
         await _storage.read(key: 'sheeplink.reminders.birthdays') != 'false';
     serviceEnabled =
         await _storage.read(key: 'sheeplink.reminders.service') != 'false';
+    devotionalEnabled =
+        await _storage.read(key: 'sheeplink.reminders.devotional') == 'true';
+    encouragementEnabled =
+        await _storage.read(key: 'sheeplink.reminders.encouragement') == 'true';
     notifyListeners();
   }
 
@@ -239,6 +244,8 @@ class NotificationService extends ChangeNotifier {
   Future<void> preferences({
     bool? birthdays,
     bool? service,
+    bool? devotional,
+    bool? encouragement,
     required List<Member> members,
     required String timezone,
     required List<ServiceAssignment> assignments,
@@ -257,6 +264,20 @@ class NotificationService extends ChangeNotifier {
         value: '$service',
       );
     }
+    if (devotional != null) {
+      devotionalEnabled = devotional;
+      await _storage.write(
+        key: 'sheeplink.reminders.devotional',
+        value: '$devotional',
+      );
+    }
+    if (encouragement != null) {
+      encouragementEnabled = encouragement;
+      await _storage.write(
+        key: 'sheeplink.reminders.encouragement',
+        value: '$encouragement',
+      );
+    }
     await synchronize(members, timezone, assignments: assignments);
     notifyListeners();
   }
@@ -273,6 +294,8 @@ class NotificationService extends ChangeNotifier {
       now: DateTime.now(),
       birthdays: birthdaysEnabled,
       service: serviceEnabled,
+      devotional: devotionalEnabled,
+      encouragement: encouragementEnabled,
     );
     await _plugin.cancelAll();
     for (var index = 0; index < planned.length; index++) {
@@ -285,6 +308,9 @@ class NotificationService extends ChangeNotifier {
         notificationDetails: _details,
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: reminder.destination,
+        matchDateTimeComponents: reminder.daily
+            ? DateTimeComponents.time
+            : null,
       );
     }
   }

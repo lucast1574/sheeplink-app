@@ -140,11 +140,16 @@ class ApiCommunityRepository implements CommunityRepository {
       devotionalDateKey(day.add(const Duration(days: 1))),
     );
     final entry = page['entry'] as Map<String, dynamic>?;
-    final completed = <String>{if (entry?['completed'] == true) date};
+    final completed = <String>{
+      if (entry?['completed'] == true && entry?['streakEligible'] != false)
+        date,
+    };
     while (true) {
       final history = page['history'] as List<dynamic>? ?? const [];
       for (final row in history.cast<Map<String, dynamic>>()) {
-        if (row['completed'] == true) completed.add(row['date'] as String);
+        if (row['completed'] == true && row['streakEligible'] != false) {
+          completed.add(row['date'] as String);
+        }
       }
       final cursor = page['nextBefore'] as String?;
       final needed = devotionalDateKey(

@@ -3477,4 +3477,218 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateOnAppStore => 'Rate on the App Store';
+
+  @override
+  String get streak175939c64b => 'My devotional progress';
+
+  @override
+  String get streake3c381a36a => 'Current streak';
+
+  @override
+  String get streak02f207548b => 'Personal best';
+
+  @override
+  String get streak982367beea => 'Devotionals completed';
+
+  @override
+  String get streak3564444625 => 'This week\'s devotionals';
+
+  @override
+  String get streak422c9a1153 => 'Today\'s missions';
+
+  @override
+  String get streak4d78f3f44c => 'Complete my devotional';
+
+  @override
+  String get streakb67535c6e8 => 'Read today\'s verse';
+
+  @override
+  String get streak796c72e2aa => 'Pray for someone';
+
+  @override
+  String get streak7fbdd7efa9 => 'Write down something I\'m grateful for';
+
+  @override
+  String get streak388274da4b => 'Read a chapter of the Bible';
+
+  @override
+  String get streakcc74a23b8c => 'This week';
+
+  @override
+  String get streakbaa2d32701 => 'Record 3 devotionals';
+
+  @override
+  String get streak64a3552831 => 'Pray on 3 days';
+
+  @override
+  String get streak8f0489490e => 'Take part in your small group';
+
+  @override
+  String get streakecd5419e91 => 'Badges';
+
+  @override
+  String get streakd5b2374630 => 'First step';
+
+  @override
+  String get streakea5e47b448 => 'First devotional';
+
+  @override
+  String get streaka659730dcd => 'Consistency';
+
+  @override
+  String get streak7dca4e3780 => '7 days in a row';
+
+  @override
+  String get streakeae0c4d089 => 'In the Word';
+
+  @override
+  String get streak859555120e => '30 devotionals';
+
+  @override
+  String get streak49bedf4cec => 'Life of prayer';
+
+  @override
+  String get streak80ccb6474b => '7 days of prayer';
+
+  @override
+  String get streak46439222be => 'Community';
+
+  @override
+  String get streakc2ecb5a79a => 'Take part in a small group';
+
+  @override
+  String get streakfe7d15b48c => 'Perseverance';
+
+  @override
+  String get streak54fc858f6c => '100 devotionals';
+
+  @override
+  String get streakc9f3fda421 => 'Earned';
+
+  @override
+  String get streak7d63af37f6 => 'Pending';
+
+  @override
+  String get streak74c9adde13 => 'My church\'s Top 10';
+
+  @override
+  String get streak5a99c00759 => 'Top 10';
+
+  @override
+  String get streake0b8ada702 => 'You';
+
+  @override
+  String get streak50e9ad6bd9 =>
+      'There are no active streaks in your church yet.';
+
+  @override
+  String streak2b261d181f(String p0) {
+    return 'You\'re $p0 away from the Top 10.';
+  }
+
+  @override
+  String streak6a0a1ce514(String p0) {
+    return 'You\'re ranked #$p0.';
+  }
+
+  @override
+  String get streak35cec75327 => '1 day';
+
+  @override
+  String streaked90e5ae14(String p0) {
+    return '$p0 days';
+  }
+
+  @override
+  String get streak48a5431c46 => 'Loading progress…';
+
+  @override
+  String get streaka8a1ae22e0 => 'View my progress and Top 10';
+
+  @override
+  String get streak5ac0617956 => 'Progress';
+
+  @override
+  String get streakba8cb29b3b => 'Active challenges';
+
+  @override
+  String get streak6e922c3929 => 'Loading challenges…';
+
+  @override
+  String get streak83d26a9bb9 => '21 days with God';
+
+  @override
+  String get streak214b4456fa => '30 days of gratitude';
+
+  @override
+  String streakbb2eeef240(String p0) {
+    return '$p0 participants';
+  }
+
+  @override
+  String get streakb2a200baaf => 'Join';
+
+  @override
+  String get streakf65ffaf5b4 => 'Restore my streak';
+
+  @override
+  String get streak59a905619f =>
+      'Payment confirmed. Complete the devotional for the day you restored.';
+
+  @override
+  String streakc5c757d5ac(String p0) {
+    return 'Complete the devotional for $p0 to count that day toward your streak again.';
+  }
+
+  @override
+  String get streakaf3f907d40 => 'Open the pending devotional';
+
+  @override
+  String get streakd46c4f2a05 =>
+      'Optional one-time payment. We charge the card you choose. Your church keeps its current subscription.';
+
+  @override
+  String streaked3fcfaa8e(String p0) {
+    return 'Restore for $p0';
+  }
+
+  @override
+  String get streak1b938c4dac =>
+      'Payment to restore the streak is not available yet.';
+
+  @override
+  String get streakf3f2160cf4 => 'A moment with God';
+
+  @override
+  String get streak7f96ee5afd => 'Make time for today\'s devotional.';
+
+  @override
+  String get streak618bc68d6c => 'Remember that Christ loves you.';
+
+  @override
+  String get streak39a03c602c =>
+      'May your community\'s prayers be with you today.';
+
+  @override
+  String get streaka83b252262 =>
+      'You don\'t have to carry it all. Take it to God in prayer.';
+
+  @override
+  String get streakc8791022f3 =>
+      'May you find peace in today\'s little things.';
+
+  @override
+  String get streakb96e46ca88 => 'A word of encouragement';
+
+  @override
+  String get streake6df2a2b16 => 'Devotional reminder';
+
+  @override
+  String get streake5dd5c1867 => 'Every day at 7 PM';
+
+  @override
+  String get streak33a92b32e2 => 'Encouragement messages';
+
+  @override
+  String get streak9cf19878cf => 'A short message from time to time';
 }
