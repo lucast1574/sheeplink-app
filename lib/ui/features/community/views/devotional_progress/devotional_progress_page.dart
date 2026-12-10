@@ -5,7 +5,7 @@ import '../../../../../data/services/api_client.dart';
 import '../../../../../l10n/locale.dart';
 import '../../../../core/widgets/feedback_panel.dart';
 import '../course_page.dart';
-import 'mission_reflection_dialog.dart';
+import 'mission_reflection_sheet.dart';
 import 'streak_ranking_view.dart';
 import 'streak_stats_view.dart';
 
