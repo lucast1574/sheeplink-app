@@ -557,13 +557,21 @@ void main() {
     },
   );
 
-  testWidgets('journal uses fixed labels and a quiet save action', (
-    tester,
-  ) async {
+  testWidgets('journal saves the streak and shares texts', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    const shareChannel = MethodChannel('dev.fluttercommunity.plus/share');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    final shares = <Map<Object?, Object?>>[];
+    messenger.setMockMethodCallHandler(shareChannel, (call) async {
+      expect(call.method, 'share');
+      shares.add(call.arguments as Map<Object?, Object?>);
+      return 'test-target';
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(shareChannel, null));
     final client = ApiClient();
     client.dio.interceptors.clear();
     client.dio.interceptors.add(
@@ -575,7 +583,7 @@ void main() {
                 ? {
                     'member': {'_id': 'member'},
                   }
-                : {'entry': {}},
+                : {'entry': null},
           ),
         ),
       ),
@@ -588,9 +596,14 @@ void main() {
         home: Scaffold(
           body: RepaintBoundary(
             key: key,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: DailyJournal(model: model),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(20),
+                  child: DailyJournal(model: model),
+                ),
+              ),
             ),
           ),
         ),
@@ -599,6 +612,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(FilledButton), findsNothing);
     expect(find.text('Lectura bíblica'), findsOneWidget);
+    expect(find.text('0 días de racha'), findsOneWidget);
+    expect(find.text('Compartir devocional'), findsNothing);
     await tester.enterText(find.byType(TextField).first, 'Salmo 23');
     await tester.enterText(
       find.byType(TextField).last,
@@ -606,7 +621,37 @@ void main() {
     );
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
+    final save = find.text('Guardar devocional');
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(find.text('1 día de racha'), findsOneWidget);
+
+    await tester.tap(find.text('Compartir devocional'));
+    await tester.pumpAndSettle();
+    final shareStreak = find.text('Compartir racha');
+    await tester.ensureVisible(shareStreak);
+    await tester.tap(shareStreak);
+    await tester.pumpAndSettle();
+    expect(shares[0]['subject'], 'Mi devocional');
+    expect(shares[0]['text'], startsWith('Mi devocional'));
+    expect(shares[0]['text'], contains('Lectura bíblica\nSalmo 23'));
+    expect(
+      shares[0]['text'],
+      contains('Mi reflexión\nUna reflexión para hoy.'),
+    );
+    expect(shares[0]['originWidth'], greaterThan(0));
+    expect(shares[1]['subject'], 'Mi racha devocional');
+    expect(shares[1]['text'], contains('1 día de racha'));
+    expect(shares[1]['text'], isNot(contains('Una reflexión para hoy.')));
     expect(tester.takeException(), isNull);
     await capture(tester, key, 'qa-journal-fixed', pixelRatio: 1);
+
+    tester.view.physicalSize = const Size(1024, 768);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await capture(tester, key, 'qa-journal-wide', pixelRatio: 1);
   });
 }

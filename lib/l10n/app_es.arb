@@ -5317,5 +5317,58 @@
   "@m956eaf4f5793": {
     "description": "El plan se guardó. Vuelve a guardar para reintentar las actividades habituales.",
     "placeholders": {}
+  },
+  "streakOneDay": "1 día de racha",
+  "@streakOneDay": {
+    "description": "1 día de racha"
+  },
+  "streakDays": "{p0} días de racha",
+  "@streakDays": {
+    "description": "{{p0}} días de racha",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rateOnPlayStore": "Valorar en Google Play",
+  "@rateOnPlayStore": {
+    "description": "Valorar en Google Play"
+  },
+  "updateTitle": "Actualiza SheepLink",
+  "@updateTitle": {
+    "description": "Actualiza SheepLink"
+  },
+  "updateRequired": "Hay una nueva versión. Instálala para seguir usando la app.",
+  "@updateRequired": {
+    "description": "Hay una nueva versión. Instálala para seguir usando la app."
+  },
+  "updateOpenFailed": "No se pudo abrir la tienda. Inténtalo de nuevo.",
+  "@updateOpenFailed": {
+    "description": "No se pudo abrir la tienda. Inténtalo de nuevo."
+  },
+  "updateNow": "Actualizar ahora",
+  "@updateNow": {
+    "description": "Actualizar ahora"
+  },
+  "shareDevotional": "Compartir devocional",
+  "@shareDevotional": {
+    "description": "Compartir devocional"
+  },
+  "shareDevotionalTitle": "Mi devocional",
+  "@shareDevotionalTitle": {
+    "description": "Mi devocional"
+  },
+  "shareStreak": "Compartir racha",
+  "@shareStreak": {
+    "description": "Compartir racha"
+  },
+  "shareStreakTitle": "Mi racha devocional",
+  "@shareStreakTitle": {
+    "description": "Mi racha devocional"
+  },
+  "shareFailed": "No se pudo compartir. Inténtalo de nuevo.",
+  "@shareFailed": {
+    "description": "No se pudo compartir. Inténtalo de nuevo."
   }
 }

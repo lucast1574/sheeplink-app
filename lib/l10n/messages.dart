@@ -1282,5 +1282,18 @@ String message(
   "Elegir actividades habituales" => l.m6c6e96cb9817,
   "El plan se guardó. Vuelve a guardar para reintentar las actividades habituales." =>
     l.m956eaf4f5793,
+  "1 día de racha" => l.streakOneDay,
+  "{{p0}} días de racha" => l.streakDays(values['p0'].toString()),
+  "Valorar en Google Play" => l.rateOnPlayStore,
+  "Actualiza SheepLink" => l.updateTitle,
+  "Hay una nueva versión. Instálala para seguir usando la app." =>
+    l.updateRequired,
+  "No se pudo abrir la tienda. Inténtalo de nuevo." => l.updateOpenFailed,
+  "Actualizar ahora" => l.updateNow,
+  "Compartir devocional" => l.shareDevotional,
+  "Mi devocional" => l.shareDevotionalTitle,
+  "Compartir racha" => l.shareStreak,
+  "Mi racha devocional" => l.shareStreakTitle,
+  "No se pudo compartir. Inténtalo de nuevo." => l.shareFailed,
   _ => source,
 };

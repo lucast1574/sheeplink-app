@@ -6227,6 +6227,78 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'El plan se guardó. Vuelve a guardar para reintentar las actividades habituales.'**
   String get m956eaf4f5793;
+
+  /// 1 día de racha
+  ///
+  /// In es, this message translates to:
+  /// **'1 día de racha'**
+  String get streakOneDay;
+
+  /// {{p0}} días de racha
+  ///
+  /// In es, this message translates to:
+  /// **'{p0} días de racha'**
+  String streakDays(String p0);
+
+  /// Valorar en Google Play
+  ///
+  /// In es, this message translates to:
+  /// **'Valorar en Google Play'**
+  String get rateOnPlayStore;
+
+  /// Actualiza SheepLink
+  ///
+  /// In es, this message translates to:
+  /// **'Actualiza SheepLink'**
+  String get updateTitle;
+
+  /// Hay una nueva versión. Instálala para seguir usando la app.
+  ///
+  /// In es, this message translates to:
+  /// **'Hay una nueva versión. Instálala para seguir usando la app.'**
+  String get updateRequired;
+
+  /// No se pudo abrir la tienda. Inténtalo de nuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la tienda. Inténtalo de nuevo.'**
+  String get updateOpenFailed;
+
+  /// Actualizar ahora
+  ///
+  /// In es, this message translates to:
+  /// **'Actualizar ahora'**
+  String get updateNow;
+
+  /// Compartir devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir devocional'**
+  String get shareDevotional;
+
+  /// Mi devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Mi devocional'**
+  String get shareDevotionalTitle;
+
+  /// Compartir racha
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir racha'**
+  String get shareStreak;
+
+  /// Mi racha devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Mi racha devocional'**
+  String get shareStreakTitle;
+
+  /// No se pudo compartir. Inténtalo de nuevo.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo compartir. Inténtalo de nuevo.'**
+  String get shareFailed;
 }
 
 class _AppLocalizationsDelegate

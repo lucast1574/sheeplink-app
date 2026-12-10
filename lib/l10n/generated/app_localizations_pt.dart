@@ -3458,4 +3458,44 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m956eaf4f5793 =>
       'O plano foi salvo. Salve novamente para tentar salvar as atividades habituais.';
+
+  @override
+  String get streakOneDay => '1 dia de sequência';
+
+  @override
+  String streakDays(String p0) {
+    return '$p0 dias de sequência';
+  }
+
+  @override
+  String get rateOnPlayStore => 'Avaliar no Google Play';
+
+  @override
+  String get updateTitle => 'Atualize o SheepLink';
+
+  @override
+  String get updateRequired =>
+      'Há uma nova versão. Instale-a para continuar usando o aplicativo.';
+
+  @override
+  String get updateOpenFailed =>
+      'Não foi possível abrir a loja. Tente novamente.';
+
+  @override
+  String get updateNow => 'Atualizar agora';
+
+  @override
+  String get shareDevotional => 'Compartilhar devocional';
+
+  @override
+  String get shareDevotionalTitle => 'Meu devocional';
+
+  @override
+  String get shareStreak => 'Compartilhar sequência';
+
+  @override
+  String get shareStreakTitle => 'Minha sequência devocional';
+
+  @override
+  String get shareFailed => 'Não foi possível compartilhar. Tente novamente.';
 }

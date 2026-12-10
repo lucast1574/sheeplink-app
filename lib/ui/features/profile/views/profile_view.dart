@@ -1,3 +1,4 @@
+import '../../../../data/services/store_updates.dart';
 import '../../../../l10n/locale.dart';
 import '../../../core/widgets/report_content.dart';
 import '../../community/views/workspace_picker.dart';
@@ -204,6 +205,18 @@ class _ProfileViewState extends State<ProfileView> {
           Wrap(
             spacing: 12,
             children: [
+              if (Theme.of(context).platform == TargetPlatform.android)
+                TextButton(
+                  onPressed: () => action(() async {
+                    if (!await launchUrl(
+                      playStoreListing,
+                      mode: LaunchMode.externalApplication,
+                    )) {
+                      throw StateError(tr('No browser'));
+                    }
+                  }),
+                  child: Text(tr('Valorar en Google Play')),
+                ),
               TextButton(
                 onPressed: () => action(() async {
                   if (!await launchUrl(

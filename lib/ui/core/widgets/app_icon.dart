@@ -12,6 +12,8 @@ enum Symbol {
   gift,
   calendar,
   book,
+  flame,
+  download,
   camera,
   edit,
   document,
@@ -27,6 +29,9 @@ class AppIcon extends StatelessWidget {
   final Color? color;
   final double size;
   static const paths = {
+    Symbol.download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
+    Symbol.flame:
+        '<path d="M12 22c-4 0-7-3-7-7 0-2.5 1.3-4.5 3-6 .2 2 1 3 2 3 2-2 2.9-5 2-9 4.2 2.4 7 7.5 7 12a7 7 0 0 1-7 7Z"/><path d="M12 21c-1.7 0-3-1.3-3-3 0-1.6 1.3-2.9 3-4 1.7 1.1 3 2.4 3 4 0 1.7-1.3 3-3 3Z"/>',
     Symbol.share: '<path d="M12 16V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>',
     Symbol.plus: '<path d="M12 5v14M5 12h14"/>',
     Symbol.document: '<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>',

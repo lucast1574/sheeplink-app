@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'data/services/store_updates.dart';
 import './l10n/locale.dart';
 import 'package:flutter/widgets.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -24,6 +26,18 @@ Future<void> main() async {
       "No pudimos preparar los avisos. Puedes reintentarlo desde Perfil.",
     );
   }
-  runApp(SheeplinkApp(model: model, notifications: notifications));
+  final platform = defaultTargetPlatform;
+  runApp(
+    SheeplinkApp(
+      model: model,
+      notifications: notifications,
+      storeUpdates:
+          kReleaseMode &&
+              (platform == TargetPlatform.android ||
+                  platform == TargetPlatform.iOS)
+          ? StoreUpdates(platform)
+          : null,
+    ),
+  );
   await model.restore();
 }

@@ -3435,4 +3435,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m956eaf4f5793 =>
       'The plan was saved. Save again to retry saving the recurring activities.';
+
+  @override
+  String get streakOneDay => '1 day in a row';
+
+  @override
+  String streakDays(String p0) {
+    return '$p0 days in a row';
+  }
+
+  @override
+  String get rateOnPlayStore => 'Rate on Google Play';
+
+  @override
+  String get updateTitle => 'Update SheepLink';
+
+  @override
+  String get updateRequired =>
+      'A new version is available. Install it to keep using the app.';
+
+  @override
+  String get updateOpenFailed => 'Couldn’t open the store. Try again.';
+
+  @override
+  String get updateNow => 'Update now';
+
+  @override
+  String get shareDevotional => 'Share devotional';
+
+  @override
+  String get shareDevotionalTitle => 'My devotional';
+
+  @override
+  String get shareStreak => 'Share streak';
+
+  @override
+  String get shareStreakTitle => 'My devotional streak';
+
+  @override
+  String get shareFailed => 'Couldn’t share. Try again.';
 }

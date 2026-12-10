@@ -1,3 +1,5 @@
+import '../data/services/store_updates.dart';
+import 'required_update_gate.dart';
 import 'package:flutter/material.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/locale.dart';
@@ -13,16 +15,20 @@ class SheeplinkApp extends StatelessWidget {
     super.key,
     required this.model,
     required this.notifications,
+    this.storeUpdates,
   });
   final CommunityViewModel model;
   final NotificationService notifications;
+  final StoreUpdates? storeUpdates;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'SheepLink',
     builder: (context, child) => GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-      child: child,
+      child: storeUpdates != null
+          ? RequiredUpdateGate(store: storeUpdates!, child: child!)
+          : child,
     ),
     debugShowCheckedModeBanner: false,
     theme: AppTheme.light,

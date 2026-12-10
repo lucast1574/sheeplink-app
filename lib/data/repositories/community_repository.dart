@@ -1,3 +1,4 @@
+import '../../domain/models/devotional_journal.dart';
 import '../../domain/models/new_cell_member.dart';
 import '../../l10n/locale.dart';
 import 'dart:async';
@@ -11,6 +12,12 @@ import '../services/api_client.dart';
 
 abstract interface class CommunityRepository {
   Future<PersonalProfile> personal();
+  Future<DevotionalJournal> devotionalJournal(DateTime day);
+  Future<void> saveDevotional(
+    DevotionalJournal journal,
+    String reading,
+    String reflection,
+  );
   Future<void> reportContent(String context, String message, String requestId);
   Future<Session> updateAvatar(String photoData);
   Future<WeeklyMeeting> meeting(String cellId, String week);
@@ -112,6 +119,77 @@ class ApiCommunityRepository implements CommunityRepository {
   Future<PersonalProfile> personal() async => PersonalProfile.fromJson(
     (await client.dio.get<Map<String, dynamic>>('/personal')).data!,
   );
+  @override
+  Future<DevotionalJournal> devotionalJournal(DateTime day) async {
+    final person = (await client.dio.get<Map<String, dynamic>>(
+      '/personal',
+    )).data!;
+    final member = person['member'] as Map<String, dynamic>?;
+    final memberId = person['hasPrivateJournal'] == true
+        ? null
+        : (member?['_id'] ?? member?['id']) as String?;
+    final path = _devotionalPath(memberId);
+    final date = devotionalDateKey(day);
+    Future<Map<String, dynamic>> fetchPage([String? before]) async =>
+        (await client.dio.get<Map<String, dynamic>>(
+          path,
+          queryParameters: {'date': date, 'before': ?before},
+        )).data!;
+
+    var page = await fetchPage(
+      devotionalDateKey(day.add(const Duration(days: 1))),
+    );
+    final entry = page['entry'] as Map<String, dynamic>?;
+    final completed = <String>{if (entry?['completed'] == true) date};
+    while (true) {
+      final history = page['history'] as List<dynamic>? ?? const [];
+      for (final row in history.cast<Map<String, dynamic>>()) {
+        if (row['completed'] == true) completed.add(row['date'] as String);
+      }
+      final cursor = page['nextBefore'] as String?;
+      final needed = devotionalDateKey(
+        DevotionalJournal.firstMissingDay(day, completed),
+      );
+      if (cursor == null || cursor.compareTo(needed) <= 0) break;
+      final nextPage = await fetchPage(cursor);
+      final nextCursor = nextPage['nextBefore'] as String?;
+      if (nextCursor != null && nextCursor.compareTo(cursor) >= 0) {
+        throw const FormatException(
+          'Devotional history cursor did not advance',
+        );
+      }
+      page = nextPage;
+    }
+    return DevotionalJournal(
+      day: day,
+      memberId: memberId,
+      reading: entry?['reading'] as String? ?? '',
+      reflection: entry?['reflection'] as String? ?? '',
+      completedDays: completed,
+    );
+  }
+
+  @override
+  Future<void> saveDevotional(
+    DevotionalJournal journal,
+    String reading,
+    String reflection,
+  ) async {
+    await client.dio.put<void>(
+      _devotionalPath(journal.memberId, save: true),
+      data: {
+        'date': devotionalDateKey(journal.day),
+        'reading': reading,
+        'reflection': reflection,
+      },
+    );
+  }
+
+  String _devotionalPath(String? memberId, {bool save = false}) =>
+      memberId == null
+      ? '/personal/devotionals'
+      : '/care/members/$memberId/${save ? 'devotional' : 'devotionals'}';
+
   @override
   Future<WeeklyMeeting> meeting(String cellId, String week) async =>
       WeeklyMeeting.fromJson(

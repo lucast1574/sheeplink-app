@@ -1,3 +1,4 @@
+import 'package:sheeplink/domain/models/devotional_journal.dart';
 import 'package:sheeplink/domain/models/new_cell_member.dart';
 import 'dart:typed_data';
 import 'package:sheeplink/domain/models/personal_profile.dart';
@@ -12,6 +13,22 @@ class FakeRepository implements CommunityRepository {
   NewCellMember? createdDraft;
   String? createdCell;
   final addedMembers = <Member>[];
+  @override
+  Future<DevotionalJournal> devotionalJournal(DateTime day) async =>
+      DevotionalJournal(
+        day: day,
+        reading: '',
+        reflection: '',
+        completedDays: {},
+      );
+
+  @override
+  Future<void> saveDevotional(
+    DevotionalJournal journal,
+    String reading,
+    String reflection,
+  ) async {}
+
   @override
   Future<Member> createMember(String cellId, NewCellMember draft) async {
     memberCreates++;
