@@ -3520,6 +3520,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get streak3564444625 => 'Devocionales de esta semana';
 
   @override
+  String get devotionalMissions => 'Misiones';
+
+  @override
+  String get rankingEmptyTitle => 'Sin rachas activas';
+
+  @override
+  String get rankingEmptyHint =>
+      'Registra tu devocional para iniciar tu primera racha.';
+
+  @override
+  String get rankingGapLabel => 'Para entrar al Top 10';
+
+  @override
+  String get rankingPositionLabel => 'Tu puesto en la iglesia';
+
+  @override
   String get streak422c9a1153 => 'Misiones de hoy';
 
   @override

@@ -6,6 +6,7 @@ import '../../../../../l10n/locale.dart';
 import '../../../../core/widgets/feedback_panel.dart';
 import '../course_page.dart';
 import 'mission_reflection_sheet.dart';
+import 'streak_missions_view.dart';
 import 'streak_ranking_view.dart';
 import 'streak_recovery_link.dart';
 import 'streak_stats_view.dart';
@@ -57,6 +58,7 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
   }
 
   Widget panel<T extends Object>(
+    String tab,
     Future<T> future,
     Widget Function(T) content,
     VoidCallback retry,
@@ -75,15 +77,22 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
             : const Center(child: CircularProgressIndicator());
       }
       return ListView(
+        key: PageStorageKey(tab),
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
         children: [content(snapshot.data!)],
       );
     },
   );
 
+  static const _tabs = ['Top 10', 'Progreso', 'Misiones'];
+
+  void refreshProgress() => setState(() => progress = widget.api.progress());
+
+  void refreshRanking() => setState(() => ranking = widget.api.ranking());
+
   @override
   Widget build(BuildContext context) => DefaultTabController(
-    length: 2,
+    length: _tabs.length,
     child: CoursePage(
       title: tr('Mi progreso devocional'),
       body: Column(
@@ -91,13 +100,37 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
           Builder(
             builder: (context) => CourseTabs(
               controller: DefaultTabController.of(context),
-              labels: const ['Progreso', 'Top 10'],
+              labels: _tabs,
             ),
           ),
           Expanded(
             child: TabBarView(
               children: [
                 panel(
+                  _tabs[0],
+                  ranking,
+                  (value) => StreakRankingView(ranking: value),
+                  refreshRanking,
+                ),
+                panel(
+                  _tabs[1],
+                  progress,
+                  (value) => StreakStatsView(
+                    progress: value,
+                    recovery: streakWebCheckout
+                        ? StreakRecoveryLink(
+                            api: widget.api,
+                            onReturn: () => setState(() {
+                              progress = widget.api.progress();
+                              ranking = widget.api.ranking();
+                            }),
+                          )
+                        : null,
+                  ),
+                  refreshProgress,
+                ),
+                panel(
+                  _tabs[2],
                   progress,
                   (value) => Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -106,31 +139,13 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
                         FeedbackPanel(message, error: true),
                         const SizedBox(height: 12),
                       ],
-                      StreakStatsView(
+                      StreakMissionsView(
                         progress: value,
                         onMission: working ? null : mission,
-                        recovery: streakWebCheckout
-                            ? StreakRecoveryLink(
-                                api: widget.api,
-                                onReturn: () => setState(() {
-                                  progress = widget.api.progress();
-                                  ranking = widget.api.ranking();
-                                }),
-                              )
-                            : null,
                       ),
                     ],
                   ),
-                  () => setState(() {
-                    progress = widget.api.progress();
-                  }),
-                ),
-                panel(
-                  ranking,
-                  (value) => StreakRankingView(ranking: value),
-                  () => setState(() {
-                    ranking = widget.api.ranking();
-                  }),
+                  refreshProgress,
                 ),
               ],
             ),

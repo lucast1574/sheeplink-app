@@ -3494,6 +3494,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get streak3564444625 => 'This week\'s devotionals';
 
   @override
+  String get devotionalMissions => 'Missions';
+
+  @override
+  String get rankingEmptyTitle => 'No active streaks';
+
+  @override
+  String get rankingEmptyHint =>
+      'Log your devotional to start your first streak.';
+
+  @override
+  String get rankingGapLabel => 'To reach the Top 10';
+
+  @override
+  String get rankingPositionLabel => 'Your rank in your church';
+
+  @override
   String get streak422c9a1153 => 'Today\'s missions';
 
   @override

@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import '../../../../data/services/notification_service.dart';
 import '../../community/view_models/community_view_model.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/feedback_panel.dart';
 import '../../../core/widgets/app_icon.dart';
 
@@ -62,17 +63,23 @@ class _ProfileViewState extends State<ProfileView> {
     });
   }
 
-  Widget info(String title, String value) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.labelMedium),
-        const SizedBox(height: 4),
-        Text(value),
-      ],
-    ),
-  );
+  Future<void> changeChurch() async {
+    if (widget.model.dirty && !await confirmDiscard(context)) return;
+    if (!mounted) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WorkspacePicker(model: widget.model),
+      ),
+    );
+  }
+
+  Future<void> openLink(Uri url) => action(() async {
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
+      throw StateError(tr('No browser'));
+    }
+  });
+
   @override
   Widget build(BuildContext context) {
     final notices = widget.notifications;
@@ -80,14 +87,47 @@ class _ProfileViewState extends State<ProfileView> {
     final rating = switch (Theme.of(context).platform) {
       TargetPlatform.android => (
         url: playStoreListing,
-        label: tr('Valorar en Google Play'),
+        label: 'Valorar en Google Play',
       ),
       TargetPlatform.iOS => (
         url: appStoreReviewListing,
-        label: tr('Valorar en App Store'),
+        label: 'Valorar en App Store',
       ),
       _ => null,
     };
+    final session = widget.model.session!;
+    final details = [
+      if (session.permissions.contains('platform'))
+        _ProfileRow(
+          icon: Symbol.home,
+          label: 'Iglesia seleccionada',
+          value: session.churchName,
+          onTap: changeChurch,
+          actionLabel: 'Cambiar iglesia',
+        ),
+      if (profile.phone.isNotEmpty)
+        _ProfileRow(icon: Symbol.user, label: 'Teléfono', value: profile.phone),
+      if (profile.birthday case final birthday?)
+        _ProfileRow(
+          icon: Symbol.calendar,
+          label: 'Cumpleaños',
+          value: DateFormat.MMMMd(appLocale).format(birthday),
+        ),
+      if (profile.ministries.isNotEmpty)
+        _ProfileRow(
+          icon: Symbol.people,
+          label: 'Ministerios',
+          value: profile.ministries.join(' · '),
+        ),
+      if (widget.model.cell case final cell?)
+        _ProfileRow(icon: Symbol.people, label: 'Mi célula', value: cell.name),
+      if (profile.responsibilities.isNotEmpty)
+        _ProfileRow(
+          icon: Symbol.check,
+          label: 'A mi cargo',
+          value: profile.responsibilities.join('\n'),
+        ),
+    ];
     return ListenableBuilder(
       listenable: notices,
       builder: (context, _) => Column(
@@ -98,48 +138,22 @@ class _ProfileViewState extends State<ProfileView> {
             const SizedBox(height: 24),
             DevotionalChallengesPanel(api: DevotionalProgressApi(repo.client)),
           ],
-          if (widget.model.session!.permissions.contains('platform')) ...[
-            const SizedBox(height: 16),
-            info(tr("Iglesia seleccionada"), widget.model.session!.churchName),
-            TextButton(
-              onPressed: () async {
-                if (widget.model.dirty && !await confirmDiscard(context)) {
-                  return;
-                }
-                if (!context.mounted) return;
-                FocusManager.instance.primaryFocus?.unfocus();
-                await Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => WorkspacePicker(model: widget.model),
-                  ),
-                );
-              },
-              child: Text(tr("Cambiar iglesia")),
-            ),
+          if (details.isNotEmpty) ...[
+            const SizedBox(height: 24),
+            _ProfileGroup(rows: details),
           ],
-          const SizedBox(height: 24),
-          if (profile.phone.isNotEmpty) info(tr("Teléfono"), profile.phone),
-          if (profile.birthday != null)
-            info(
-              tr("Cumpleaños"),
-              DateFormat.MMMMd(appLocale).format(profile.birthday!),
-            ),
-          if (profile.ministries.isNotEmpty)
-            info(tr("Ministerios"), profile.ministries.join(' · ')),
-          if (widget.model.cell != null)
-            info(tr("Mi célula"), widget.model.cell!.name),
-          if (profile.responsibilities.isNotEmpty)
-            info('A mi cargo', profile.responsibilities.join('\n')),
-          const SizedBox(height: 24),
-          if (notices.enabled)
-            Row(
-              children: [
-                const AppIcon(Symbol.bell),
-                const SizedBox(width: 12),
-                Expanded(child: Text(tr('Notificaciones activadas'))),
+          if (notices.enabled) ...[
+            const SizedBox(height: 24),
+            const _ProfileGroup(
+              rows: [
+                _ProfileRow(
+                  icon: Symbol.bell,
+                  label: 'Notificaciones activadas',
+                ),
               ],
-            )
-          else if (notices.canActivate)
+            ),
+          ] else if (notices.canActivate) ...[
+            const SizedBox(height: 24),
             SizedBox(
               width: double.infinity,
               child: FilledButton(
@@ -155,6 +169,7 @@ class _ProfileViewState extends State<ProfileView> {
                 child: Text(tr("Activar notificaciones")),
               ),
             ),
+          ],
           if (notices.activationStatus case final status?) ...[
             const SizedBox(height: 12),
             FeedbackPanel(status),
@@ -164,56 +179,40 @@ class _ProfileViewState extends State<ProfileView> {
             FeedbackPanel(error!, error: true),
           ],
           const SizedBox(height: 24),
-          Wrap(
-            spacing: 12,
-            children: [
+          _ProfileGroup(
+            rows: [
               if (rating != null)
-                TextButton(
-                  onPressed: () => action(() async {
-                    if (!await launchUrl(
-                      rating.url,
-                      mode: LaunchMode.externalApplication,
-                    )) {
-                      throw StateError(tr('No browser'));
-                    }
-                  }),
-                  child: Text(rating.label),
+                _ProfileRow(
+                  icon: Symbol.award,
+                  label: rating.label,
+                  onTap: () => openLink(rating.url),
                 ),
-              TextButton(
-                onPressed: () => action(() async {
-                  if (!await launchUrl(
-                    Uri.parse('https://sheeplink.app/privacidad'),
-                    mode: LaunchMode.externalApplication,
-                  )) {
-                    throw StateError(tr("No browser"));
-                  }
-                }),
-                child: Text(tr("Privacidad")),
+              _ProfileRow(
+                icon: Symbol.shield,
+                label: 'Privacidad',
+                onTap: () =>
+                    openLink(Uri.parse('https://sheeplink.app/privacidad')),
               ),
-              TextButton(
-                onPressed: () => action(() async {
-                  if (!await launchUrl(
-                    Uri.parse('https://sheeplink.app/terminos'),
-                    mode: LaunchMode.externalApplication,
-                  )) {
-                    throw StateError(tr("No browser"));
-                  }
-                }),
-                child: Text(tr("Términos")),
+              _ProfileRow(
+                icon: Symbol.document,
+                label: 'Términos',
+                onTap: () =>
+                    openLink(Uri.parse('https://sheeplink.app/terminos')),
+              ),
+              _ProfileRow(
+                icon: Symbol.flag,
+                label: 'Reportar contenido o usuario',
+                onTap: () => openContentReport(
+                  context,
+                  widget.model.repository,
+                  tr('Perfil móvil; comunidad {{p0}}', {
+                    'p0': session.churchName,
+                  }),
+                ),
               ),
             ],
           ),
-          TextButton(
-            onPressed: () => openContentReport(
-              context,
-              widget.model.repository,
-              tr("Perfil móvil; comunidad {{p0}}", {
-                'p0': widget.model.session!.churchName,
-              }),
-            ),
-            child: Text(tr("Reportar contenido o usuario")),
-          ),
-          const SizedBox(height: 40),
+          const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
@@ -239,6 +238,86 @@ class _ProfileViewState extends State<ProfileView> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _ProfileGroup extends StatelessWidget {
+  const _ProfileGroup({required this.rows});
+
+  final List<Widget> rows;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppTheme.surface,
+    borderRadius: BorderRadius.circular(16),
+    clipBehavior: Clip.antiAlias,
+    child: Column(
+      children: [
+        for (final (index, row) in rows.indexed) ...[
+          if (index != 0)
+            const Divider(
+              height: 1,
+              indent: 48,
+              endIndent: 16,
+              color: AppTheme.control,
+            ),
+          row,
+        ],
+      ],
+    ),
+  );
+}
+
+class _ProfileRow extends StatelessWidget {
+  const _ProfileRow({
+    required this.icon,
+    required this.label,
+    this.value,
+    this.onTap,
+    this.actionLabel,
+  });
+
+  final Symbol icon;
+  final String label;
+  final String? value;
+  final VoidCallback? onTap;
+  final String? actionLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final titles = Theme.of(context).textTheme;
+    final subtitle = switch ((value, actionLabel)) {
+      (final String value, final String action) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value, style: titles.bodyLarge),
+          const SizedBox(height: 4),
+          Text(
+            tr(action),
+            style: titles.labelLarge?.copyWith(color: AppTheme.forest),
+          ),
+        ],
+      ),
+      (final String value, _) => Text(value, style: titles.bodyLarge),
+      _ => null,
+    };
+    return ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      minLeadingWidth: 20,
+      horizontalTitleGap: 12,
+      leading: AppIcon(icon, color: AppTheme.forest, size: 20),
+      title: Text(
+        tr(label),
+        style: value == null
+            ? titles.bodyLarge
+            : titles.labelMedium?.copyWith(color: AppTheme.muted),
+      ),
+      subtitle: subtitle,
+      onTap: onTap,
+      trailing: onTap == null
+          ? null
+          : const AppIcon(Symbol.chevron, color: AppTheme.muted, size: 20),
     );
   }
 }

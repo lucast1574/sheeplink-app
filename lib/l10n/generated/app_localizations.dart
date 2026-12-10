@@ -6336,6 +6336,36 @@ abstract class AppLocalizations {
   /// **'Devocionales de esta semana'**
   String get streak3564444625;
 
+  /// No description provided for @devotionalMissions.
+  ///
+  /// In es, this message translates to:
+  /// **'Misiones'**
+  String get devotionalMissions;
+
+  /// No description provided for @rankingEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin rachas activas'**
+  String get rankingEmptyTitle;
+
+  /// No description provided for @rankingEmptyHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Registra tu devocional para iniciar tu primera racha.'**
+  String get rankingEmptyHint;
+
+  /// No description provided for @rankingGapLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Para entrar al Top 10'**
+  String get rankingGapLabel;
+
+  /// No description provided for @rankingPositionLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu puesto en la iglesia'**
+  String get rankingPositionLabel;
+
   /// Misiones de hoy
   ///
   /// In es, this message translates to:

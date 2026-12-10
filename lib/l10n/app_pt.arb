@@ -5271,6 +5271,11 @@
   "@streak3564444625": {
     "description": "Devocionales de esta semana"
   },
+  "devotionalMissions": "Missões",
+  "rankingEmptyTitle": "Sem sequências ativas",
+  "rankingEmptyHint": "Registre seu devocional para iniciar sua primeira sequência.",
+  "rankingGapLabel": "Para entrar no Top 10",
+  "rankingPositionLabel": "Sua posição na igreja",
   "streak422c9a1153": "Missões de hoje",
   "@streak422c9a1153": {
     "description": "Misiones de hoy"

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../../data/repositories/devotional_progress_api.dart';
 import '../../../../../l10n/locale.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/feedback_panel.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 String streakDaysLabel(int days) =>
     days == 1 ? tr('1 día') : tr('{{p0}} días', {'p0': days});
@@ -63,44 +63,109 @@ class _StreakRankingViewState extends State<StreakRankingView>
     );
   }
 
-  DevotionalRanking get ranking => widget.ranking;
-
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      Text(
-        tr('Top 10 de mi iglesia'),
-        style: Theme.of(context).textTheme.titleLarge,
+  Widget build(BuildContext context) {
+    final ranking = widget.ranking;
+    final titles = Theme.of(context).textTheme;
+    final empty = ranking.top.isEmpty;
+    final (String title, String detail) = switch (ranking) {
+      _ when empty => (
+        tr('Sin rachas activas'),
+        tr('Registra tu devocional para iniciar tu primera racha.'),
       ),
-      const SizedBox(height: 12),
-      FeedbackPanel(
-        ranking.daysToTop > 0
-            ? tr('Te faltan {{p0}} para entrar al Top 10.', {
-                'p0': streakDaysLabel(ranking.daysToTop),
-              })
-            : tr('Tu puesto es el {{p0}}.', {'p0': ranking.position}),
+      DevotionalRanking(daysToTop: 0, position: final int position) => (
+        '#$position',
+        tr('Tu puesto en la iglesia'),
       ),
-      const SizedBox(height: 16),
-      if (ranking.top.isEmpty)
-        Text(tr('Todavía no hay rachas activas en tu iglesia.')),
-      for (final (index, row) in ranking.top.indexed)
-        _reveal(
-          index,
-          ListTile(
-            contentPadding: const EdgeInsets.symmetric(horizontal: 12),
-            tileColor: row.isYou ? AppTheme.leaf : null,
-            leading: Text(
-              '${row.position}',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            title: Text(row.isYou ? '${row.name} · ${tr('Tú')}' : row.name),
-            trailing: Text(
-              streakDaysLabel(row.days),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
+      _ => (streakDaysLabel(ranking.daysToTop), tr('Para entrar al Top 10')),
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(tr('Top 10 de mi iglesia'), style: titles.titleLarge),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            color: AppTheme.leaf,
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppTheme.paper,
+                  borderRadius: BorderRadius.all(Radius.circular(12)),
+                ),
+                child: SizedBox.square(
+                  dimension: 48,
+                  child: Center(
+                    child: AppIcon(Symbol.award, color: AppTheme.forest),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: (empty ? titles.titleLarge : titles.headlineMedium)
+                          ?.copyWith(color: AppTheme.forest),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(detail, style: titles.bodyMedium),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
-    ],
-  );
+        if (!empty) const SizedBox(height: 20),
+        for (final (index, row) in ranking.top.indexed)
+          _reveal(
+            index,
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Material(
+                color: row.isYou ? AppTheme.leaf : AppTheme.surface,
+                borderRadius: BorderRadius.circular(12),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                  leading: Container(
+                    constraints: const BoxConstraints(
+                      minWidth: 32,
+                      minHeight: 32,
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      color: row.position <= 3 ? AppTheme.leaf : AppTheme.paper,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Align(
+                      widthFactor: 1,
+                      heightFactor: 1,
+                      child: Text(
+                        '${row.position}',
+                        style: titles.titleSmall?.copyWith(
+                          color: AppTheme.forest,
+                        ),
+                      ),
+                    ),
+                  ),
+                  title: Text(row.name),
+                  subtitle: row.isYou ? Text(tr('Tú')) : null,
+                  trailing: Text(
+                    streakDaysLabel(row.days),
+                    style: titles.titleMedium,
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
 }
