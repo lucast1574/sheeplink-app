@@ -27,6 +27,34 @@ void main() {
       'Figtree',
     )..addFont(rootBundle.load('assets/fonts/Figtree.ttf'))).load();
   });
+  test('grouped church services do not become personal assignments', () {
+    final profile = PersonalProfile.fromJson({
+      'calendar': [
+        {
+          'id': 'church-services-2026-12-13',
+          'kind': 'CHURCH_EVENT',
+          'date': '2026-12-13',
+          'time': '08:00',
+          'services': [
+            {'ministry': 'Culto de la mañana', 'time': '08:00'},
+            {'ministry': 'Culto de la tarde', 'time': '19:00'},
+          ],
+        },
+        {
+          'id': 'assignment',
+          'shiftId': 'shift',
+          'date': '2026-12-13',
+          'time': '08:00',
+          'ministry': 'Bienvenida',
+        },
+        {'kind': 'COURSE', 'courseId': 'course', 'date': '2026-12-13'},
+      ],
+    });
+
+    expect(profile.assignments.single.shiftId, 'shift');
+    expect(profile.classesFor('course'), ['2026-12-13']);
+  });
+
   testWidgets(
     'planner title remains editable, saves and does not overlap date',
     (tester) async {
