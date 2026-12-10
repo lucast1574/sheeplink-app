@@ -6761,12 +6761,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Los avisos del servidor se volverán a sincronizar al abrir la app.'**
   String get m92d092b0bb9d;
-
-  /// Pago único opcional en la web.
-  ///
-  /// In es, this message translates to:
-  /// **'Pago único opcional en la web.'**
-  String get streakWebPaymentNote;
 }
 
 class _AppLocalizationsDelegate

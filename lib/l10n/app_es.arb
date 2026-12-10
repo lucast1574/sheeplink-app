@@ -5708,9 +5708,5 @@
   "m92d092b0bb9d": "Los avisos del servidor se volverán a sincronizar al abrir la app.",
   "@m92d092b0bb9d": {
     "description": "Los avisos del servidor se volverán a sincronizar al abrir la app."
-  },
-  "streakWebPaymentNote": "Pago único opcional en la web.",
-  "@streakWebPaymentNote": {
-    "description": "Pago único opcional en la web."
   }
 }

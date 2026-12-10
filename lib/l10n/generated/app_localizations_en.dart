@@ -3727,7 +3727,4 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get m92d092b0bb9d =>
       'Push notifications will sync again when you open the app.';
-
-  @override
-  String get streakWebPaymentNote => 'Optional one-time payment on the web.';
 }

@@ -7,7 +7,7 @@ import '../../../../core/widgets/feedback_panel.dart';
 import '../course_page.dart';
 import 'mission_reflection_sheet.dart';
 import 'streak_ranking_view.dart';
-import 'streak_recovery_card.dart';
+import 'streak_recovery_link.dart';
 import 'streak_stats_view.dart';
 
 class DevotionalProgressPage extends StatefulWidget {
@@ -110,7 +110,7 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
                         progress: value,
                         onMission: working ? null : mission,
                         recovery: streakWebCheckout
-                            ? StreakRecoveryCard(
+                            ? StreakRecoveryLink(
                                 api: widget.api,
                                 onReturn: () => setState(() {
                                   progress = widget.api.progress();

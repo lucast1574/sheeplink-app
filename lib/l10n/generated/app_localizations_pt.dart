@@ -3750,7 +3750,4 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m92d092b0bb9d =>
       'As notificações push serão sincronizadas novamente ao abrir o app.';
-
-  @override
-  String get streakWebPaymentNote => 'Pagamento único opcional na web.';
 }

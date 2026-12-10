@@ -5584,9 +5584,5 @@
   "m92d092b0bb9d": "Push notifications will sync again when you open the app.",
   "@m92d092b0bb9d": {
     "description": "Los avisos del servidor se volverán a sincronizar al abrir la app."
-  },
-  "streakWebPaymentNote": "Optional one-time payment on the web.",
-  "@streakWebPaymentNote": {
-    "description": "Pago único opcional en la web."
   }
 }

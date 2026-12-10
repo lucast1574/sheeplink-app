@@ -3750,7 +3750,4 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m92d092b0bb9d =>
       'Los avisos del servidor se volverán a sincronizar al abrir la app.';
-
-  @override
-  String get streakWebPaymentNote => 'Pago único opcional en la web.';
 }

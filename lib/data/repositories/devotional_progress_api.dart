@@ -13,32 +13,19 @@ class DevotionalProgressApi {
     (await client.dio.get<Map<String, dynamic>>(_root)).data!,
   );
 
-  Future<DevotionalRecoveryOffer?> recoveryOffer() async {
+  Future<bool> canRecoverStreak() async {
     final response = await client.dio.get<Map<String, dynamic>>(
       '$_root/recovery',
     );
-    final data = response.data;
-    if (data == null || data['paid'] == true || data['available'] != true) {
-      return null;
-    }
-    return DevotionalRecoveryOffer(
-      day: data['day'] as String,
-      amount: data['amount'] as int,
-      currency: data['currency'] as String,
-    );
+    return response.data?['available'] == true &&
+        response.data?['paid'] == false;
   }
 
-  Future<Uri> openRecoveryCheckout(String day) async {
-    final response = await client.dio.post<Map<String, dynamic>>(
-      '$_root/recovery',
-      data: {'day': day},
-    );
-    final url = Uri.parse(response.data!['url'] as String);
-    if (url.scheme != 'https' || url.host != 'checkout.stripe.com') {
-      throw const FormatException('Invalid recovery checkout URL');
-    }
-    return url;
-  }
+  Uri get recoveryPage => Uri.parse(client.dio.options.baseUrl).replace(
+    path: '/devocionales',
+    queryParameters: {'panel': 'mine'},
+    fragment: 'recuperar-racha',
+  );
 
   Future<DevotionalProgress> setMission(
     String key,
@@ -63,17 +50,6 @@ class DevotionalProgressApi {
     for (final row in rows.cast<Map<String, dynamic>>())
       DevotionalChallenge(row),
   ];
-}
-
-class DevotionalRecoveryOffer {
-  const DevotionalRecoveryOffer({
-    required this.day,
-    required this.amount,
-    required this.currency,
-  });
-
-  final String day, currency;
-  final int amount;
 }
 
 class DevotionalRanking {

@@ -3,38 +3,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/date_symbol_data_local.dart';
 import 'package:sheeplink/data/repositories/devotional_progress_api.dart';
 import 'package:sheeplink/data/services/api_client.dart';
-import 'package:sheeplink/ui/features/community/views/devotional_progress/streak_recovery_card.dart';
+import 'package:sheeplink/ui/features/community/views/devotional_progress/streak_recovery_link.dart';
 
 void main() {
-  testWidgets('uses the eligible date and opens Stripe in the system browser', (
+  testWidgets('opens the web recovery page without creating a checkout', (
     tester,
   ) async {
-    await initializeDateFormatting('es');
+    tester.binding.platformDispatcher.localesTestValue = const [Locale('es')];
+    addTearDown(tester.binding.platformDispatcher.clearLocalesTestValue);
     FlutterSecureStorage.setMockInitialValues({});
     var paid = false;
-    final checkouts = <Object?>[];
+    final methods = <String>[];
     final paths = <String>{};
     final transport = Dio(BaseOptions(baseUrl: 'https://fixture.test/api'));
     transport.interceptors.add(
       InterceptorsWrapper(
         onRequest: (request, handler) {
           paths.add(request.path);
-          if (request.method == 'POST') checkouts.add(request.data);
+          methods.add(request.method);
           handler.resolve(
             Response(
               requestOptions: request,
-              data: request.method == 'POST'
-                  ? {'url': 'https://checkout.stripe.com/c/pay/cs_test_example'}
-                  : {
-                      'day': '2026-12-09',
-                      'available': !paid,
-                      'paid': paid,
-                      'amount': 300,
-                      'currency': 'usd',
-                    },
+              data: {'available': !paid, 'paid': paid},
             ),
           );
         },
@@ -54,25 +46,23 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: StreakRecoveryCard(api: api, onReturn: () => returns++),
+          body: StreakRecoveryLink(api: api, onReturn: () => returns++),
         ),
       ),
     );
     await tester.pumpAndSettle();
-    final pay = find.byType(FilledButton);
-    expect(pay, findsOneWidget);
-    expect(find.textContaining(RegExp(r'3[.,]00')), findsOneWidget);
-    expect(checkouts, isEmpty);
+    final recover = find.widgetWithText(OutlinedButton, 'Recuperar mi racha');
+    expect(recover, findsOneWidget);
+    expect(find.textContaining('USD'), findsNothing);
+    expect(methods, ['GET']);
 
-    await tester.tap(pay);
+    await tester.tap(recover);
     await tester.pumpAndSettle();
-    expect(checkouts, [
-      {'day': '2026-12-09'},
-    ]);
+    expect(methods, ['GET']);
     expect(launches.single.method, 'launch');
     expect(
       launches.single.arguments['url'],
-      'https://checkout.stripe.com/c/pay/cs_test_example',
+      'https://fixture.test/devocionales?panel=mine#recuperar-racha',
     );
     expect(launches.single.arguments['useWebView'], isFalse);
 
@@ -82,6 +72,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(returns, 1);
     expect(paths, {'/personal/devotionals/streak/recovery'});
-    expect(pay, findsNothing);
+    expect(methods, ['GET', 'GET']);
+    expect(recover, findsNothing);
   });
 }
