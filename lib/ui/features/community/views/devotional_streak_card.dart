@@ -4,7 +4,7 @@ import '../../../../domain/models/devotional_journal.dart';
 import '../../../../l10n/locale.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
-import '../../../core/widgets/share_text_button.dart';
+import 'devotional_progress/streak_share_sheet.dart';
 
 class DevotionalStreakCard extends StatelessWidget {
   const DevotionalStreakCard({super.key, required this.journal});
@@ -67,10 +67,10 @@ class DevotionalStreakCard extends StatelessWidget {
               ),
             ),
             if (days > 0)
-              ShareTextButton(
-                label: tr('Compartir racha'),
-                title: tr('Mi racha devocional'),
-                text: "${tr('Mi racha devocional')}\n$count · SheepLink",
+              TextButton.icon(
+                onPressed: () => showStreakShareSheet(context, days),
+                icon: const AppIcon(Symbol.share, size: 18),
+                label: Text(tr('Compartir racha')),
               ),
           ],
         ),

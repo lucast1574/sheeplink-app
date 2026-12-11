@@ -587,7 +587,7 @@ void main() {
     },
   );
 
-  testWidgets('journal edits one entry per day and shares saved texts', (
+  testWidgets('journal edits one entry per day and shares the streak poster', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -720,17 +720,28 @@ void main() {
     await tester.ensureVisible(shareStreak);
     await tester.tap(shareStreak);
     await tester.pumpAndSettle();
-    expect(shares[0]['subject'], 'Mi devocional');
-    expect(shares[0]['text'], startsWith('Mi devocional'));
-    expect(shares[0]['text'], contains('Lectura bíblica\nSalmo 23'));
+    final devotionalShare = shares.single;
+    expect(devotionalShare['subject'], 'Mi devocional');
+    expect(devotionalShare['text'], startsWith('Mi devocional'));
+    expect(devotionalShare['text'], contains('Lectura bíblica\nSalmo 23'));
     expect(
-      shares[0]['text'],
+      devotionalShare['text'],
       contains('Mi reflexión\nUna reflexión para hoy.'),
     );
-    expect(shares[0]['originWidth'], greaterThan(0));
-    expect(shares[1]['subject'], 'Mi racha devocional');
-    expect(shares[1]['text'], contains('1 día de racha'));
-    expect(shares[1]['text'], isNot(contains('Una reflexión para hoy.')));
+    expect(devotionalShare['originWidth'], greaterThan(0));
+    final preview = find.byType(BottomSheet);
+    expect(
+      find.descendant(of: preview, matching: find.text('Mi racha devocional')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: preview, matching: find.text('1 día')),
+      findsOneWidget,
+    );
+    expect(find.widgetWithText(FilledButton, 'Compartir'), findsOneWidget);
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    expect(preview, findsNothing);
     expect(tester.takeException(), isNull);
     await capture(tester, key, 'qa-journal-fixed', pixelRatio: 1);
 
