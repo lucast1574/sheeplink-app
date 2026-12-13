@@ -1393,5 +1393,13 @@ String message(
     l.m6053e3cd8a30,
   "Los avisos del servidor se volverán a sincronizar al abrir la app." =>
     l.m92d092b0bb9d,
+  "Completar devocional" => l.finishEntry,
+  "Consultar precio" => l.checkPrice,
+  "Recuperación pagada" => l.paidRecovery,
+  "Tu racha se interrumpió" => l.brokenStreak,
+  "Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos." =>
+    l.onePayment,
+  "Pendientes" => l.pendingEntries,
+  "Empezar de cero" => l.startOverFree,
   _ => source,
 };

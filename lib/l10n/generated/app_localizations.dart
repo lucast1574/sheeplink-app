@@ -6833,6 +6833,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Los avisos del servidor se volverán a sincronizar al abrir la app.'**
   String get m92d092b0bb9d;
+
+  /// Completar devocional
+  ///
+  /// In es, this message translates to:
+  /// **'Completar devocional'**
+  String get finishEntry;
+
+  /// Consultar precio
+  ///
+  /// In es, this message translates to:
+  /// **'Consultar precio'**
+  String get checkPrice;
+
+  /// Recuperación pagada
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperación pagada'**
+  String get paidRecovery;
+
+  /// Tu racha se interrumpió
+  ///
+  /// In es, this message translates to:
+  /// **'Tu racha se interrumpió'**
+  String get brokenStreak;
+
+  /// Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.
+  ///
+  /// In es, this message translates to:
+  /// **'Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.'**
+  String get onePayment;
+
+  /// Pendientes
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes'**
+  String get pendingEntries;
+
+  /// Empezar de cero
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar de cero'**
+  String get startOverFree;
 }
 
 class _AppLocalizationsDelegate

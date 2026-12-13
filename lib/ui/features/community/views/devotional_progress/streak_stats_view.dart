@@ -9,9 +9,8 @@ import 'streak_labels.dart';
 import 'streak_share_sheet.dart';
 
 class StreakStatsView extends StatelessWidget {
-  const StreakStatsView({super.key, required this.progress, this.recovery});
+  const StreakStatsView({super.key, required this.progress});
   final DevotionalProgress progress;
-  final Widget? recovery;
 
   static const _badges = {
     'first': (Symbol.plus, 'Primer paso', 'Primer devocional'),
@@ -128,7 +127,6 @@ class StreakStatsView extends StatelessWidget {
             ],
           ),
         ),
-        ?recovery,
         const SizedBox(height: 24),
         Text(tr('Insignias'), style: titles.titleLarge),
         const SizedBox(height: 8),

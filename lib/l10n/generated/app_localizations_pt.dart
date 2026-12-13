@@ -3789,4 +3789,26 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get m92d092b0bb9d =>
       'As notificações push serão sincronizadas novamente ao abrir o app.';
+
+  @override
+  String get finishEntry => 'Completar devocional';
+
+  @override
+  String get checkPrice => 'Consultar preço';
+
+  @override
+  String get paidRecovery => 'Recuperação paga';
+
+  @override
+  String get brokenStreak => 'Sua sequência foi interrompida';
+
+  @override
+  String get onePayment =>
+      'Um só pagamento cobre todo o período. Só contam os devocionais completos.';
+
+  @override
+  String get pendingEntries => 'Pendentes';
+
+  @override
+  String get startOverFree => 'Começar do zero';
 }

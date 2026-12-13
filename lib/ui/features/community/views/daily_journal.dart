@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../../data/repositories/community_repository.dart';
-import '../../../../data/repositories/devotional_progress_api.dart';
+import '../../../../data/services/streak_store.dart';
 import '../../../../data/services/api_client.dart';
 import '../../../../data/services/devotional_review.dart';
 import '../../../../domain/models/devotional_journal.dart';
@@ -14,7 +14,7 @@ import '../../../core/widgets/share_text_button.dart';
 import '../view_models/community_view_model.dart';
 import 'devotional_edit_sheet.dart';
 import 'devotional_fields.dart';
-import 'devotional_progress/streak_recovery_link.dart';
+import 'streak_recovery.dart';
 import 'devotional_streak_card.dart';
 
 class DailyJournal extends StatefulWidget {
@@ -108,6 +108,15 @@ class _DailyJournalState extends State<DailyJournal> {
         if (day != today) _refreshDay();
       }
     }
+  }
+
+  Future<void> _refreshStreak() async {
+    final previous = journal;
+    if (previous == null) return;
+    final updated = await widget.model.repository.devotionalJournal(
+      previous.day,
+    );
+    if (mounted && journal == previous) setState(() => journal = updated);
   }
 
   void _discardDraft(DevotionalJournal entry) {
@@ -204,6 +213,14 @@ class _DailyJournalState extends State<DailyJournal> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            if (current != null && supportsStreakPurchases)
+              if (widget.model.repository case ApiCommunityRepository repo)
+                StreakRecovery(
+                  key: ValueKey(today),
+                  store: StreakStore(repo.client),
+                  repository: repo,
+                  refresh: _refreshStreak,
+                ),
             Text(
               isPastDay
                   ? '$shareTitle · ${displayDate(current.day, weekday: true)}'
@@ -269,16 +286,6 @@ class _DailyJournalState extends State<DailyJournal> {
             if (current != null) ...[
               const SizedBox(height: 24),
               DevotionalStreakCard(journal: current),
-              if (streakWebCheckout)
-                if (widget.model.repository case ApiCommunityRepository repo)
-                  StreakRecoveryLink(
-                    api: DevotionalProgressApi(repo.client),
-                    onReturn: () {
-                      if (!busy && !_editorOpen && matchesSaved(current)) {
-                        load();
-                      }
-                    },
-                  ),
             ],
           ],
         ),

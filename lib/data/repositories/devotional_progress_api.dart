@@ -13,20 +13,6 @@ class DevotionalProgressApi {
     (await client.dio.get<Map<String, dynamic>>(_root)).data!,
   );
 
-  Future<bool> canRecoverStreak() async {
-    final response = await client.dio.get<Map<String, dynamic>>(
-      '$_root/recovery',
-    );
-    return response.data?['available'] == true &&
-        response.data?['paid'] == false;
-  }
-
-  Uri get recoveryPage => Uri.parse(client.dio.options.baseUrl).replace(
-    path: '/devocionales',
-    queryParameters: {'panel': 'mine'},
-    fragment: 'recuperar-racha',
-  );
-
   Future<DevotionalProgress> setMission(
     String key,
     bool done, {

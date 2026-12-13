@@ -3788,4 +3788,26 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get m92d092b0bb9d =>
       'Los avisos del servidor se volverán a sincronizar al abrir la app.';
+
+  @override
+  String get finishEntry => 'Completar devocional';
+
+  @override
+  String get checkPrice => 'Consultar precio';
+
+  @override
+  String get paidRecovery => 'Recuperación pagada';
+
+  @override
+  String get brokenStreak => 'Tu racha se interrumpió';
+
+  @override
+  String get onePayment =>
+      'Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.';
+
+  @override
+  String get pendingEntries => 'Pendientes';
+
+  @override
+  String get startOverFree => 'Empezar de cero';
 }

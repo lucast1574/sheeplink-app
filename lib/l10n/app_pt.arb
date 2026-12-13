@@ -5596,5 +5596,33 @@
   "m92d092b0bb9d": "As notificações push serão sincronizadas novamente ao abrir o app.",
   "@m92d092b0bb9d": {
     "description": "Los avisos del servidor se volverán a sincronizar al abrir la app."
+  },
+  "finishEntry": "Completar devocional",
+  "@finishEntry": {
+    "description": "Completar devocional"
+  },
+  "checkPrice": "Consultar preço",
+  "@checkPrice": {
+    "description": "Consultar precio"
+  },
+  "paidRecovery": "Recuperação paga",
+  "@paidRecovery": {
+    "description": "Recuperación pagada"
+  },
+  "brokenStreak": "Sua sequência foi interrompida",
+  "@brokenStreak": {
+    "description": "Tu racha se interrumpió"
+  },
+  "onePayment": "Um só pagamento cobre todo o período. Só contam os devocionais completos.",
+  "@onePayment": {
+    "description": "Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos."
+  },
+  "pendingEntries": "Pendentes",
+  "@pendingEntries": {
+    "description": "Pendientes"
+  },
+  "startOverFree": "Começar do zero",
+  "@startOverFree": {
+    "description": "Empezar de cero"
   }
 }

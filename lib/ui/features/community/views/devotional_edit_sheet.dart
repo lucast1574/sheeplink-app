@@ -88,7 +88,9 @@ class _DevotionalEditSheetState extends State<_DevotionalEditSheet> {
                   Semantics(
                     header: true,
                     child: Text(
-                      tr('Editar devocional'),
+                      widget.entry.hasEntry
+                          ? tr('Editar devocional')
+                          : devotionalDateKey(widget.entry.day),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                   ),
