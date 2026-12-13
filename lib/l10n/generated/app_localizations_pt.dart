@@ -3811,4 +3811,18 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get startOverFree => 'Começar do zero';
+
+  @override
+  String get confirmRestart => 'Começar uma nova sequência?';
+
+  @override
+  String get restartOnSave =>
+      'Você pode recuperar a sequência anterior até salvar o devocional de hoje. Seu rascunho será mantido.';
+
+  @override
+  String get restartSaved =>
+      'Você já salvou o devocional de hoje. Se continuar, perderá a opção de recuperar a sequência anterior.';
+
+  @override
+  String get waitingStore => 'Pagamento aguardando aprovação';
 }

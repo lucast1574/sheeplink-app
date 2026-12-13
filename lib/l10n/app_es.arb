@@ -5748,5 +5748,21 @@
   "startOverFree": "Empezar de cero",
   "@startOverFree": {
     "description": "Empezar de cero"
+  },
+  "confirmRestart": "¿Empezar una nueva racha?",
+  "@confirmRestart": {
+    "description": "¿Empezar una nueva racha?"
+  },
+  "restartOnSave": "Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva.",
+  "@restartOnSave": {
+    "description": "Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva."
+  },
+  "restartSaved": "Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior.",
+  "@restartSaved": {
+    "description": "Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior."
+  },
+  "waitingStore": "Pago pendiente de aprobación",
+  "@waitingStore": {
+    "description": "Pago pendiente de aprobación"
   }
 }

@@ -5624,5 +5624,21 @@
   "startOverFree": "Start over",
   "@startOverFree": {
     "description": "Empezar de cero"
+  },
+  "confirmRestart": "Start a new streak?",
+  "@confirmRestart": {
+    "description": "¿Empezar una nueva racha?"
+  },
+  "restartOnSave": "You can recover your previous streak until you save today’s devotional. Your draft will stay intact.",
+  "@restartOnSave": {
+    "description": "Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva."
+  },
+  "restartSaved": "You already saved today’s devotional. If you continue, you’ll lose the option to recover your previous streak.",
+  "@restartSaved": {
+    "description": "Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior."
+  },
+  "waitingStore": "Payment awaiting approval",
+  "@waitingStore": {
+    "description": "Pago pendiente de aprobación"
   }
 }

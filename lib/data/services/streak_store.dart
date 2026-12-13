@@ -39,6 +39,13 @@ class RecoveryPrice extends RecoveryOffer {
   final String token, start, end;
 }
 
+// Google Play can return a canceled or failed checkout without a product ID.
+bool isStreakUpdate(PurchaseDetails purchase) =>
+    purchase.productID == _product ||
+    (purchase.productID.isEmpty &&
+        (purchase.status == PurchaseStatus.canceled ||
+            purchase.status == PurchaseStatus.error));
+
 class StreakStore {
   StreakStore(this.client);
   final ApiClient client;
@@ -46,9 +53,8 @@ class StreakStore {
   InAppPurchaseAndroidPlatformAddition get _android =>
       _store.getPlatformAddition<InAppPurchaseAndroidPlatformAddition>();
 
-  Stream<PurchaseDetails> get updates => _store.purchaseStream
-      .expand((batch) => batch)
-      .where((p) => p.productID == _product);
+  Stream<PurchaseDetails> get updates =>
+      _store.purchaseStream.expand((batch) => batch).where(isStreakUpdate);
 
   Future<RecoveryOffer?> offer() async {
     final response = await client.dio.get<Map<String, dynamic>>(_path);

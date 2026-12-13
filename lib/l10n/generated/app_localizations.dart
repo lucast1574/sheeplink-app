@@ -6875,6 +6875,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Empezar de cero'**
   String get startOverFree;
+
+  /// ¿Empezar una nueva racha?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Empezar una nueva racha?'**
+  String get confirmRestart;
+
+  /// Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva.'**
+  String get restartOnSave;
+
+  /// Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior.'**
+  String get restartSaved;
+
+  /// Pago pendiente de aprobación
+  ///
+  /// In es, this message translates to:
+  /// **'Pago pendiente de aprobación'**
+  String get waitingStore;
 }
 
 class _AppLocalizationsDelegate

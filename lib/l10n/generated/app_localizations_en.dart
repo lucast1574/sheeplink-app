@@ -3787,4 +3787,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startOverFree => 'Start over';
+
+  @override
+  String get confirmRestart => 'Start a new streak?';
+
+  @override
+  String get restartOnSave =>
+      'You can recover your previous streak until you save today’s devotional. Your draft will stay intact.';
+
+  @override
+  String get restartSaved =>
+      'You already saved today’s devotional. If you continue, you’ll lose the option to recover your previous streak.';
+
+  @override
+  String get waitingStore => 'Payment awaiting approval';
 }

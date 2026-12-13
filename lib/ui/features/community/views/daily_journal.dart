@@ -18,8 +18,14 @@ import 'streak_recovery.dart';
 import 'devotional_streak_card.dart';
 
 class DailyJournal extends StatefulWidget {
-  const DailyJournal({super.key, required this.model, this.now = DateTime.now});
+  const DailyJournal({
+    super.key,
+    required this.model,
+    this.now = DateTime.now,
+    this.store,
+  });
   final CommunityViewModel model;
+  final StreakStore? store;
   final DateTime Function() now;
   @override
   State<DailyJournal> createState() => _DailyJournalState();
@@ -204,91 +210,95 @@ class _DailyJournalState extends State<DailyJournal> {
     final isPastDay = current != null && current.day != today;
     final canSave = !busy && current != null && !saved;
     final shareTitle = tr('Mi devocional');
+    final form = Column(
+      key: const ValueKey('daily-form'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          isPastDay
+              ? '$shareTitle · ${displayDate(current.day, weekday: true)}'
+              : tr('Mi devocional de hoy'),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+        const SizedBox(height: 16),
+        if (saved)
+          _RegisteredDevotional(showTomorrow: !isPastDay)
+        else
+          DevotionalFields(
+            reading: reading,
+            reflection: reflection,
+            enabled: canSave,
+          ),
+        if (message case final status?)
+          Padding(padding: const EdgeInsets.only(top: 12), child: Text(status)),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: saved
+                  ? OutlinedButton.icon(
+                      onPressed: busy ? null : () => _edit(current!),
+                      icon: const AppIcon(Symbol.edit, size: 18),
+                      label: Text(tr('Editar')),
+                    )
+                  : FilledButton(
+                      onPressed: canSave ? save : null,
+                      child: Text(
+                        tr(busy && current != null ? 'Guardando…' : 'Guardar'),
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: current != null && isPastDay && !saved
+                    ? TextButton(
+                        onPressed: busy ? null : () => _discardDraft(current),
+                        child: Text(tr('Cancelar')),
+                      )
+                    : ShareTextButton(
+                        label: tr('Compartir'),
+                        title: shareTitle,
+                        text: shareText(shareTitle),
+                      ),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+    final repo = widget.model.repository;
+    final store =
+        widget.store ??
+        (supportsStreakPurchases && repo is ApiCommunityRepository
+            ? StreakStore(repo.client)
+            : null);
     return Card(
       elevation: 0,
       color: Theme.of(context).colorScheme.surface,
       margin: EdgeInsets.zero,
-      child: Padding(
-        padding: EdgeInsets.zero,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (current != null && supportsStreakPurchases)
-              if (widget.model.repository case ApiCommunityRepository repo)
-                StreakRecovery(
-                  key: ValueKey(today),
-                  store: StreakStore(repo.client),
-                  repository: repo,
-                  refresh: _refreshStreak,
-                ),
-            Text(
-              isPastDay
-                  ? '$shareTitle · ${displayDate(current.day, weekday: true)}'
-                  : tr('Mi devocional de hoy'),
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
-            if (saved)
-              _RegisteredDevotional(showTomorrow: !isPastDay)
-            else
-              DevotionalFields(
-                reading: reading,
-                reflection: reflection,
-                enabled: canSave,
-              ),
-            if (message case final status?)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(status),
-              ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: saved
-                      ? OutlinedButton.icon(
-                          onPressed: busy ? null : () => _edit(current!),
-                          icon: const AppIcon(Symbol.edit, size: 18),
-                          label: Text(tr('Editar')),
-                        )
-                      : FilledButton(
-                          onPressed: canSave ? save : null,
-                          child: Text(
-                            tr(
-                              busy && current != null
-                                  ? 'Guardando…'
-                                  : 'Guardar',
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: current != null && isPastDay && !saved
-                        ? TextButton(
-                            onPressed: busy
-                                ? null
-                                : () => _discardDraft(current),
-                            child: Text(tr('Cancelar')),
-                          )
-                        : ShareTextButton(
-                            label: tr('Compartir'),
-                            title: shareTitle,
-                            text: shareText(shareTitle),
-                          ),
-                  ),
-                ),
-              ],
-            ),
-            if (current != null) ...[
-              const SizedBox(height: 24),
-              DevotionalStreakCard(journal: current),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (current != null && store != null && !isPastDay)
+            StreakRecovery(
+              key: ValueKey(today),
+              store: store,
+              repository: repo,
+              refresh: _refreshStreak,
+              completedToday: current.completedToday,
+              saving: busy,
+              child: form,
+            )
+          else
+            form,
+          if (current != null) ...[
+            const SizedBox(height: 24),
+            DevotionalStreakCard(journal: current),
           ],
-        ),
+        ],
       ),
     );
   }

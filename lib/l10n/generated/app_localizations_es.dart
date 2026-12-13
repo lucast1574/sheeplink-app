@@ -3810,4 +3810,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get startOverFree => 'Empezar de cero';
+
+  @override
+  String get confirmRestart => '¿Empezar una nueva racha?';
+
+  @override
+  String get restartOnSave =>
+      'Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva.';
+
+  @override
+  String get restartSaved =>
+      'Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior.';
+
+  @override
+  String get waitingStore => 'Pago pendiente de aprobación';
 }

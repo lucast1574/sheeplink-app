@@ -5,8 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:sheeplink/data/services/streak_store.dart';
 import 'package:sheeplink/ui/core/theme/app_theme.dart';
-import 'package:sheeplink/ui/features/community/views/streak_recovery.dart';
-import 'package:sheeplink/ui/features/community/views/devotional_fields.dart';
+import 'package:sheeplink/ui/features/community/views/daily_journal.dart';
+import 'package:sheeplink/ui/features/community/view_models/community_view_model.dart';
+import 'package:sheeplink/domain/models/devotional_journal.dart';
+
 import 'fake_repository.dart';
 import 'app_test.dart' show capture;
 
@@ -19,8 +21,10 @@ class _Store extends Fake implements StreakStore {
     '2026-12-11',
   );
   int purchases = 0;
+  PurchaseStatus? result = PurchaseStatus.purchased;
+  String productId = 'streak_recovery';
   @override
-  Stream<PurchaseDetails> get updates => events.stream;
+  Stream<PurchaseDetails> get updates => events.stream.where(isStreakUpdate);
   @override
   Future<void> resume() async {}
   @override
@@ -37,19 +41,23 @@ class _Store extends Fake implements StreakStore {
   @override
   Future<bool> buy(ProductDetails product, RecoveryPrice price) async {
     purchases++;
+    if (result != null) emit(result!);
+    return true;
+  }
+
+  void emit(PurchaseStatus status) {
     events.add(
       PurchaseDetails(
-        productID: product.id,
+        productID: productId,
         verificationData: PurchaseVerificationData(
           localVerificationData: '',
           serverVerificationData: '',
           source: 'test',
         ),
         transactionDate: null,
-        status: PurchaseStatus.purchased,
+        status: status,
       ),
     );
-    return true;
   }
 
   @override
@@ -63,85 +71,181 @@ class _Store extends Fake implements StreakStore {
   }
 }
 
+class _Journal extends FakeRepository {
+  @override
+  Future<void> saveDevotional(
+    DevotionalJournal journal,
+    String reading,
+    String reflection,
+  ) async {
+    if (failSave) throw StateError('offline');
+  }
+}
+
 void main() {
-  for (final width in [402, 1024]) {
-    testWidgets(
-      'One purchase or a free restart preserves the draft at $width',
-      (tester) async {
-        tester.view.physicalSize = Size(width.toDouble(), 874);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.resetPhysicalSize);
-        addTearDown(tester.view.resetDevicePixelRatio);
-        final font = FontLoader('Figtree')
-          ..addFont(rootBundle.load('assets/fonts/Figtree.ttf'));
-        await font.load();
-        final store = _Store();
-        final reading = TextEditingController();
-        final reflection = TextEditingController();
-        final key = GlobalKey();
-        addTearDown(store.events.close);
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.light,
-            home: RepaintBoundary(
-              key: key,
-              child: Scaffold(
-                body: SingleChildScrollView(
+  final buy = find.textContaining(r'US$3.00');
+  final start = find.text('Empezar de cero');
+  final save = find.text('Guardar');
+  late _Store store;
+  late _Journal journal;
+  late GlobalKey key;
+
+  Future<void> mount(WidgetTester tester, int width) async {
+    tester.view.physicalSize = Size(width.toDouble(), 874);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final font = FontLoader('Figtree')
+      ..addFont(rootBundle.load('assets/fonts/Figtree.ttf'));
+    await font.load();
+    store = _Store();
+    journal = _Journal();
+    key = GlobalKey();
+    addTearDown(store.events.close);
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          home: Scaffold(
+            body: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 600),
+                child: SingleChildScrollView(
                   padding: const EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      StreakRecovery(
-                        store: store,
-                        repository: FakeRepository(),
-                        refresh: () async {},
-                      ),
-                      Text(
-                        'Mi devocional de hoy',
-                        style: AppTheme.light.textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 16),
-                      DevotionalFields(
-                        reading: reading,
-                        reflection: reflection,
-                        enabled: true,
-                      ),
-                    ],
+                  child: DailyJournal(
+                    model: CommunityViewModel(journal),
+                    store: store,
+                    now: () => DateTime.utc(2026, 12, 12, 14),
                   ),
                 ),
               ),
             ),
           ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('Pendientes · 3'), findsOneWidget);
-        if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
-          await capture(
-            tester,
-            key,
-            'recovery-$width',
-            pixelRatio: width == 402 ? 3 : 1,
-          );
-        }
-        await tester.enterText(find.byType(TextField).first, 'Salmos');
-        await tester.enterText(find.byType(TextField).last, 'Mi borrador');
-        if (width == 402) {
-          await tester.tap(find.textContaining(r'US$3.00'));
-          await tester.pumpAndSettle();
-          expect(store.purchases, 1);
-          await tester.tap(find.text('Completar devocional'));
-          await tester.pumpAndSettle();
-          expect(find.text('2026-12-09'), findsOneWidget);
-          await tester.tap(find.text('Cancelar'));
-        } else {
-          await tester.tap(find.text('Empezar de cero'));
-          await tester.pumpAndSettle();
-          expect(store.purchases, 0);
-          expect(find.text('Empezar de cero'), findsNothing);
-        }
-        expect(reading.text, 'Salmos');
-        expect(reflection.text, 'Mi borrador');
-      },
+        ),
+      ),
     );
+    await tester.pumpAndSettle();
+    expect(find.text('Pendientes · 3'), findsOneWidget);
   }
+
+  Future<void> tap(WidgetTester tester, Finder target) async {
+    await tester.ensureVisible(target);
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+  }
+
+  for (final width in [402, 1024]) {
+    testWidgets('Restart only takes effect after a successful save at $width', (
+      tester,
+    ) async {
+      await mount(tester, width);
+      if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
+        await capture(
+          tester,
+          key,
+          'recovery-$width',
+          pixelRatio: width == 402 ? 3 : 1,
+        );
+      }
+      await tester.enterText(find.byType(TextField).first, 'Salmos');
+      await tester.enterText(find.byType(TextField).last, 'Mi borrador');
+      await tap(tester, start);
+      expect(find.byType(AlertDialog), findsOneWidget);
+      if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
+        await capture(tester, key, 'confirm-$width', pixelRatio: 1);
+      }
+      await tap(tester, find.text('Cancelar'));
+      expect(start, findsOneWidget);
+      await tap(tester, start);
+      await tap(tester, find.widgetWithText(FilledButton, 'Empezar de cero'));
+      expect(start, findsNothing);
+      expect(store.current, isA<RecoveryPrice>());
+      expect(
+        tester.getTopLeft(buy).dy,
+        greaterThan(tester.getBottomLeft(save).dy),
+      );
+      if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
+        await capture(tester, key, 'compact-$width', pixelRatio: 1);
+      }
+      journal.failSave = true;
+      await tap(tester, save);
+      expect(store.current, isA<RecoveryPrice>());
+      expect(buy, findsOneWidget);
+      expect(find.text('Salmos'), findsOneWidget);
+      expect(find.text('Mi borrador'), findsOneWidget);
+      journal.failSave = false;
+      await tap(tester, save);
+      expect(store.current, isNull);
+      expect(buy, findsNothing);
+      expect(store.purchases, 0);
+      expect(find.text('1 día de racha'), findsOneWidget);
+    });
+  }
+
+  testWidgets('Cancel without a product ID, retry from the draft and recover', (
+    tester,
+  ) async {
+    await mount(tester, 402);
+    store.productId = '';
+    store.result = PurchaseStatus.canceled;
+    await tap(tester, buy);
+    expect(buy, findsOneWidget);
+    expect(find.textContaining('No pudimos'), findsNothing);
+    await tap(tester, start);
+    await tap(tester, find.widgetWithText(FilledButton, 'Empezar de cero'));
+    await tester.enterText(find.byType(TextField).first, 'Salmos');
+    store.productId = 'streak_recovery';
+    store.result = PurchaseStatus.purchased;
+    await tap(tester, buy);
+    expect(store.purchases, 2);
+    await tap(tester, find.text('Completar devocional'));
+    expect(find.text('2026-12-09'), findsOneWidget);
+    await tap(tester, find.text('Cancelar'));
+    expect(find.text('Salmos'), findsOneWidget);
+  });
+
+  testWidgets(
+    'Missing callback unlocks checkout and late purchases still redeem',
+    (tester) async {
+      await mount(tester, 402);
+      store.result = null;
+      await tap(tester, buy);
+      store.productId = '';
+      store.emit(PurchaseStatus.purchased);
+      await tester.pump(const Duration(minutes: 2));
+      await tester.pumpAndSettle();
+      expect(buy, findsOneWidget);
+      store.productId = 'streak_recovery';
+      store.emit(PurchaseStatus.purchased);
+      await tester.pumpAndSettle();
+      expect(find.text('Completar devocional'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Pending checkout blocks a second purchase until cancellation', (
+    tester,
+  ) async {
+    await mount(tester, 402);
+    store.result = PurchaseStatus.pending;
+    await tap(tester, buy);
+    expect(find.text('Pago pendiente de aprobación'), findsOneWidget);
+    expect(
+      tester
+          .widget<TextButton>(
+            find.widgetWithText(TextButton, 'Empezar de cero'),
+          )
+          .onPressed,
+      isNull,
+    );
+    store.productId = '';
+    store.emit(PurchaseStatus.canceled);
+    await tester.pumpAndSettle();
+    expect(buy, findsOneWidget);
+    store.result = PurchaseStatus.error;
+    await tap(tester, buy);
+    expect(find.textContaining('No pudimos'), findsOneWidget);
+    expect(buy, findsOneWidget);
+  });
 }

@@ -17,7 +17,13 @@ class StreakRecovery extends StatefulWidget {
     required this.store,
     required this.repository,
     required this.refresh,
+    required this.child,
+    required this.completedToday,
+    required this.saving,
   });
+  final Widget child;
+  final bool completedToday;
+  final bool saving;
   final StreakStore store;
   final CommunityRepository repository;
   final Future<void> Function() refresh;
@@ -26,13 +32,18 @@ class StreakRecovery extends StatefulWidget {
   State<StreakRecovery> createState() => _StreakRecoveryState();
 }
 
+enum _Activity { idle, working, awaitingApproval }
+
 class _StreakRecoveryState extends State<StreakRecovery> {
   RecoveryOffer? offer;
   ProductDetails? product;
   PurchaseDetails? retry;
   bool delivered = false;
-  bool busy = false;
+  _Activity activity = _Activity.idle;
   bool failed = false;
+  bool startOver = false;
+  bool get disabled => activity != _Activity.idle || widget.saving;
+  Timer? checkout;
   int generation = 0;
   late final StreamSubscription<PurchaseDetails> subscription;
 
@@ -48,15 +59,25 @@ class _StreakRecoveryState extends State<StreakRecovery> {
   }
 
   @override
+  void didUpdateWidget(StreakRecovery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (startOver && !oldWidget.completedToday && widget.completedToday) {
+      unawaited(_restart());
+    }
+  }
+
+  @override
   void dispose() {
+    checkout?.cancel();
     unawaited(subscription.cancel());
     super.dispose();
   }
 
   void _fail() {
+    checkout?.cancel();
     if (mounted) {
       setState(() {
-        busy = false;
+        activity = _Activity.idle;
         failed = true;
       });
     }
@@ -70,6 +91,7 @@ class _StreakRecoveryState extends State<StreakRecovery> {
       setState(() {
         delivered = false;
         offer = next;
+        if (next is! RecoveryPrice) startOver = false;
         failed = false;
       });
       if (next is RecoveryPrice && product == null) {
@@ -88,21 +110,28 @@ class _StreakRecoveryState extends State<StreakRecovery> {
 
   Future<void> _purchase(PurchaseDetails purchase) async {
     if (!mounted) return;
+    if (purchase.productID.isEmpty &&
+        checkout?.isActive != true &&
+        activity != _Activity.awaitingApproval) {
+      return;
+    }
+    checkout?.cancel();
     switch (purchase.status) {
       case PurchaseStatus.pending:
-        setState(() => busy = true);
+        setState(() => activity = _Activity.awaitingApproval);
         return;
       case PurchaseStatus.canceled:
       case PurchaseStatus.error:
         setState(() {
-          busy = false;
+          activity = _Activity.idle;
           failed = purchase.status == PurchaseStatus.error;
         });
         return;
       case PurchaseStatus.purchased:
       case PurchaseStatus.restored:
         setState(() {
-          busy = true;
+          activity = _Activity.working;
+          startOver = false;
           retry = purchase;
         });
         try {
@@ -119,29 +148,102 @@ class _StreakRecoveryState extends State<StreakRecovery> {
 
   Future<void> _updated() async {
     await Future.wait([_load(), widget.refresh()]);
-    if (mounted) setState(() => busy = false);
+    if (mounted) setState(() => activity = _Activity.idle);
   }
 
-  Future<void> _act(RecoveryOffer current, {bool restart = false}) async {
+  Future<void> _confirmRestart(RecoveryPrice current) async {
+    FocusScope.of(context).unfocus();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        scrollable: true,
+        title: Text(tr('¿Empezar una nueva racha?')),
+        content: Text(
+          widget.completedToday
+              ? tr(
+                  'Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior.',
+                )
+              : tr(
+                  'Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva.',
+                ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(tr('Cancelar')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(tr('Empezar de cero')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted ||
+        confirmed != true ||
+        current != offer ||
+        disabled ||
+        retry != null) {
+      return;
+    }
+    setState(() => startOver = true);
+    if (widget.completedToday) await _restart();
+  }
+
+  Future<void> _restart() async {
+    final current = offer;
+    if (current is! RecoveryPrice) return;
+    setState(() {
+      activity = _Activity.working;
+      failed = false;
+    });
+    try {
+      await widget.store.restart(current);
+      if (mounted && current == offer && startOver) {
+        setState(() {
+          offer = null;
+          activity = _Activity.idle;
+          startOver = false;
+        });
+      }
+    } catch (_) {
+      _fail();
+    }
+  }
+
+  Future<void> _checkout(ProductDetails item, RecoveryPrice current) async {
+    // A successful launch alone does not guarantee a store callback.
+    final timeout = Timer(const Duration(minutes: 2), _fail);
+    checkout = timeout;
+    try {
+      final launched = await widget.store.buy(item, current);
+      if (!launched && timeout.isActive) _fail();
+    } catch (_) {
+      if (timeout.isActive) _fail();
+    }
+  }
+
+  Future<void> _act(RecoveryOffer current) async {
     FocusScope.of(context).unfocus();
     setState(() {
-      busy = true;
+      activity = _Activity.working;
       failed = false;
     });
     try {
       if (retry case final purchase?) return await _purchase(purchase);
       if (delivered) return await _updated();
       if (current is RecoveryPrice) {
-        if (restart) {
-          await widget.store.restart(current);
-          if (mounted) setState(() => offer = null);
-        } else if (product == null) {
+        if (product == null) {
           await _load();
         } else if (await widget.store.offer() case RecoveryPrice(
           :final token,
         ) when token == current.token) {
-          if (!mounted) return;
-          if (!await widget.store.buy(product!, current)) _fail();
+          if (!mounted ||
+              offer != current ||
+              (startOver && widget.completedToday)) {
+            return;
+          }
+          await _checkout(product!, current);
           return;
         } else {
           await _updated();
@@ -159,7 +261,7 @@ class _StreakRecoveryState extends State<StreakRecovery> {
         }
         if (mounted) await _updated();
       }
-      if (mounted) setState(() => busy = false);
+      if (mounted) setState(() => activity = _Activity.idle);
     } catch (_) {
       _fail();
     }
@@ -168,7 +270,47 @@ class _StreakRecoveryState extends State<StreakRecovery> {
   @override
   Widget build(BuildContext context) {
     final current = offer;
-    if (current == null) return const SizedBox.shrink();
+    if (current == null) return widget.child;
+    final committing = startOver && widget.completedToday;
+    final action = switch (activity) {
+      _Activity.awaitingApproval => tr('Pago pendiente de aprobación'),
+      _Activity.working => tr('Un momento…'),
+      _ when committing || delivered || retry != null => tr('Reintentar'),
+      _ when current is PendingEntry => tr('Completar devocional'),
+      _ when product == null => tr('Consultar precio'),
+      _ => '${tr('Recuperar mi racha')} · ${product!.price}',
+    };
+    final VoidCallback? onPressed = disabled
+        ? null
+        : committing
+        ? _restart
+        : () => _act(current);
+    final label = Text(action, textAlign: TextAlign.center);
+    final controls = [
+      if (failed) ...[
+        Text(tr('No pudimos completar la acción. Inténtalo de nuevo.')),
+        const SizedBox(height: 8),
+      ],
+      if (startOver)
+        OutlinedButton(onPressed: onPressed, child: label)
+      else
+        FilledButton(onPressed: onPressed, child: label),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (!startOver) _card(context, current, controls),
+        widget.child,
+        if (startOver) ...[const SizedBox(height: 16), ...controls],
+      ],
+    );
+  }
+
+  Widget _card(
+    BuildContext context,
+    RecoveryOffer current,
+    List<Widget> controls,
+  ) {
     final format = DateFormat.yMMMd(appLocale);
     final dates = switch (current) {
       PendingEntry(:final day) => format.format(day),
@@ -177,15 +319,6 @@ class _StreakRecoveryState extends State<StreakRecovery> {
             ? format.format(DateTime.parse(start))
             : '${format.format(DateTime.parse(start))} – ${format.format(DateTime.parse(end))}',
     };
-    final action = busy
-        ? tr('Un momento…')
-        : delivered || retry != null
-        ? tr('Reintentar')
-        : current is PendingEntry
-        ? tr('Completar devocional')
-        : product == null
-        ? tr('Consultar precio')
-        : '${tr('Recuperar mi racha')} · ${product!.price}';
     return Padding(
       padding: const EdgeInsets.only(bottom: 24),
       child: DecoratedBox(
@@ -224,18 +357,11 @@ class _StreakRecoveryState extends State<StreakRecovery> {
               ],
               if (current.remaining > 0)
                 Text('${tr('Pendientes')} · ${current.remaining}'),
-              if (failed) ...[
-                const SizedBox(height: 8),
-                Text(tr('No pudimos completar la acción. Inténtalo de nuevo.')),
-              ],
               const SizedBox(height: 16),
-              FilledButton(
-                onPressed: busy ? null : () => _act(current),
-                child: Text(action, textAlign: TextAlign.center),
-              ),
+              ...controls,
               if (current is RecoveryPrice && !delivered && retry == null)
                 TextButton(
-                  onPressed: busy ? null : () => _act(current, restart: true),
+                  onPressed: disabled ? null : () => _confirmRestart(current),
                   child: Text(tr('Empezar de cero')),
                 ),
             ],

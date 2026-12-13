@@ -1401,5 +1401,11 @@ String message(
     l.onePayment,
   "Pendientes" => l.pendingEntries,
   "Empezar de cero" => l.startOverFree,
+  "¿Empezar una nueva racha?" => l.confirmRestart,
+  "Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva." =>
+    l.restartOnSave,
+  "Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior." =>
+    l.restartSaved,
+  "Pago pendiente de aprobación" => l.waitingStore,
   _ => source,
 };
