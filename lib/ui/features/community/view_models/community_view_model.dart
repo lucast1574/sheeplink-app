@@ -62,6 +62,17 @@ class CommunityViewModel extends ChangeNotifier {
   bool get canManageMembers =>
       cell != null && (session?.permissions.contains('members.write') ?? false);
 
+  Future<void> updateContact({String? phone, String? birthday}) async {
+    final account = session;
+    if (account == null) return;
+    await repository.updateContact(phone: phone, birthday: birthday);
+    if (session != account) return;
+    final updated = await repository.personal();
+    if (session != account) return;
+    personal = updated;
+    notifyListeners();
+  }
+
   Future<Member> addMember(NewCellMember draft) async {
     if (!canManageMembers || busy || plannerBusy || pickingPhoto) {
       throw StateError('Member registration is unavailable');

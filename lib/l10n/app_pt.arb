@@ -5692,5 +5692,9 @@
   "recoveryIntro": "Sabemos que sua sequência é importante para você. Cada dia representa o tempo que você dedicou ao seu devocional.",
   "@recoveryIntro": {
     "description": "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional."
+  },
+  "editMyDetails": "Editar meus dados",
+  "@editMyDetails": {
+    "description": "Editar mis datos"
   }
 }

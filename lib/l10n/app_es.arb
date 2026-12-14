@@ -5816,5 +5816,9 @@
   "recoveryIntro": "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional.",
   "@recoveryIntro": {
     "description": "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional."
+  },
+  "editMyDetails": "Editar mis datos",
+  "@editMyDetails": {
+    "description": "Editar mis datos"
   }
 }

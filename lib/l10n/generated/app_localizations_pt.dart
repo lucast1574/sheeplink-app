@@ -3867,4 +3867,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get recoveryIntro =>
       'Sabemos que sua sequência é importante para você. Cada dia representa o tempo que você dedicou ao seu devocional.';
+
+  @override
+  String get editMyDetails => 'Editar meus dados';
 }

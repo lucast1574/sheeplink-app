@@ -7,6 +7,7 @@ import '../../../core/widgets/report_content.dart';
 import '../../community/views/workspace_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'profile_header.dart';
+import 'contact_sheet.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import '../../../../data/services/notification_service.dart';
@@ -105,14 +106,6 @@ class _ProfileViewState extends State<ProfileView> {
           onTap: changeChurch,
           actionLabel: 'Cambiar iglesia',
         ),
-      if (profile.phone.isNotEmpty)
-        _ProfileRow(icon: Symbol.user, label: 'Teléfono', value: profile.phone),
-      if (profile.birthday case final birthday?)
-        _ProfileRow(
-          icon: Symbol.calendar,
-          label: 'Cumpleaños',
-          value: DateFormat.MMMMd(appLocale).format(birthday),
-        ),
       if (profile.ministries.isNotEmpty)
         _ProfileRow(
           icon: Symbol.people,
@@ -134,6 +127,22 @@ class _ProfileViewState extends State<ProfileView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ProfileHeader(model: widget.model),
+          const SizedBox(height: 20),
+          _ProfileGroup(
+            rows: [
+              _ProfileRow(
+                icon: Symbol.edit,
+                label: 'Editar mis datos',
+                value: [
+                  profile.phone.isEmpty ? tr('Teléfono') : profile.phone,
+                  profile.birthday == null
+                      ? tr('Cumpleaños')
+                      : DateFormat.yMMMd(appLocale).format(profile.birthday!),
+                ].join(' · '),
+                onTap: () => showContactSheet(context, widget.model),
+              ),
+            ],
+          ),
           if (widget.model.repository case ApiCommunityRepository repo) ...[
             const SizedBox(height: 24),
             DevotionalChallengesPanel(api: DevotionalProgressApi(repo.client)),

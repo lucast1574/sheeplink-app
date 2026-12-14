@@ -6977,6 +6977,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional.'**
   String get recoveryIntro;
+
+  /// Editar mis datos
+  ///
+  /// In es, this message translates to:
+  /// **'Editar mis datos'**
+  String get editMyDetails;
 }
 
 class _AppLocalizationsDelegate

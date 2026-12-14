@@ -1423,5 +1423,6 @@ String message(
   "Retoma tu racha" => l.recoveryHeading,
   "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional." =>
     l.recoveryIntro,
+  "Editar mis datos" => l.editMyDetails,
   _ => source,
 };

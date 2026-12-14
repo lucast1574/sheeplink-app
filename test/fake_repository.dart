@@ -73,6 +73,14 @@ class FakeRepository implements CommunityRepository {
   }
 
   PersonalProfile profile = const PersonalProfile();
+  @override
+  Future<void> updateContact({String? phone, String? birthday}) async {
+    profile = PersonalProfile(
+      phone: phone ?? profile.phone,
+      birthday: birthday == null ? profile.birthday : DateTime.tryParse(birthday),
+    );
+  }
+
   bool failMeeting = false;
   WeeklyMeeting? savedMeeting;
   @override

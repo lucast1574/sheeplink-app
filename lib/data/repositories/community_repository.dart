@@ -12,6 +12,7 @@ import '../services/api_client.dart';
 
 abstract interface class CommunityRepository {
   Future<PersonalProfile> personal();
+  Future<void> updateContact({String? phone, String? birthday});
   Future<DevotionalJournal> devotionalJournal(DateTime day);
   Future<void> saveDevotional(
     DevotionalJournal journal,
@@ -119,6 +120,14 @@ class ApiCommunityRepository implements CommunityRepository {
   Future<PersonalProfile> personal() async => PersonalProfile.fromJson(
     (await client.dio.get<Map<String, dynamic>>('/personal')).data!,
   );
+  @override
+  Future<void> updateContact({String? phone, String? birthday}) async {
+    await client.dio.patch<void>(
+      '/personal/profile',
+      data: {'phone': ?phone, 'birthday': ?birthday},
+    );
+  }
+
   Future<Map<String, dynamic>> journalPage(
     String? memberId,
     String date, [
