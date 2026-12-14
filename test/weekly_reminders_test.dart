@@ -37,16 +37,12 @@ void main() {
     service: service,
   );
   test(
-    'confirmed service has previous evening and same-day reminders in local timezone',
+    'confirmed service has a single reminder two hours before service in local timezone',
     () {
       final reminders = plan([shift(), shift()]);
-      expect(reminders.length, 2);
+      expect(reminders.length, 1);
       expect(
-        reminders[0].when,
-        tz.TZDateTime(tz.getLocation('America/Lima'), 2026, 10, 24, 19),
-      );
-      expect(
-        reminders[1].when,
+        reminders.single.when,
         tz.TZDateTime(tz.getLocation('America/Lima'), 2026, 10, 25, 8),
       );
     },
@@ -98,15 +94,12 @@ void main() {
       isTrue,
     );
   });
-  test(
-    'early service remains on same day; past reminders are not backfilled',
-    () {
-      final reminders = plan([shift(time: '01:00')]);
-      expect(reminders.last.when.hour, 0);
-      expect(reminders.last.when.day, 25);
-      expect(plan([shift()], now: DateTime.utc(2026, 10, 25, 14)).length, 0);
-    },
-  );
+  test('early service crosses midnight; past reminders are not backfilled', () {
+    final reminders = plan([shift(time: '01:00')]);
+    expect(reminders.last.when.hour, 23);
+    expect(reminders.last.when.day, 24);
+    expect(plan([shift()], now: DateTime.utc(2026, 10, 25, 14)).length, 0);
+  });
   test(
     'weekly boundaries cross year; future default meeting dates are avoided',
     () {

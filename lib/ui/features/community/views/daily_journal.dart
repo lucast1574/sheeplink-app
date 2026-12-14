@@ -16,6 +16,8 @@ import 'devotional_edit_sheet.dart';
 import 'devotional_fields.dart';
 import 'streak_recovery.dart';
 import 'devotional_streak_card.dart';
+import 'devotional_progress/streak_share_sheet.dart';
+import 'journal_history.dart';
 
 class DailyJournal extends StatefulWidget {
   const DailyJournal({
@@ -23,9 +25,11 @@ class DailyJournal extends StatefulWidget {
     required this.model,
     this.now = DateTime.now,
     this.store,
+    this.onProgress,
   });
   final CommunityViewModel model;
   final StreakStore? store;
+  final VoidCallback? onProgress;
   final DateTime Function() now;
   @override
   State<DailyJournal> createState() => _DailyJournalState();
@@ -210,17 +214,43 @@ class _DailyJournalState extends State<DailyJournal> {
     final isPastDay = current != null && current.day != today;
     final canSave = !busy && current != null && !saved;
     final shareTitle = tr('Mi devocional');
-    final form = Column(
+    final repo = widget.model.repository;
+    Widget form(VoidCallback? onSave, {bool showStreak = true}) => Column(
       key: const ValueKey('daily-form'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          isPastDay
-              ? '$shareTitle · ${displayDate(current.day, weekday: true)}'
-              : tr('Mi devocional de hoy'),
-          style: Theme.of(context).textTheme.titleLarge,
+        if (showStreak && current != null && !isPastDay) ...[
+          DevotionalStreakCard.fromJournal(current, onOpen: widget.onProgress),
+          const SizedBox(height: 20),
+        ],
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                isPastDay
+                    ? '$shareTitle · ${displayDate(current.day, weekday: true)}'
+                    : tr('Mi devocional de hoy'),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            if (repo is ApiCommunityRepository && current != null)
+              IconButton(
+                tooltip: tr('Mi historial'),
+                onPressed: () async {
+                  FocusScope.of(context).unfocus();
+                  await Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          JournalHistory(repository: repo, entry: current),
+                    ),
+                  );
+                  if (mounted && matchesSaved(current)) await load();
+                },
+                icon: const AppIcon(Symbol.history),
+              ),
+          ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 8),
         if (saved)
           _RegisteredDevotional(showTomorrow: !isPastDay)
         else
@@ -232,44 +262,52 @@ class _DailyJournalState extends State<DailyJournal> {
         if (message case final status?)
           Padding(padding: const EdgeInsets.only(top: 12), child: Text(status)),
         const SizedBox(height: 12),
-        Row(
-          children: [
-            Expanded(
-              child: saved
-                  ? OutlinedButton.icon(
-                      onPressed: busy ? null : () => _edit(current!),
-                      icon: const AppIcon(Symbol.edit, size: 18),
-                      label: Text(tr('Editar')),
-                    )
-                  : FilledButton(
-                      onPressed: canSave ? save : null,
-                      child: Text(
-                        tr(busy && current != null ? 'Guardando…' : 'Guardar'),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: current != null && isPastDay && !saved
-                    ? TextButton(
-                        onPressed: busy ? null : () => _discardDraft(current),
-                        child: Text(tr('Cancelar')),
+        if (!saved && !isPastDay)
+          FilledButton(
+            onPressed: canSave ? onSave : null,
+            child: Text(tr(busy ? 'Guardando…' : 'Guardar devocional')),
+          )
+        else
+          Row(
+            children: [
+              Expanded(
+                child: saved
+                    ? OutlinedButton.icon(
+                        onPressed: busy ? null : () => _edit(current!),
+                        icon: const AppIcon(Symbol.edit, size: 18),
+                        label: Text(tr('Editar')),
                       )
-                    : ShareTextButton(
-                        label: tr('Compartir'),
-                        title: shareTitle,
-                        text: shareText(shareTitle),
+                    : FilledButton(
+                        onPressed: canSave ? onSave : null,
+                        child: Text(
+                          tr(
+                            busy && current != null ? 'Guardando…' : 'Guardar',
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
                       ),
               ),
-            ),
-          ],
-        ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: current != null && isPastDay && !saved
+                      ? TextButton(
+                          onPressed: busy ? null : () => _discardDraft(current),
+                          child: Text(tr('Cancelar')),
+                        )
+                      : ShareTextButton(
+                          label: tr('Compartir'),
+                          title: shareTitle,
+                          text: shareText(shareTitle),
+                        ),
+                ),
+              ),
+            ],
+          ),
       ],
     );
-    final repo = widget.model.repository;
+
     final store =
         widget.store ??
         (supportsStreakPurchases && repo is ApiCommunityRepository
@@ -290,13 +328,18 @@ class _DailyJournalState extends State<DailyJournal> {
               refresh: _refreshStreak,
               completedToday: current.completedToday,
               saving: busy,
-              child: form,
+              form: form,
+              save: save,
             )
           else
-            form,
-          if (current != null) ...[
-            const SizedBox(height: 24),
-            DevotionalStreakCard(journal: current),
+            form(save),
+          if (saved && current != null && current.streak > 0 && !isPastDay) ...[
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: () => showStreakShareSheet(context, current.streak),
+              icon: const AppIcon(Symbol.share, size: 18),
+              label: Text(tr('Compartir racha')),
+            ),
           ],
         ],
       ),

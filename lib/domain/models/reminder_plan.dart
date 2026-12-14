@@ -128,21 +128,6 @@ List<PlannedReminder> reminderPlan({
       if (!assignment.confirmed || !seen.add(assignment.id)) continue;
       final start = assignment.startsAt;
       if (!start.isAfter(now)) continue;
-      final previous = tz.TZDateTime(
-        start.location,
-        start.year,
-        start.month,
-        start.day - 1,
-        19,
-      );
-      final midnight = tz.TZDateTime(
-        start.location,
-        start.year,
-        start.month,
-        start.day,
-      );
-      final early = start.subtract(const Duration(hours: 2));
-      final sameDay = early.isBefore(midnight) ? midnight : early;
       final detail = tr("{{p0}}{{p1}} a las {{p2}}.", {
         'p0': assignment.ministry,
         'p1': assignment.role.isEmpty ? '' : ' · ${assignment.role}',
@@ -150,16 +135,8 @@ List<PlannedReminder> reminderPlan({
       });
       add(
         PlannedReminder(
-          when: previous,
-          title: tr("Mañana te toca servir"),
-          body: detail,
-          destination: 'service',
-        ),
-      );
-      add(
-        PlannedReminder(
-          when: sameDay,
-          title: tr("Hoy te toca servir"),
+          when: start.subtract(const Duration(hours: 2)),
+          title: tr('En 2 horas te toca servir'),
           body: detail,
           destination: 'service',
         ),

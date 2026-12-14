@@ -680,9 +680,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Lectura bíblica'), findsOneWidget);
-    expect(find.text('0 días de racha'), findsOneWidget);
+    expect(find.text('Inicia tu racha'), findsOneWidget);
     expect(reviewRequests, 0);
-    final save = find.widgetWithText(FilledButton, 'Guardar');
+    final save = find.widgetWithText(FilledButton, 'Guardar devocional');
     final share = find.widgetWithText(TextButton, 'Compartir');
     final edit = find.text('Editar');
     final reflection = find.byType(TextField).last;
@@ -691,8 +691,8 @@ void main() {
       expect(tester.getCenter(action).dy, tester.getCenter(share).dy);
     }
 
-    expectSameRow(save);
-    expect(tester.widget<TextButton>(share).onPressed, isNull);
+    expect(tester.getSize(save).width, greaterThan(300));
+    expect(share, findsNothing);
     await tester.enterText(find.byType(TextField).first, 'Salmo 23');
     await tester.enterText(
       find.byType(TextField).last,
@@ -700,7 +700,7 @@ void main() {
     );
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
-    expect(tester.widget<TextButton>(share).onPressed, isNull);
+    expect(share, findsNothing);
     await tester.ensureVisible(save);
     await tester.tap(save);
     await tester.pumpAndSettle();

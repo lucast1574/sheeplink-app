@@ -5640,5 +5640,49 @@
   "waitingStore": "Payment awaiting approval",
   "@waitingStore": {
     "description": "Pago pendiente de aprobación"
+  },
+  "streakStart": "Start your streak",
+  "@streakStart": {
+    "description": "Inicia tu racha"
+  },
+  "myJournalHistory": "My history",
+  "@myJournalHistory": {
+    "description": "Mi historial"
+  },
+  "noJournalYet": "No devotionals yet.",
+  "@noJournalYet": {
+    "description": "Aún no tienes devocionales."
+  },
+  "journalMore": "See more",
+  "@journalMore": {
+    "description": "Ver más"
+  },
+  "serviceTwoHours": "You serve in 2 hours",
+  "@serviceTwoHours": {
+    "description": "En 2 horas te toca servir"
+  },
+  "startFree": "Start over for free",
+  "@startFree": {
+    "description": "Empezar de cero gratis"
+  },
+  "restartTitle": "Start a new streak?",
+  "@restartTitle": {
+    "description": "¿Iniciar una nueva racha?"
+  },
+  "restartWarning": "Saving starts a new streak at 1 day. You can’t recover the previous streak afterward. Your rank will be recalculated and you may leave the Top 10.",
+  "@restartWarning": {
+    "description": "Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10."
+  },
+  "saveRestart": "Save and start streak",
+  "@saveRestart": {
+    "description": "Guardar e iniciar racha"
+  },
+  "returnEditing": "Back to editing",
+  "@returnEditing": {
+    "description": "Volver a editar"
+  },
+  "recoverUntilSave": "You can still recover your previous streak until you save this devotional.",
+  "@recoverUntilSave": {
+    "description": "Aún puedes recuperar tu racha anterior hasta que guardes este devocional."
   }
 }

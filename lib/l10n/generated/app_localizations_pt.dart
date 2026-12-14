@@ -3825,4 +3825,39 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get waitingStore => 'Pagamento aguardando aprovação';
+
+  @override
+  String get streakStart => 'Comece sua sequência';
+
+  @override
+  String get myJournalHistory => 'Meu histórico';
+
+  @override
+  String get noJournalYet => 'Você ainda não tem devocionais.';
+
+  @override
+  String get journalMore => 'Ver mais';
+
+  @override
+  String get serviceTwoHours => 'Você vai servir em 2 horas';
+
+  @override
+  String get startFree => 'Recomeçar grátis';
+
+  @override
+  String get restartTitle => 'Iniciar uma nova sequência?';
+
+  @override
+  String get restartWarning =>
+      'Ao salvar, você começa com 1 dia e não poderá recuperar a sequência anterior. Sua posição será recalculada e você poderá sair do Top 10.';
+
+  @override
+  String get saveRestart => 'Salvar e iniciar sequência';
+
+  @override
+  String get returnEditing => 'Voltar à edição';
+
+  @override
+  String get recoverUntilSave =>
+      'Você ainda pode recuperar a sequência anterior até salvar este devocional.';
 }

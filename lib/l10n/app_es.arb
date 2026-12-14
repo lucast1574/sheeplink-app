@@ -5764,5 +5764,49 @@
   "waitingStore": "Pago pendiente de aprobación",
   "@waitingStore": {
     "description": "Pago pendiente de aprobación"
+  },
+  "streakStart": "Inicia tu racha",
+  "@streakStart": {
+    "description": "Inicia tu racha"
+  },
+  "myJournalHistory": "Mi historial",
+  "@myJournalHistory": {
+    "description": "Mi historial"
+  },
+  "noJournalYet": "Aún no tienes devocionales.",
+  "@noJournalYet": {
+    "description": "Aún no tienes devocionales."
+  },
+  "journalMore": "Ver más",
+  "@journalMore": {
+    "description": "Ver más"
+  },
+  "serviceTwoHours": "En 2 horas te toca servir",
+  "@serviceTwoHours": {
+    "description": "En 2 horas te toca servir"
+  },
+  "startFree": "Empezar de cero gratis",
+  "@startFree": {
+    "description": "Empezar de cero gratis"
+  },
+  "restartTitle": "¿Iniciar una nueva racha?",
+  "@restartTitle": {
+    "description": "¿Iniciar una nueva racha?"
+  },
+  "restartWarning": "Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10.",
+  "@restartWarning": {
+    "description": "Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10."
+  },
+  "saveRestart": "Guardar e iniciar racha",
+  "@saveRestart": {
+    "description": "Guardar e iniciar racha"
+  },
+  "returnEditing": "Volver a editar",
+  "@returnEditing": {
+    "description": "Volver a editar"
+  },
+  "recoverUntilSave": "Aún puedes recuperar tu racha anterior hasta que guardes este devocional.",
+  "@recoverUntilSave": {
+    "description": "Aún puedes recuperar tu racha anterior hasta que guardes este devocional."
   }
 }

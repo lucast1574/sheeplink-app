@@ -11,6 +11,7 @@ import '../../profile/views/profile_view.dart';
 import 'cell_planner.dart';
 import 'announcements_sheet.dart';
 import 'today_view.dart';
+import 'devotional_progress/devotional_progress_page.dart';
 
 class CommunityShell extends StatefulWidget {
   const CommunityShell({
@@ -29,6 +30,7 @@ class _CommunityShellState extends State<CommunityShell>
   int tab = 0;
   String? _roster;
   final _scroll = ScrollController();
+  final _serviceKey = GlobalKey();
   @override
   void initState() {
     super.initState();
@@ -36,6 +38,7 @@ class _CommunityShellState extends State<CommunityShell>
     widget.model.addListener(sync);
     widget.notifications.destination.addListener(openNotice);
     sync();
+    WidgetsBinding.instance.addPostFrameCallback((_) => openNotice());
   }
 
   void sync() {
@@ -67,7 +70,18 @@ class _CommunityShellState extends State<CommunityShell>
 
   void openNotice() {
     if (mounted && widget.notifications.destination.value != null) {
+      final target = widget.notifications.destination.value;
       select(0);
+      if (target == 'ranking') openProgress(context, widget.model);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_scroll.hasClients) return;
+        final service = _serviceKey.currentContext;
+        if (target == 'service' && service != null) {
+          Scrollable.ensureVisible(service, alignment: 0.15);
+        } else {
+          _scroll.jumpTo(0);
+        }
+      });
       widget.notifications.destination.value = null;
     }
   }
@@ -270,6 +284,7 @@ class _CommunityShellState extends State<CommunityShell>
                               if (tab == 0) notificationActivation(),
                               switch (tab) {
                                 0 => TodayView(
+                                  serviceKey: _serviceKey,
                                   model: model,
                                   onAttendance: () => select(1),
                                 ),

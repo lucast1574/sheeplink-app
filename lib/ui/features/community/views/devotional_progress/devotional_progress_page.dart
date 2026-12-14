@@ -1,3 +1,5 @@
+import '../../../../../data/repositories/community_repository.dart';
+import '../../view_models/community_view_model.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../../data/repositories/devotional_progress_api.dart';
@@ -142,4 +144,16 @@ class _DevotionalProgressPageState extends State<DevotionalProgressPage> {
       ),
     ),
   );
+}
+
+void openProgress(BuildContext context, CommunityViewModel model) {
+  if (model.repository case ApiCommunityRepository repo) {
+    FocusScope.of(context).unfocus();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            DevotionalProgressPage(api: DevotionalProgressApi(repo.client)),
+      ),
+    );
+  }
 }

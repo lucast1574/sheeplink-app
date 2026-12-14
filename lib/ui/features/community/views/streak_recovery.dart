@@ -10,6 +10,7 @@ import '../../../../l10n/locale.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
 import 'devotional_edit_sheet.dart';
+import 'restart_sheet.dart';
 
 class StreakRecovery extends StatefulWidget {
   const StreakRecovery({
@@ -17,11 +18,13 @@ class StreakRecovery extends StatefulWidget {
     required this.store,
     required this.repository,
     required this.refresh,
-    required this.child,
+    required this.form,
+    required this.save,
     required this.completedToday,
     required this.saving,
   });
-  final Widget child;
+  final Widget Function(VoidCallback? onSave, {bool showStreak}) form;
+  final VoidCallback save;
   final bool completedToday;
   final bool saving;
   final StreakStore store;
@@ -152,35 +155,12 @@ class _StreakRecoveryState extends State<StreakRecovery> {
   }
 
   Future<void> _confirmRestart(RecoveryPrice current) async {
-    FocusScope.of(context).unfocus();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        scrollable: true,
-        title: Text(tr('¿Empezar una nueva racha?')),
-        content: Text(
-          widget.completedToday
-              ? tr(
-                  'Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior.',
-                )
-              : tr(
-                  'Puedes recuperar tu racha anterior hasta que guardes el devocional de hoy. Lo que ya escribiste se conserva.',
-                ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: Text(tr('Cancelar')),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: Text(tr('Empezar de cero')),
-          ),
-        ],
-      ),
+    final confirmed = await showRestartSheet(
+      context,
+      widget.completedToday ? RestartStep.completed : RestartStep.start,
     );
     if (!mounted ||
-        confirmed != true ||
+        confirmed != RestartAction.restart ||
         current != offer ||
         disabled ||
         retry != null) {
@@ -188,6 +168,20 @@ class _StreakRecoveryState extends State<StreakRecovery> {
     }
     setState(() => startOver = true);
     if (widget.completedToday) await _restart();
+  }
+
+  Future<void> _confirmSave(RecoveryPrice current) async {
+    final result = await showRestartSheet(context, RestartStep.save);
+    if (!mounted ||
+        disabled ||
+        offer != current ||
+        !startOver ||
+        retry != null ||
+        delivered) {
+      return;
+    }
+    if (result == RestartAction.restart) widget.save();
+    if (result == RestartAction.recover) setState(() => startOver = false);
   }
 
   Future<void> _restart() async {
@@ -267,10 +261,17 @@ class _StreakRecoveryState extends State<StreakRecovery> {
     }
   }
 
+  VoidCallback? _saveAction(RecoveryOffer current) {
+    if (disabled || retry != null || delivered) return null;
+    if (current is! RecoveryPrice) return widget.save;
+    if (startOver) return () => _confirmSave(current);
+    return () => _confirmRestart(current);
+  }
+
   @override
   Widget build(BuildContext context) {
     final current = offer;
-    if (current == null) return widget.child;
+    if (current == null) return widget.form(widget.save);
     final committing = startOver && widget.completedToday;
     final action = switch (activity) {
       _Activity.awaitingApproval => tr('Pago pendiente de aprobación'),
@@ -300,8 +301,38 @@ class _StreakRecoveryState extends State<StreakRecovery> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (!startOver) _card(context, current, controls),
-        widget.child,
-        if (startOver) ...[const SizedBox(height: 16), ...controls],
+        if (startOver && !committing) ...[
+          Row(
+            children: [
+              const AppIcon(Symbol.flame, color: AppTheme.forest),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  tr('Tu racha se interrumpió'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+        ],
+        widget.form(_saveAction(current), showStreak: committing),
+        if (startOver) ...[
+          const SizedBox(height: 16),
+          if (!committing &&
+              current is RecoveryPrice &&
+              retry == null &&
+              !delivered)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 12),
+              child: Text(
+                tr(
+                  'Aún puedes recuperar tu racha anterior hasta que guardes este devocional.',
+                ),
+              ),
+            ),
+          ...controls,
+        ],
       ],
     );
   }
@@ -348,6 +379,12 @@ class _StreakRecoveryState extends State<StreakRecovery> {
               const SizedBox(height: 8),
               Text(dates),
               if (current is RecoveryPrice) ...[
+                if (current.previousDays case final days?)
+                  Text(
+                    days == 1
+                        ? tr('1 día de racha')
+                        : tr('{{p0}} días de racha', {'p0': days}),
+                  ),
                 const SizedBox(height: 8),
                 Text(
                   tr(
@@ -362,7 +399,7 @@ class _StreakRecoveryState extends State<StreakRecovery> {
               if (current is RecoveryPrice && !delivered && retry == null)
                 TextButton(
                   onPressed: disabled ? null : () => _confirmRestart(current),
-                  child: Text(tr('Empezar de cero')),
+                  child: Text(tr('Empezar de cero gratis')),
                 ),
             ],
           ),

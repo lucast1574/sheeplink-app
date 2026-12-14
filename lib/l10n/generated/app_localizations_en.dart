@@ -3801,4 +3801,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get waitingStore => 'Payment awaiting approval';
+
+  @override
+  String get streakStart => 'Start your streak';
+
+  @override
+  String get myJournalHistory => 'My history';
+
+  @override
+  String get noJournalYet => 'No devotionals yet.';
+
+  @override
+  String get journalMore => 'See more';
+
+  @override
+  String get serviceTwoHours => 'You serve in 2 hours';
+
+  @override
+  String get startFree => 'Start over for free';
+
+  @override
+  String get restartTitle => 'Start a new streak?';
+
+  @override
+  String get restartWarning =>
+      'Saving starts a new streak at 1 day. You can’t recover the previous streak afterward. Your rank will be recalculated and you may leave the Top 10.';
+
+  @override
+  String get saveRestart => 'Save and start streak';
+
+  @override
+  String get returnEditing => 'Back to editing';
+
+  @override
+  String get recoverUntilSave =>
+      'You can still recover your previous streak until you save this devotional.';
 }

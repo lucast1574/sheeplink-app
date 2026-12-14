@@ -119,6 +119,15 @@ class ApiCommunityRepository implements CommunityRepository {
   Future<PersonalProfile> personal() async => PersonalProfile.fromJson(
     (await client.dio.get<Map<String, dynamic>>('/personal')).data!,
   );
+  Future<Map<String, dynamic>> journalPage(
+    String? memberId,
+    String date, [
+    String? before,
+  ]) async => (await client.dio.get<Map<String, dynamic>>(
+    _devotionalPath(memberId),
+    queryParameters: {'date': date, 'before': ?before},
+  )).data!;
+
   @override
   Future<DevotionalJournal> devotionalJournal(DateTime day) async {
     final person = (await client.dio.get<Map<String, dynamic>>(
@@ -128,14 +137,9 @@ class ApiCommunityRepository implements CommunityRepository {
     final memberId = person['hasPrivateJournal'] == true
         ? null
         : (member?['_id'] ?? member?['id']) as String?;
-    final path = _devotionalPath(memberId);
     final date = devotionalDateKey(day);
-    Future<Map<String, dynamic>> fetchPage([String? before]) async =>
-        (await client.dio.get<Map<String, dynamic>>(
-          path,
-          queryParameters: {'date': date, 'before': ?before},
-        )).data!;
-
+    Future<Map<String, dynamic>> fetchPage([String? before]) =>
+        journalPage(memberId, date, before);
     var page = await fetchPage(
       devotionalDateKey(day.add(const Duration(days: 1))),
     );

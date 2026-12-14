@@ -82,11 +82,11 @@ void main() {
     expect(find.text('Top 10 de mi iglesia'), findsOneWidget);
     expect(find.text('Para entrar al Top 10'), findsOneWidget);
     expect(find.text('Participante 1'), findsOneWidget);
-    expect(find.text('Racha actual'), findsNothing);
+    expect(find.text('4 días de racha'), findsNothing);
 
     await tester.tap(find.text('Progreso'));
     await tester.pumpAndSettle();
-    expect(find.text('Racha actual'), findsOneWidget);
+    expect(find.text('4 días de racha'), findsOneWidget);
     expect(find.text('Insignias'), findsOneWidget);
     expect(find.text('Misiones de hoy'), findsNothing);
 
@@ -94,7 +94,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Misiones de hoy'), findsOneWidget);
     expect(find.text('Esta semana'), findsOneWidget);
-    expect(find.text('Racha actual'), findsNothing);
+    expect(find.text('4 días de racha'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

@@ -1407,5 +1407,18 @@ String message(
   "Ya guardaste el devocional de hoy. Si continúas, perderás la opción de recuperar tu racha anterior." =>
     l.restartSaved,
   "Pago pendiente de aprobación" => l.waitingStore,
+  "Inicia tu racha" => l.streakStart,
+  "Mi historial" => l.myJournalHistory,
+  "Aún no tienes devocionales." => l.noJournalYet,
+  "Ver más" => l.journalMore,
+  "En 2 horas te toca servir" => l.serviceTwoHours,
+  "Empezar de cero gratis" => l.startFree,
+  "¿Iniciar una nueva racha?" => l.restartTitle,
+  "Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10." =>
+    l.restartWarning,
+  "Guardar e iniciar racha" => l.saveRestart,
+  "Volver a editar" => l.returnEditing,
+  "Aún puedes recuperar tu racha anterior hasta que guardes este devocional." =>
+    l.recoverUntilSave,
   _ => source,
 };

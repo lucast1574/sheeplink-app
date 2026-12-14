@@ -43,6 +43,13 @@ class NotificationService extends ChangeNotifier {
   StreamSubscription<String>? _refresh;
   StreamSubscription<RemoteMessage>? _foreground, _opened;
   final ValueNotifier<String?> destination = ValueNotifier(null);
+  String _target(RemoteMessage message) {
+    final url = message.data['url'];
+    return url is String
+        ? Uri.tryParse(url)?.queryParameters['notice'] ?? 'today'
+        : 'today';
+  }
+
   Future<void> initialize() async {
     if (kIsWeb) return;
     tzdata.initializeTimeZones();
@@ -79,14 +86,15 @@ class NotificationService extends ChangeNotifier {
           title: notification.title,
           body: notification.body,
           notificationDetails: _details,
-          payload: 'today',
+          payload: _target(message),
         );
       });
       _opened = FirebaseMessaging.onMessageOpenedApp.listen(
-        (_) => destination.value = 'today',
+        (message) => destination.value = _target(message),
       );
-      if (await FirebaseMessaging.instance.getInitialMessage() != null) {
-        destination.value = 'today';
+      if (await FirebaseMessaging.instance.getInitialMessage()
+          case final message?) {
+        destination.value = _target(message);
       }
     } catch (_) {
       available = false;
@@ -234,6 +242,7 @@ class NotificationService extends ChangeNotifier {
         final installationId = await registered.future.timeout(
           const Duration(seconds: 25),
         );
+        if (!enabled) return;
         await repository.registerDevice(installationId);
       }
       status = available
@@ -275,10 +284,11 @@ class NotificationService extends ChangeNotifier {
       assignments: assignments,
       birthdayTimezone: timezone,
       now: DateTime.now(),
-      devotional: true,
+      service: !available,
+
       encouragement: true,
     );
-    await _plugin.cancelAll();
+    await _plugin.cancelAllPendingNotifications();
     for (var index = 0; index < planned.length; index++) {
       final reminder = planned[index];
       await _plugin.zonedSchedule(

@@ -84,8 +84,8 @@ class _Journal extends FakeRepository {
 
 void main() {
   final buy = find.textContaining(r'US$3.00');
-  final start = find.text('Empezar de cero');
-  final save = find.text('Guardar');
+  final start = find.text('Empezar de cero gratis');
+  final save = find.text('Guardar devocional');
   late _Store store;
   late _Journal journal;
   late GlobalKey key;
@@ -152,7 +152,10 @@ void main() {
       await tester.enterText(find.byType(TextField).first, 'Salmos');
       await tester.enterText(find.byType(TextField).last, 'Mi borrador');
       await tap(tester, start);
-      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('app-sheet-drag-handle')),
+        findsOneWidget,
+      );
       if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
         await capture(tester, key, 'confirm-$width', pixelRatio: 1);
       }
@@ -169,14 +172,30 @@ void main() {
       if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
         await capture(tester, key, 'compact-$width', pixelRatio: 1);
       }
+      expect(find.textContaining('Aún puedes recuperar'), findsOneWidget);
+      await tap(tester, save);
+      expect(
+        find.byKey(const ValueKey('app-sheet-drag-handle')),
+        findsOneWidget,
+      );
+      if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
+        await capture(tester, key, 'save-confirm-$width', pixelRatio: 1);
+      }
+      await tap(tester, find.text('Volver a editar'));
+      expect(find.text('Mi borrador'), findsOneWidget);
+      expect(store.current, isA<RecoveryPrice>());
       journal.failSave = true;
       await tap(tester, save);
+      expect(find.textContaining('Top 10'), findsOneWidget);
+      await tap(tester, find.text('Guardar e iniciar racha'));
       expect(store.current, isA<RecoveryPrice>());
       expect(buy, findsOneWidget);
       expect(find.text('Salmos'), findsOneWidget);
       expect(find.text('Mi borrador'), findsOneWidget);
       journal.failSave = false;
       await tap(tester, save);
+      expect(find.textContaining('Top 10'), findsOneWidget);
+      await tap(tester, find.text('Guardar e iniciar racha'));
       expect(store.current, isNull);
       expect(buy, findsNothing);
       expect(store.purchases, 0);
@@ -234,7 +253,7 @@ void main() {
     expect(
       tester
           .widget<TextButton>(
-            find.widgetWithText(TextButton, 'Empezar de cero'),
+            find.widgetWithText(TextButton, 'Empezar de cero gratis'),
           )
           .onPressed,
       isNull,

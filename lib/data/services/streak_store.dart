@@ -25,6 +25,7 @@ sealed class RecoveryOffer {
       data['token'] as String,
       data['start'] as String,
       data['end'] as String,
+      data['previousDays'] as int?,
     );
   }
 }
@@ -35,7 +36,14 @@ class PendingEntry extends RecoveryOffer {
 }
 
 class RecoveryPrice extends RecoveryOffer {
-  const RecoveryPrice(super.remaining, this.token, this.start, this.end);
+  const RecoveryPrice(
+    super.remaining,
+    this.token,
+    this.start,
+    this.end, [
+    this.previousDays,
+  ]);
+  final int? previousDays;
   final String token, start, end;
 }
 

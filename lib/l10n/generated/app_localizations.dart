@@ -6899,6 +6899,72 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pago pendiente de aprobación'**
   String get waitingStore;
+
+  /// Inicia tu racha
+  ///
+  /// In es, this message translates to:
+  /// **'Inicia tu racha'**
+  String get streakStart;
+
+  /// Mi historial
+  ///
+  /// In es, this message translates to:
+  /// **'Mi historial'**
+  String get myJournalHistory;
+
+  /// Aún no tienes devocionales.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes devocionales.'**
+  String get noJournalYet;
+
+  /// Ver más
+  ///
+  /// In es, this message translates to:
+  /// **'Ver más'**
+  String get journalMore;
+
+  /// En 2 horas te toca servir
+  ///
+  /// In es, this message translates to:
+  /// **'En 2 horas te toca servir'**
+  String get serviceTwoHours;
+
+  /// Empezar de cero gratis
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar de cero gratis'**
+  String get startFree;
+
+  /// ¿Iniciar una nueva racha?
+  ///
+  /// In es, this message translates to:
+  /// **'¿Iniciar una nueva racha?'**
+  String get restartTitle;
+
+  /// Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10.
+  ///
+  /// In es, this message translates to:
+  /// **'Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10.'**
+  String get restartWarning;
+
+  /// Guardar e iniciar racha
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar e iniciar racha'**
+  String get saveRestart;
+
+  /// Volver a editar
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a editar'**
+  String get returnEditing;
+
+  /// Aún puedes recuperar tu racha anterior hasta que guardes este devocional.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún puedes recuperar tu racha anterior hasta que guardes este devocional.'**
+  String get recoverUntilSave;
 }
 
 class _AppLocalizationsDelegate

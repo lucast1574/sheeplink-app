@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 enum Symbol {
+  history,
+  alarm,
   home,
   people,
   user,
@@ -35,6 +37,9 @@ class AppIcon extends StatelessWidget {
   final Color? color;
   final double size;
   static const paths = {
+    Symbol.history: '<path d="M3 5v5h5M3.6 10a9 9 0 1 1 1 7M12 7v5l3 2"/>',
+    Symbol.alarm:
+        '<circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M2 6l4-4m12 0 4 4M5 22l2-2m12 2-2-2"/>',
     Symbol.heart:
         '<path d="M20.8 8a4.8 4.8 0 0 0-8.8-2.5A4.8 4.8 0 0 0 3.2 8c0 5 8.8 11 8.8 11s8.8-6 8.8-11Z"/>',
     Symbol.award:

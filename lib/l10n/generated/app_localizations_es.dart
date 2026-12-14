@@ -3824,4 +3824,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get waitingStore => 'Pago pendiente de aprobación';
+
+  @override
+  String get streakStart => 'Inicia tu racha';
+
+  @override
+  String get myJournalHistory => 'Mi historial';
+
+  @override
+  String get noJournalYet => 'Aún no tienes devocionales.';
+
+  @override
+  String get journalMore => 'Ver más';
+
+  @override
+  String get serviceTwoHours => 'En 2 horas te toca servir';
+
+  @override
+  String get startFree => 'Empezar de cero gratis';
+
+  @override
+  String get restartTitle => '¿Iniciar una nueva racha?';
+
+  @override
+  String get restartWarning =>
+      'Al guardar empezarás con 1 día. Ya no podrás recuperar la racha anterior. Se recalculará tu puesto y podrías salir del Top 10.';
+
+  @override
+  String get saveRestart => 'Guardar e iniciar racha';
+
+  @override
+  String get returnEditing => 'Volver a editar';
+
+  @override
+  String get recoverUntilSave =>
+      'Aún puedes recuperar tu racha anterior hasta que guardes este devocional.';
 }
