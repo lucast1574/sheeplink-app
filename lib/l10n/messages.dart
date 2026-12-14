@@ -1397,7 +1397,7 @@ String message(
   "Consultar precio" => l.checkPrice,
   "Recuperación pagada" => l.paidRecovery,
   "Tu racha se interrumpió" => l.brokenStreak,
-  "Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos." =>
+  "Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar." =>
     l.onePayment,
   "Pendientes" => l.pendingEntries,
   "Empezar de cero" => l.startOverFree,
@@ -1420,5 +1420,8 @@ String message(
   "Volver a editar" => l.returnEditing,
   "Aún puedes recuperar tu racha anterior hasta que guardes este devocional." =>
     l.recoverUntilSave,
+  "Retoma tu racha" => l.recoveryHeading,
+  "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional." =>
+    l.recoveryIntro,
   _ => source,
 };

@@ -21,6 +21,7 @@ class _Store extends Fake implements StreakStore {
     '2026-12-11',
   );
   int purchases = 0;
+  bool available = true;
   PurchaseStatus? result = PurchaseStatus.purchased;
   String productId = 'streak_recovery';
   @override
@@ -30,14 +31,16 @@ class _Store extends Fake implements StreakStore {
   @override
   Future<RecoveryOffer?> offer() async => current;
   @override
-  Future<ProductDetails?> product() async => ProductDetails(
-    id: 'streak_recovery',
-    title: 'Recuperar racha',
-    description: '',
-    price: r'US$3.00',
-    rawPrice: 3,
-    currencyCode: 'USD',
-  );
+  Future<ProductDetails?> product() async => !available
+      ? null
+      : ProductDetails(
+          id: 'streak_recovery',
+          title: 'Recuperar racha',
+          description: '',
+          price: r'US$3.00',
+          rawPrice: 3,
+          currencyCode: 'USD',
+        );
   @override
   Future<bool> buy(ProductDetails product, RecoveryPrice price) async {
     purchases++;
@@ -83,7 +86,8 @@ class _Journal extends FakeRepository {
 }
 
 void main() {
-  final buy = find.textContaining(r'US$3.00');
+  final buy = find.text('Recuperar mi racha');
+  final price = find.textContaining(r'US$3.00');
   final start = find.text('Empezar de cero gratis');
   final save = find.text('Guardar devocional');
   late _Store store;
@@ -127,13 +131,47 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Pendientes · 3'), findsOneWidget);
+    expect(price, findsNothing);
+    expect(find.textContaining("· 3"), findsOneWidget);
   }
 
   Future<void> tap(WidgetTester tester, Finder target) async {
     await tester.ensureVisible(target);
     await tester.tap(target);
     await tester.pumpAndSettle();
+  }
+
+  Future<void> purchase(WidgetTester tester) async {
+    final before = store.purchases;
+    await tap(tester, buy);
+    expect(store.purchases, before);
+    await tap(tester, price);
+  }
+
+  for (final (lang, label, title, width) in [
+    ('es', 'Recuperar mi racha', 'Retoma tu racha', 402),
+    ('en', 'Restore my streak', 'Restore your streak', 320),
+    ('pt', 'Recuperar minha sequência', 'Retome sua sequência', 390),
+    ('es', 'Recuperar mi racha', 'Retoma tu racha', 1024),
+  ]) {
+    testWidgets('Review localized recovery without buying $lang $width', (
+      tester,
+    ) async {
+      tester.platformDispatcher.localesTestValue = [Locale(lang)];
+      await mount(tester, width);
+      await tester.enterText(find.byType(TextField).last, 'Mi borrador');
+      await tap(tester, find.text(label));
+      expect(find.text(title), findsOneWidget);
+      expect(price, findsOneWidget);
+      if (const bool.fromEnvironment('CAPTURE_RECOVERY')) {
+        await capture(tester, key, 'restore-$lang-$width', pixelRatio: 1);
+      }
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(price, findsNothing);
+      expect(store.purchases, 0);
+      expect(find.text('Mi borrador'), findsOneWidget);
+    });
   }
 
   for (final width in [402, 1024]) {
@@ -203,13 +241,36 @@ void main() {
     });
   }
 
+  testWidgets('Missing price does not trigger checkout or prevent a retry', (
+    tester,
+  ) async {
+    await mount(tester, 402);
+    store.available = false;
+    await tap(tester, buy);
+    expect(find.textContaining('aún no está disponible'), findsOneWidget);
+    await tap(tester, find.text('Ahora no'));
+    expect(store.purchases, 0);
+    store.available = true;
+    await purchase(tester);
+    expect(store.purchases, 1);
+  });
+
+  testWidgets('An expired offer cannot start checkout', (tester) async {
+    await mount(tester, 402);
+    await tap(tester, buy);
+    store.current = null;
+    await tap(tester, price);
+    expect(store.purchases, 0);
+    expect(buy, findsNothing);
+  });
+
   testWidgets('Cancel without a product ID, retry from the draft and recover', (
     tester,
   ) async {
     await mount(tester, 402);
     store.productId = '';
     store.result = PurchaseStatus.canceled;
-    await tap(tester, buy);
+    await purchase(tester);
     expect(buy, findsOneWidget);
     expect(find.textContaining('No pudimos'), findsNothing);
     await tap(tester, start);
@@ -217,7 +278,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'Salmos');
     store.productId = 'streak_recovery';
     store.result = PurchaseStatus.purchased;
-    await tap(tester, buy);
+    await purchase(tester);
     expect(store.purchases, 2);
     await tap(tester, find.text('Completar devocional'));
     expect(find.text('2026-12-09'), findsOneWidget);
@@ -230,7 +291,7 @@ void main() {
     (tester) async {
       await mount(tester, 402);
       store.result = null;
-      await tap(tester, buy);
+      await purchase(tester);
       store.productId = '';
       store.emit(PurchaseStatus.purchased);
       await tester.pump(const Duration(minutes: 2));
@@ -248,7 +309,7 @@ void main() {
   ) async {
     await mount(tester, 402);
     store.result = PurchaseStatus.pending;
-    await tap(tester, buy);
+    await purchase(tester);
     expect(find.text('Pago pendiente de aprobación'), findsOneWidget);
     expect(
       tester
@@ -263,7 +324,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(buy, findsOneWidget);
     store.result = PurchaseStatus.error;
-    await tap(tester, buy);
+    await purchase(tester);
     expect(find.textContaining('No pudimos'), findsOneWidget);
     expect(buy, findsOneWidget);
   });

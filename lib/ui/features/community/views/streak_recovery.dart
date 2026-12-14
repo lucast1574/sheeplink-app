@@ -10,7 +10,7 @@ import '../../../../l10n/locale.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_icon.dart';
 import 'devotional_edit_sheet.dart';
-import 'restart_sheet.dart';
+import 'streak_sheet.dart';
 
 class StreakRecovery extends StatefulWidget {
   const StreakRecovery({
@@ -39,7 +39,6 @@ enum _Activity { idle, working, awaitingApproval }
 
 class _StreakRecoveryState extends State<StreakRecovery> {
   RecoveryOffer? offer;
-  ProductDetails? product;
   PurchaseDetails? retry;
   bool delivered = false;
   _Activity activity = _Activity.idle;
@@ -97,15 +96,6 @@ class _StreakRecoveryState extends State<StreakRecovery> {
         if (next is! RecoveryPrice) startOver = false;
         failed = false;
       });
-      if (next is RecoveryPrice && product == null) {
-        final item = await widget.store.product();
-        if (mounted && request == generation) {
-          setState(() {
-            product = item;
-            failed = item == null;
-          });
-        }
-      }
     } catch (_) {
       if (request == generation) _fail();
     }
@@ -181,7 +171,7 @@ class _StreakRecoveryState extends State<StreakRecovery> {
       return;
     }
     if (result == RestartAction.restart) widget.save();
-    if (result == RestartAction.recover) setState(() => startOver = false);
+    if (result == RestartAction.recover) await _act(current);
   }
 
   Future<void> _restart() async {
@@ -205,6 +195,33 @@ class _StreakRecoveryState extends State<StreakRecovery> {
     }
   }
 
+  Future<void> _verifyAndCheckout(
+    ProductDetails item,
+    RecoveryPrice current,
+  ) async {
+    setState(() {
+      activity = _Activity.working;
+      failed = false;
+    });
+    try {
+      final latest = await widget.store.offer();
+      if (!mounted ||
+          current != offer ||
+          retry != null ||
+          delivered ||
+          activity != _Activity.working) {
+        return;
+      }
+      if (latest is! RecoveryPrice || latest.token != current.token) {
+        await _updated();
+        return;
+      }
+      await _checkout(item, current);
+    } catch (_) {
+      _fail();
+    }
+  }
+
   Future<void> _checkout(ProductDetails item, RecoveryPrice current) async {
     // A successful launch alone does not guarantee a store callback.
     final timeout = Timer(const Duration(minutes: 2), _fail);
@@ -219,6 +236,18 @@ class _StreakRecoveryState extends State<StreakRecovery> {
 
   Future<void> _act(RecoveryOffer current) async {
     FocusScope.of(context).unfocus();
+    if (current is RecoveryPrice && retry == null && !delivered) {
+      final item = await showRecoverySheet(context, widget.store.product());
+      if (!mounted ||
+          item == null ||
+          current != offer ||
+          disabled ||
+          retry != null ||
+          delivered) {
+        return;
+      }
+      return _verifyAndCheckout(item, current);
+    }
     setState(() {
       activity = _Activity.working;
       failed = false;
@@ -226,23 +255,7 @@ class _StreakRecoveryState extends State<StreakRecovery> {
     try {
       if (retry case final purchase?) return await _purchase(purchase);
       if (delivered) return await _updated();
-      if (current is RecoveryPrice) {
-        if (product == null) {
-          await _load();
-        } else if (await widget.store.offer() case RecoveryPrice(
-          :final token,
-        ) when token == current.token) {
-          if (!mounted ||
-              offer != current ||
-              (startOver && widget.completedToday)) {
-            return;
-          }
-          await _checkout(product!, current);
-          return;
-        } else {
-          await _updated();
-        }
-      } else if (current is PendingEntry) {
+      if (current is PendingEntry) {
         final entry = await widget.repository.devotionalJournal(current.day);
         if (!mounted) return;
         if (!entry.hasEntry) {
@@ -278,8 +291,7 @@ class _StreakRecoveryState extends State<StreakRecovery> {
       _Activity.working => tr('Un momento…'),
       _ when committing || delivered || retry != null => tr('Reintentar'),
       _ when current is PendingEntry => tr('Completar devocional'),
-      _ when product == null => tr('Consultar precio'),
-      _ => '${tr('Recuperar mi racha')} · ${product!.price}',
+      _ => tr('Recuperar mi racha'),
     };
     final VoidCallback? onPressed = disabled
         ? null
@@ -385,12 +397,6 @@ class _StreakRecoveryState extends State<StreakRecovery> {
                         ? tr('1 día de racha')
                         : tr('{{p0}} días de racha', {'p0': days}),
                   ),
-                const SizedBox(height: 8),
-                Text(
-                  tr(
-                    'Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.',
-                  ),
-                ),
               ],
               if (current.remaining > 0)
                 Text('${tr('Pendientes')} · ${current.remaining}'),

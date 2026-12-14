@@ -3804,7 +3804,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onePayment =>
-      'Um só pagamento cobre todo o período. Só contam os devocionais completos.';
+      'Um único pagamento cobre todo o período. Depois de pagar, conclua os devocionais pendentes para recuperar sua sequência.';
 
   @override
   String get pendingEntries => 'Pendentes';
@@ -3860,4 +3860,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get recoverUntilSave =>
       'Você ainda pode recuperar a sequência anterior até salvar este devocional.';
+
+  @override
+  String get recoveryHeading => 'Retome sua sequência';
+
+  @override
+  String get recoveryIntro =>
+      'Sabemos que sua sequência é importante para você. Cada dia representa o tempo que você dedicou ao seu devocional.';
 }

@@ -5613,9 +5613,9 @@
   "@brokenStreak": {
     "description": "Tu racha se interrumpió"
   },
-  "onePayment": "One payment covers the entire gap. Only completed devotionals count.",
+  "onePayment": "One payment covers all missed days. After paying, complete the missing devotionals to restore your streak.",
   "@onePayment": {
-    "description": "Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos."
+    "description": "Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar."
   },
   "pendingEntries": "Remaining",
   "@pendingEntries": {
@@ -5684,5 +5684,13 @@
   "recoverUntilSave": "You can still recover your previous streak until you save this devotional.",
   "@recoverUntilSave": {
     "description": "Aún puedes recuperar tu racha anterior hasta que guardes este devocional."
+  },
+  "recoveryHeading": "Restore your streak",
+  "@recoveryHeading": {
+    "description": "Retoma tu racha"
+  },
+  "recoveryIntro": "We know your streak matters to you. Each day reflects the time you set aside for your devotional.",
+  "@recoveryIntro": {
+    "description": "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional."
   }
 }

@@ -6858,10 +6858,10 @@ abstract class AppLocalizations {
   /// **'Tu racha se interrumpió'**
   String get brokenStreak;
 
-  /// Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.
+  /// Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar.
   ///
   /// In es, this message translates to:
-  /// **'Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.'**
+  /// **'Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar.'**
   String get onePayment;
 
   /// Pendientes
@@ -6965,6 +6965,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Aún puedes recuperar tu racha anterior hasta que guardes este devocional.'**
   String get recoverUntilSave;
+
+  /// Retoma tu racha
+  ///
+  /// In es, this message translates to:
+  /// **'Retoma tu racha'**
+  String get recoveryHeading;
+
+  /// Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional.
+  ///
+  /// In es, this message translates to:
+  /// **'Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional.'**
+  String get recoveryIntro;
 }
 
 class _AppLocalizationsDelegate

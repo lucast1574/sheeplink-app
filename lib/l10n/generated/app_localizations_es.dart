@@ -3803,7 +3803,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onePayment =>
-      'Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.';
+      'Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar.';
 
   @override
   String get pendingEntries => 'Pendientes';
@@ -3859,4 +3859,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get recoverUntilSave =>
       'Aún puedes recuperar tu racha anterior hasta que guardes este devocional.';
+
+  @override
+  String get recoveryHeading => 'Retoma tu racha';
+
+  @override
+  String get recoveryIntro =>
+      'Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional.';
 }

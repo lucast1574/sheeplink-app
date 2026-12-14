@@ -5737,9 +5737,9 @@
   "@brokenStreak": {
     "description": "Tu racha se interrumpió"
   },
-  "onePayment": "Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos.",
+  "onePayment": "Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar.",
   "@onePayment": {
-    "description": "Un solo pago cubre todo el periodo. Solo cuentan los devocionales completos."
+    "description": "Un solo pago cubre todo el periodo. Para recuperar tu racha, completa los devocionales pendientes después de pagar."
   },
   "pendingEntries": "Pendientes",
   "@pendingEntries": {
@@ -5808,5 +5808,13 @@
   "recoverUntilSave": "Aún puedes recuperar tu racha anterior hasta que guardes este devocional.",
   "@recoverUntilSave": {
     "description": "Aún puedes recuperar tu racha anterior hasta que guardes este devocional."
+  },
+  "recoveryHeading": "Retoma tu racha",
+  "@recoveryHeading": {
+    "description": "Retoma tu racha"
+  },
+  "recoveryIntro": "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional.",
+  "@recoveryIntro": {
+    "description": "Sabemos que tu racha es importante para ti. Cada día refleja el tiempo que dedicaste a tu devocional."
   }
 }

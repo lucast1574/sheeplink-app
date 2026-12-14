@@ -3780,7 +3780,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onePayment =>
-      'One payment covers the entire gap. Only completed devotionals count.';
+      'One payment covers all missed days. After paying, complete the missing devotionals to restore your streak.';
 
   @override
   String get pendingEntries => 'Remaining';
@@ -3836,4 +3836,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recoverUntilSave =>
       'You can still recover your previous streak until you save this devotional.';
+
+  @override
+  String get recoveryHeading => 'Restore your streak';
+
+  @override
+  String get recoveryIntro =>
+      'We know your streak matters to you. Each day reflects the time you set aside for your devotional.';
 }
